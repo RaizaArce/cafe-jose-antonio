@@ -1,0 +1,343 @@
+{
+  "negocio": "Café y Cacao José Antonio",
+  "whatsapp": "+51 949 854 948",
+  "extraido": "2026-10-21",
+  "productos": [
+    {
+      "n": 1,
+      "nombre": "Café de especialidad - CLASICO",
+      "descripcion": "Puntaje: 80 puntos Presentación: 250 gr PEN 23.00",
+      "precio_pen": null,
+      "imagen": "01-cafe-de-especialidad-clasico.jpg"
+    },
+    {
+      "n": 2,
+      "nombre": "Carta",
+      "descripcion": "",
+      "precio_pen": null,
+      "imagen": "02-carta.jpg"
+    },
+    {
+      "n": 3,
+      "nombre": "Vaso Doble Pared",
+      "descripcion": "Vasos de vidrio doble pared 125 ml — S/ 12 150 ml — S/ 15 250 ml — S/ 20",
+      "precio_pen": null,
+      "imagen": "03-vaso-doble-pared.jpg"
+    },
+    {
+      "n": 4,
+      "nombre": "Box Café Gourmet y Prensa",
+      "descripcion": "Contiene: - Café Gourmet 83 puntos - 150gr - Prensa Francesa 350 ml PEN 47.00",
+      "precio_pen": null,
+      "imagen": "04-box-cafe-gourmet-y-prensa.jpg"
+    },
+    {
+      "n": 5,
+      "nombre": "Box Café Premium y Prensa",
+      "descripcion": "Contiene: - Café Premium 85 puntos - 150gr - Prensa Francesa 350 ml PEN 50.00",
+      "precio_pen": null,
+      "imagen": "05-box-cafe-premium-y-prensa.jpg"
+    },
+    {
+      "n": 6,
+      "nombre": "Box Café Gold y Prensa",
+      "descripcion": "Contiene: - Café gold 90 puntos - 150 gr - Prensa Francesa 350 ml PEN 57.00",
+      "precio_pen": null,
+      "imagen": "06-box-cafe-gold-y-prensa.jpg"
+    },
+    {
+      "n": 7,
+      "nombre": "Box Catación Grano Tostado",
+      "descripcion": "Contiene: - Café Gourmet 83 puntos - Café Premium 85 puntos - Café Gold 90 puntos - Molino manual de acero inoxidable con tapa transparente PEN 119.00",
+      "precio_pen": null,
+      "imagen": "07-box-catacion-grano-tostado.jpg"
+    },
+    {
+      "n": 8,
+      "nombre": "Coffe Energy",
+      "descripcion": "Filtro relleno con café de especialidad orgánico tostado molido PEN 3.00",
+      "precio_pen": null,
+      "imagen": "08-coffe-energy.jpg"
+    },
+    {
+      "n": 9,
+      "nombre": "Caja Coffe Energy",
+      "descripcion": "Caja de 10 unidades de filtros rellenos de café de especialidad. PEN 23.00",
+      "precio_pen": null,
+      "imagen": "09-caja-coffe-energy.jpg"
+    },
+    {
+      "n": 10,
+      "nombre": "Box Dripp Coffee + Taza personalizada",
+      "descripcion": "PEN 26.00",
+      "precio_pen": null,
+      "imagen": "10-box-dripp-coffee-taza-personalizada.jpg"
+    },
+    {
+      "n": 11,
+      "nombre": "Alfajores con Cacao al 70%",
+      "descripcion": "PEN 3.00",
+      "precio_pen": null,
+      "imagen": "11-alfajores-con-cacao-al-70.jpg"
+    },
+    {
+      "n": 12,
+      "nombre": "Galleton con Chispas de cacao al 70%",
+      "descripcion": "PEN 5.00",
+      "precio_pen": null,
+      "imagen": "12-galleton-con-chispas-de-cacao-al-70.jpg"
+    },
+    {
+      "n": 13,
+      "nombre": "Orange Coffee",
+      "descripcion": "Cold Brew + jugo de naranja PEN 7.00",
+      "precio_pen": null,
+      "imagen": "13-orange-coffee.jpg"
+    },
+    {
+      "n": 14,
+      "nombre": "Servicio de Coffe Break",
+      "descripcion": "",
+      "precio_pen": null,
+      "imagen": "14-servicio-de-coffe-break.jpg"
+    },
+    {
+      "n": 15,
+      "nombre": "Taza marrón con diseño + plato",
+      "descripcion": "Capacidad: 180 ml PEN 10.00",
+      "precio_pen": null,
+      "imagen": "15-taza-marron-con-diseno-plato.jpg"
+    },
+    {
+      "n": 16,
+      "nombre": "Taza roja + plato",
+      "descripcion": "Capacidad: 120 ml PEN 10.00",
+      "precio_pen": null,
+      "imagen": "16-taza-roja-plato.jpg"
+    },
+    {
+      "n": 17,
+      "nombre": "Taza de vidrio 450 ml",
+      "descripcion": "PEN 15.00",
+      "precio_pen": null,
+      "imagen": "17-taza-de-vidrio-450-ml.jpg"
+    },
+    {
+      "n": 18,
+      "nombre": "Taza de vidrio 310 ml",
+      "descripcion": "PEN 10.00",
+      "precio_pen": null,
+      "imagen": "18-taza-de-vidrio-310-ml.jpg"
+    },
+    {
+      "n": 19,
+      "nombre": "Vaso para capuchino",
+      "descripcion": "Capacidad: 230 ml PEN 10.00",
+      "precio_pen": null,
+      "imagen": "19-vaso-para-capuchino.jpg"
+    },
+    {
+      "n": 20,
+      "nombre": "Agua de Mesa Porto Santo",
+      "descripcion": "Agua de Mesa sin Gas Cantidad: 600 ml PEN 2.00",
+      "precio_pen": null,
+      "imagen": "20-agua-de-mesa-porto-santo.jpg"
+    },
+    {
+      "n": 21,
+      "nombre": "Molino de Acero inoxidable",
+      "descripcion": "Molino Manual de Acero inoxidable Base Transparente PEN 55.00",
+      "precio_pen": null,
+      "imagen": "21-molino-de-acero-inoxidable.jpg"
+    },
+    {
+      "n": 22,
+      "nombre": "Molino Armable Morado",
+      "descripcion": "Molino Manual Color Morado Material: Plástico PEN 49.00",
+      "precio_pen": null,
+      "imagen": "22-molino-armable-morado.jpg"
+    },
+    {
+      "n": 23,
+      "nombre": "Hervidor con Termómetro",
+      "descripcion": "Capacidad: 42 oz Incluye termómetro integrado para controlar la temperatura del agua PEN 150.00",
+      "precio_pen": null,
+      "imagen": "23-hervidor-con-termometro.jpg"
+    },
+    {
+      "n": 24,
+      "nombre": "Hervidor Cuello de Cisne",
+      "descripcion": "Capacidad: 350 ml Acero inoxidable Ideal para métodos de filtrado como V60, chemex o Kalita PEN 75.00",
+      "precio_pen": null,
+      "imagen": "24-hervidor-cuello-de-cisne.jpg"
+    },
+    {
+      "n": 25,
+      "nombre": "Cafetera V60 + pack de filtros",
+      "descripcion": "Cafetera V60 - Diseño en espiral Incluye: Cuchara medidora Pack de filtros de papel PEN 125.00",
+      "precio_pen": null,
+      "imagen": "25-cafetera-v60-pack-de-filtros.jpg"
+    },
+    {
+      "n": 26,
+      "nombre": "Cafetera Cold Brew",
+      "descripcion": "Forma fácil de disfrutar del café helado. Capacidad: 500 ml PEN 55.00",
+      "precio_pen": null,
+      "imagen": "26-cafetera-cold-brew.jpg"
+    },
+    {
+      "n": 27,
+      "nombre": "Aeropress",
+      "descripcion": "Acelera la extracción Logra un menor amargor y una taza más suave con más cuerpo. PEN 110.00",
+      "precio_pen": null,
+      "imagen": "27-aeropress.jpg"
+    },
+    {
+      "n": 28,
+      "nombre": "Prensa Francesa Dorada",
+      "descripcion": "Capacidad: 1 litro PEN 70.00",
+      "precio_pen": null,
+      "imagen": "28-prensa-francesa-dorada.jpg"
+    },
+    {
+      "n": 29,
+      "nombre": "Chemex + Filtro de Acero inoxidable",
+      "descripcion": "Chemex - 400 ML con filtro Vidrio de Borosilicato no poroso PEN 139.00",
+      "precio_pen": null,
+      "imagen": "29-chemex-filtro-de-acero-inoxidable.jpg"
+    },
+    {
+      "n": 30,
+      "nombre": "Filtro Portátil",
+      "descripcion": "Filtro de plástico / metal PEN 30.00",
+      "precio_pen": null,
+      "imagen": "30-filtro-portatil.jpg"
+    },
+    {
+      "n": 31,
+      "nombre": "Moja Italiana",
+      "descripcion": "4 tz : S/55.00 6 tz: S/70.00 Material: Acero Inoxidable PEN 55.00",
+      "precio_pen": null,
+      "imagen": "31-moja-italiana.jpg"
+    },
+    {
+      "n": 32,
+      "nombre": "Dripper V60",
+      "descripcion": "Material: Cerámica Diseño interior en espiral Regalo de compra: filtro de papel  NO INCLUYE TAZA PEN 60.00",
+      "precio_pen": null,
+      "imagen": "32-dripper-v60.jpg"
+    },
+    {
+      "n": 33,
+      "nombre": "Mini Tableta de Maní 55%",
+      "descripcion": "Mini tableta de Maní Cacao al 55% Endulzado con Panela PEN 3.50",
+      "precio_pen": null,
+      "imagen": "33-mini-tableta-de-mani-55.jpg"
+    },
+    {
+      "n": 34,
+      "nombre": "Mini Tableta de Pecana - 55% cacao",
+      "descripcion": "Mini tableta de Pecana Cacao al 55% Endulzado con Panela PEN 3.50",
+      "precio_pen": null,
+      "imagen": "34-mini-tableta-de-pecana-55-cacao.jpg"
+    },
+    {
+      "n": 35,
+      "nombre": "Tableta de Cacao al 70%",
+      "descripcion": "70% Cacao - Endulzado con Panela PEN 20.00",
+      "precio_pen": null,
+      "imagen": "35-tableta-de-cacao-al-70.jpg"
+    },
+    {
+      "n": 36,
+      "nombre": "Tableta de Cacao al 55%",
+      "descripcion": "55% Cacao - Endulzado con Panela PEN 20.00",
+      "precio_pen": null,
+      "imagen": "36-tableta-de-cacao-al-55.jpg"
+    },
+    {
+      "n": 37,
+      "nombre": "Panela Granulada",
+      "descripcion": "Producto natural, obtenido del jugo de caña sin refinar ni blanquear. Conservando todos sus nutrientes y minerales. Contenido: 500 gr PEN 10.00",
+      "precio_pen": null,
+      "imagen": "37-panela-granulada.jpg"
+    },
+    {
+      "n": 38,
+      "nombre": "Majitos X 3 unidades",
+      "descripcion": "Cacao al 70% Endulzado con panela Relleno con pasta de maní y chocolate blanco PEN 5.50",
+      "precio_pen": null,
+      "imagen": "38-majitos-x-3-unidades.jpg"
+    },
+    {
+      "n": 39,
+      "nombre": "Tableta de Chocolate",
+      "descripcion": "PASTA PURA DE CACAO AL 100% Peso: 90 gr PEN 18.00",
+      "precio_pen": null,
+      "imagen": "39-tableta-de-chocolate.jpg"
+    },
+    {
+      "n": 40,
+      "nombre": "Café premium",
+      "descripcion": "Café de calidad Puntaje: 85 Café de granos seleccionados de la especie Coffe Arábica PEN 33.00",
+      "precio_pen": null,
+      "imagen": "40-cafe-premium.jpg"
+    },
+    {
+      "n": 41,
+      "nombre": "Box Catedral Chiclayo - Perú",
+      "descripcion": "Box Catedral – Homenaje al Papa Incluye:  Café de especialidad 250 gr – Tostado y molido, edición homenaje.  Taza personalizada con la frase del Papa: “Dios nos ama, el mal no prevalecerá”.  Caja de trupan estilo catedral, finamente elaborada. Un detalle único que une tradición, fe y el auténtico sabor del café. PEN 70.00",
+      "precio_pen": null,
+      "imagen": "41-box-catedral-chiclayo-peru.jpg"
+    },
+    {
+      "n": 42,
+      "nombre": "Café de Especialidad - Edición en Homenaje al Papa Leon XIV",
+      "descripcion": "Origen: San Ignacio Puntaje: 83 Presentación: Tostado Molido PEN 27.00",
+      "precio_pen": null,
+      "imagen": "42-cafe-de-especialidad-edicion-en-homenaje-al-papa-l.jpg"
+    },
+    {
+      "n": 43,
+      "nombre": "Taza Papa Leon",
+      "descripcion": "Taza personalizada – Papa León XIV Con la frase: “Dios nos ama, el mal no prevalecerá”. Un detalle con fe y esperanza en cada sorbo. PEN 12.00",
+      "precio_pen": null,
+      "imagen": "43-taza-papa-leon.jpg"
+    },
+    {
+      "n": 44,
+      "nombre": "Polvo de Cacao",
+      "descripcion": "Polvo de Cacao – Quillabamba, Cusco Nuestro Polvo de Cacao 100% natural proviene de Quillabamba, Cusco, una de las zonas más reconocidas por la excelencia de sus cacaos finos y aromáticos. Características: Producto 100% natural Rico en antioxidantes y minerales Contenido: 250 gr Un ingrediente auténtico que refleja la tradición y calidad del cacao peruano. PEN 26.00",
+      "precio_pen": null,
+      "imagen": "44-polvo-de-cacao.jpg"
+    },
+    {
+      "n": 45,
+      "nombre": "Café de especialidad - 250 gr",
+      "descripcion": "Origen: San Ignacio Puntaje: 83 Presentación: Tostado Molido y Grano Tostado PEN 27.00",
+      "precio_pen": null,
+      "imagen": "45-cafe-de-especialidad-250-gr.jpg"
+    },
+    {
+      "n": 46,
+      "nombre": "Mocaccino",
+      "descripcion": "PEN 10.00",
+      "precio_pen": null,
+      "imagen": "46-mocaccino.jpg"
+    },
+    {
+      "n": 47,
+      "nombre": "Iced Coffee",
+      "descripcion": "Cold Brew PEN 6.00",
+      "precio_pen": null,
+      "imagen": "47-iced-coffee.jpg"
+    },
+    {
+      "n": 48,
+      "nombre": "Milk Coffee",
+      "descripcion": "Café con leche frío PEN 8.00",
+      "precio_pen": null,
+      "imagen": "48-milk-coffee.jpg"
+    }
+  ]
+}

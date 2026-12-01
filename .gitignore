@@ -1,0 +1,9 @@
+# Datos de clientes y pedidos: nunca al repositorio
+respaldos/**/data/
+# Configuración local de herramientas
+.claude/
+.codex/
+.gemini/
+.impeccable/
+.env*
+!.env.example

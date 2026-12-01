@@ -1,0 +1,279 @@
+@import "tailwindcss";
+
+/*
+  Café & Cacao José Antonio — tokens.
+  Brand colors sampled from the logo (brown #6B351B, yellow #F9B234,
+  JOSÉ orange #FC9A1D) plus the owner's palette for paper and ink.
+*/
+:root {
+  --paper: #fbedd0;
+  --paper-deep: #f1d1a4;
+  --sand: #c4915c;
+  --ink: #3a1e0b;
+  --ink-soft: #5e3a1f;
+  --roast: #6b351b;
+  --caramel: #c67527;
+  --caramel-ink: #8a4a12;
+  --orange: #fc9a1d;
+  --yellow: #f9b234;
+  --gourmet: #d21111;
+  --night: #2d1508;
+  --night-deep: #1a0c04;
+  --pen: #8a4a12;
+
+  --rule: color-mix(in oklab, var(--ink) 75%, transparent);
+  --rule-faint: color-mix(in oklab, var(--ink) 22%, transparent);
+}
+
+@theme inline {
+  --color-paper: var(--paper);
+  --color-paper-deep: var(--paper-deep);
+  --color-sand: var(--sand);
+  --color-ink: var(--ink);
+  --color-ink-soft: var(--ink-soft);
+  --color-roast: var(--roast);
+  --color-caramel: var(--caramel);
+  --color-caramel-ink: var(--caramel-ink);
+  --color-orange: var(--orange);
+  --color-yellow: var(--yellow);
+  --color-gourmet: var(--gourmet);
+  --color-night: var(--night);
+  --color-night-deep: var(--night-deep);
+
+  --font-display: var(--font-oswald);
+  --font-script: var(--font-caveat);
+  --font-sans: var(--font-alegreya);
+}
+
+html {
+  background: var(--paper);
+  color: var(--ink);
+  scroll-behavior: smooth;
+  scroll-padding-top: 5rem;
+  /* Everything is sized in rem: below ~1600px wide this is the visitor's own
+     default size; on large screens the whole page grows proportionally,
+     up to 125% at ~2560px, instead of floating small in empty margins. */
+  font-size: clamp(1rem, 0.42vw + 0.58rem, 1.25rem);
+}
+
+body {
+  background: var(--paper);
+  color: var(--ink);
+  font-family: var(--font-alegreya), ui-sans-serif, sans-serif;
+  font-size: 1.0625rem;
+  line-height: 1.55;
+  font-variant-numeric: lining-nums;
+}
+
+::selection {
+  background: var(--yellow);
+  color: var(--ink);
+}
+
+:focus-visible {
+  outline: 3px solid var(--orange);
+  outline-offset: 3px;
+  border-radius: 2px;
+}
+
+a {
+  text-underline-offset: 0.2em;
+  text-decoration-thickness: 1px;
+}
+
+html {
+  scrollbar-color: var(--roast) var(--paper-deep);
+}
+
+/* Form paper: ruled sheet the whole page is printed on. */
+.sheet {
+  background:
+    linear-gradient(var(--paper), var(--paper)) padding-box;
+  border: 2px solid var(--ink);
+}
+
+.rule-b {
+  border-bottom: 1px solid var(--rule);
+}
+
+.rule-t {
+  border-top: 1px solid var(--rule);
+}
+
+/* Field label cell, set into the top-left of a form cell like a legend. */
+.field-label {
+  font-family: var(--font-oswald);
+  font-weight: 500;
+  font-size: 0.8125rem;
+  letter-spacing: 0.16em;
+  text-transform: uppercase;
+  color: var(--ink-soft);
+}
+
+.tabular {
+  font-variant-numeric: tabular-nums lining-nums;
+}
+
+/* The catador's pen: hand-drawn strokes that draw themselves. */
+.pen-stroke {
+  fill: none;
+  stroke: var(--pen);
+  stroke-width: 2.4;
+  stroke-linecap: round;
+  stroke-linejoin: round;
+  stroke-dasharray: var(--len, 600);
+  stroke-dashoffset: var(--len, 600);
+  transition: stroke-dashoffset 620ms cubic-bezier(0.16, 1, 0.3, 1);
+}
+
+[data-marked="true"] .pen-stroke,
+.pen-stroke[data-on="true"] {
+  stroke-dashoffset: 0;
+}
+
+/* Pen marks that are part of the sheet at rest: drawn once on load. */
+.pen-stroke.pen-draw-once {
+  stroke-dashoffset: 0;
+  animation: pen-draw 900ms cubic-bezier(0.16, 1, 0.3, 1) 350ms both;
+}
+
+@keyframes pen-draw {
+  from {
+    stroke-dashoffset: var(--len, 600);
+  }
+  to {
+    stroke-dashoffset: 0;
+  }
+}
+
+/* Cover: content rises in once. */
+.hero-rise {
+  animation: hero-rise 900ms cubic-bezier(0.16, 1, 0.3, 1) both;
+}
+
+@keyframes hero-rise {
+  from {
+    opacity: 0;
+    transform: translateY(18px);
+  }
+  to {
+    opacity: 1;
+    transform: none;
+  }
+}
+
+/* Steam over the grandfather's portrait, and the scroll cue. */
+.steam {
+  stroke-dasharray: 140;
+  stroke-dashoffset: 140;
+  opacity: 0;
+  animation: steam 3.6s ease-in-out infinite;
+}
+
+@keyframes steam {
+  0% {
+    stroke-dashoffset: 140;
+    opacity: 0;
+    transform: translateY(8px);
+  }
+  30% {
+    opacity: 0.85;
+  }
+  70% {
+    stroke-dashoffset: 0;
+    opacity: 0.55;
+  }
+  100% {
+    stroke-dashoffset: -140;
+    opacity: 0;
+    transform: translateY(-10px);
+  }
+}
+
+.hero-nudge {
+  animation: nudge 2.2s ease-in-out infinite;
+}
+
+@keyframes nudge {
+  0%,
+  100% {
+    transform: translateY(0);
+  }
+  50% {
+    transform: translateY(5px);
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  html {
+    scroll-behavior: auto;
+  }
+  .hero-nudge {
+    animation: none;
+  }
+  .steam {
+    animation: none;
+    stroke-dashoffset: 0;
+    opacity: 0.7;
+  }
+  .hero-rise {
+    animation: none;
+  }
+  .pen-stroke {
+    transition: none;
+  }
+  .pen-stroke.pen-draw-once {
+    animation: none;
+  }
+}
+
+dialog::backdrop {
+  background: color-mix(in oklab, var(--night-deep) 60%, transparent);
+}
+
+/* Cacao flavour photo swaps with a short fade. */
+@keyframes cacao-in {
+  from {
+    opacity: 0;
+    transform: scale(1.02);
+  }
+  to {
+    opacity: 1;
+    transform: none;
+  }
+}
+
+
+/* Quick-prep reel: slow camera push, rising steam, warm light breathing. */
+.prep-push { animation: prep-push 6s cubic-bezier(0.25, 0.1, 0.25, 1) both; }
+@keyframes prep-push { from { transform: scale(1.02); } to { transform: scale(1.14); } }
+.prep-steam {
+  position: absolute;
+  bottom: 0;
+  width: 3.2rem;
+  height: 5rem;
+  margin-left: -1.6rem;
+  border-radius: 50%;
+  background: radial-gradient(closest-side, rgb(255 246 230 / 0.42), transparent);
+  filter: blur(10px);
+  opacity: 0;
+  animation: prep-steam 3.4s ease-out infinite;
+}
+@keyframes prep-steam {
+  0% { opacity: 0; transform: translate(0, 0) scale(0.5, 0.6); }
+  25% { opacity: 0.9; }
+  100% { opacity: 0; transform: translate(0.8rem, -6rem) scale(1.4, 1.8); }
+}
+.prep-light {
+  background: radial-gradient(ellipse at 20% 15%, rgb(255 190 110 / 0.18), transparent 60%);
+  animation: prep-light 4.5s ease-in-out infinite alternate;
+}
+@keyframes prep-light { to { opacity: 0.45; } }
+.prep-bar { width: 0; animation: prep-bar linear forwards; }
+@keyframes prep-bar { to { width: 100%; } }
+.barista-say { animation: cacao-in 520ms cubic-bezier(0.16, 1, 0.3, 1); }
+@media (prefers-reduced-motion: reduce) {
+  .prep-push, .prep-light, .barista-say { animation: none; }
+  .prep-steam { display: none; }
+  .prep-bar { width: 100%; animation: none; }
+}

@@ -1,0 +1,28 @@
+import type { NextConfig } from "next";
+
+const nextConfig: NextConfig = {
+  /* config options here */
+  cacheComponents: true,
+  partialPrefetching: true,
+  // PGlite loads its WebAssembly and data files from node_modules at runtime.
+  serverExternalPackages: ["@electric-sql/pglite"],
+  experimental: {
+    // Payment vouchers are phone screenshots (compressed in the browser first).
+    serverActions: { bodySizeLimit: "6mb" },
+  },
+  images: {
+    // Brand photography ships sharper than the default single 75 quality.
+    qualities: [75, 85, 92],
+    formats: ["image/avif", "image/webp"],
+  },
+  turbopack: {
+    rules: {
+      "*.css": {
+        loaders: ["@tailwindcss/turbopack"],
+        as: "*.css",
+      },
+    },
+  },
+};
+
+export default nextConfig;

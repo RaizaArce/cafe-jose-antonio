@@ -1,0 +1,145 @@
+// Orders, payments and their history. Plain Postgres types only, so the same
+// schema runs on PGlite now and on Supabase Postgres when the demo is published.
+// Money is stored in céntimos (integer) to avoid rounding errors.
+
+import { boolean, index, integer, pgEnum, pgTable, text, timestamp, uuid } from "drizzle-orm/pg-core";
+
+export const orderStatus = pgEnum("order_status", [
+  "pendiente_pago", // created, waiting for the customer to pay
+  "pago_en_revision", // Yape/Plin voucher uploaded, staff must check it
+  "pagado", // paid, waiting to be prepared
+  "preparando",
+  "enviado", // handed to the courier or out for delivery
+  "listo_recojo", // ready for pickup at the shop
+  "entregado",
+  "cancelado",
+]);
+
+export const deliveryMethod = pgEnum("delivery_method", ["recojo", "chiclayo", "provincia"]);
+
+export const paymentMethod = pgEnum("payment_method", ["yape", "plin", "tarjeta"]);
+
+export const paymentStatus = pgEnum("payment_status", ["iniciado", "en_revision", "aprobado", "rechazado"]);
+
+export const orderSource = pgEnum("order_source", ["web", "agente"]);
+
+export const actor = pgEnum("actor", ["cliente", "admin", "sistema", "agente"]);
+
+export const docType = pgEnum("doc_type", ["boleta", "factura"]);
+
+export const productKind = pgEnum("product_kind", ["cafe", "cacao", "regalo"]);
+
+// What can be sold online. Seeded from src/data/site.ts on first start; after
+// that the admin panel owns price and availability.
+export const products = pgTable("products", {
+  id: text().primaryKey(), // stable slug used by the cart, e.g. "gourmet"
+  kind: productKind().notNull(),
+  name: text().notNull(), // name as printed on the order
+  priceCents: integer("price_cents").notNull(),
+  image: text(),
+  options: text().array(), // grind options for coffee: "grano", "molido"
+  available: boolean().notNull().default(true),
+  sortOrder: integer("sort_order").notNull().default(0),
+  updatedAt: timestamp("updated_at", { withTimezone: true }).notNull().defaultNow(),
+});
+
+// Delivery price per district (Chiclayo) or department (provincia).
+export const shippingZones = pgTable("shipping_zones", {
+  id: uuid().primaryKey().defaultRandom(),
+  delivery: deliveryMethod().notNull(),
+  name: text().notNull(),
+  cents: integer().notNull(),
+  eta: text().notNull(), // e.g. "24 h hábiles"
+  active: boolean().notNull().default(true),
+  sortOrder: integer("sort_order").notNull().default(0),
+});
+
+// Shop-wide settings as key/value (e.g. free shipping threshold).
+export const settings = pgTable("settings", {
+  key: text().primaryKey(),
+  value: text().notNull(),
+});
+
+export const orders = pgTable(
+  "orders",
+  {
+    id: uuid().primaryKey().defaultRandom(),
+    code: text().notNull().unique(), // public order number, e.g. JA-1042
+    accessToken: text("access_token").notNull(), // lets the customer open their order page
+    status: orderStatus().notNull().default("pendiente_pago"),
+    source: orderSource().notNull().default("web"),
+
+    customerName: text("customer_name").notNull(),
+    phone: text().notNull(),
+    email: text(),
+    delivery: deliveryMethod().notNull(),
+    address: text(),
+    city: text(), // district in Chiclayo or city in provincia
+    reference: text(),
+    notes: text(),
+    docType: docType("doc_type").notNull().default("boleta"),
+    docNumber: text("doc_number"), // DNI (boleta, optional) or RUC (factura)
+    businessName: text("business_name"), // razón social, factura only
+
+    subtotalCents: integer("subtotal_cents").notNull(),
+    shippingCents: integer("shipping_cents").notNull(),
+    totalCents: integer("total_cents").notNull(),
+
+    carrier: text(),
+    trackingCode: text("tracking_code"),
+
+    createdAt: timestamp("created_at", { withTimezone: true }).notNull().defaultNow(),
+    updatedAt: timestamp("updated_at", { withTimezone: true }).notNull().defaultNow(),
+    paidAt: timestamp("paid_at", { withTimezone: true }),
+  },
+  (t) => [index("orders_status_idx").on(t.status), index("orders_created_idx").on(t.createdAt)],
+);
+
+export const orderItems = pgTable("order_items", {
+  id: uuid().primaryKey().defaultRandom(),
+  orderId: uuid("order_id")
+    .notNull()
+    .references(() => orders.id, { onDelete: "cascade" }),
+  productId: text("product_id").notNull(),
+  // Snapshot at purchase time: later catalogue changes never alter an order.
+  name: text().notNull(),
+  option: text(),
+  unitPriceCents: integer("unit_price_cents").notNull(),
+  qty: integer().notNull(),
+});
+
+export const payments = pgTable("payments", {
+  id: uuid().primaryKey().defaultRandom(),
+  orderId: uuid("order_id")
+    .notNull()
+    .references(() => orders.id, { onDelete: "cascade" }),
+  method: paymentMethod().notNull(),
+  status: paymentStatus().notNull(),
+  amountCents: integer("amount_cents").notNull(),
+  operationNumber: text("operation_number"), // Yape/Plin operation number, if given
+  voucherFile: text("voucher_file"), // file name inside the private vouchers folder
+  providerRef: text("provider_ref"), // gateway transaction id
+  reviewNote: text("review_note"),
+  createdAt: timestamp("created_at", { withTimezone: true }).notNull().defaultNow(),
+  reviewedAt: timestamp("reviewed_at", { withTimezone: true }),
+});
+
+export const orderEvents = pgTable("order_events", {
+  id: uuid().primaryKey().defaultRandom(),
+  orderId: uuid("order_id")
+    .notNull()
+    .references(() => orders.id, { onDelete: "cascade" }),
+  actor: actor().notNull(),
+  message: text().notNull(),
+  createdAt: timestamp("created_at", { withTimezone: true }).notNull().defaultNow(),
+});
+
+export type Order = typeof orders.$inferSelect;
+export type OrderItem = typeof orderItems.$inferSelect;
+export type Payment = typeof payments.$inferSelect;
+export type OrderEvent = typeof orderEvents.$inferSelect;
+export type OrderStatus = (typeof orderStatus.enumValues)[number];
+export type DeliveryMethod = (typeof deliveryMethod.enumValues)[number];
+export type PaymentMethod = (typeof paymentMethod.enumValues)[number];
+export type Product = typeof products.$inferSelect;
+export type ShippingZone = typeof shippingZones.$inferSelect;
