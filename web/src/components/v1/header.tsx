@@ -13,14 +13,14 @@ export { sections } from "./sections";
 export function Wordmark({ light, size = "md" }: { light?: boolean; size?: "md" | "lg" }) {
   const lg = size === "lg";
   return (
-    <Link href="/" className={`flex shrink-0 items-center gap-2.5 no-underline ${light ? "text-crema" : "text-cafe"}`} aria-label="Café & Cacao José Antonio, inicio">
-      <span className={`relative block shrink-0 overflow-hidden rounded-[0.625rem] bg-logo shadow-[0_1px_2px_rgb(46_26_13/0.2)] ${lg ? "h-16 w-16 sm:h-[4.5rem] sm:w-[4.5rem]" : "h-12 w-12 sm:h-14 sm:w-14"}`}>
+    <Link href="/" className={`flex shrink-0 items-center gap-2.5 no-underline lg:gap-3.5 ${light ? "text-crema" : "text-cafe"}`} aria-label="Café & Cacao José Antonio, inicio">
+      <span className={`relative block shrink-0 overflow-hidden rounded-[0.625rem] bg-logo shadow-[0_1px_2px_rgb(46_26_13/0.2)] ${lg ? "h-16 w-16 sm:h-[4.5rem] sm:w-[4.5rem]" : "h-14 w-14 sm:h-[4.5rem] sm:w-[4.5rem] lg:h-[5.5rem] lg:w-[5.5rem]"}`}>
         <Image src="/img/logo-abuelo.svg" alt="" fill unoptimized priority className="object-cover" />
       </span>
       <span className="whitespace-nowrap leading-none">
-        <span className={`block text-[0.625rem] font-bold uppercase tracking-[0.18em] ${light ? "text-crema/80" : "text-cafe-2"}`}>Café &amp; Cacao</span>
-        <span className={`block font-serif font-extrabold tracking-[0.02em] text-dorado ${lg ? "text-[2rem]" : "text-[1.625rem] sm:text-[1.875rem]"}`} style={{ lineHeight: 0.95 }}>JOSÉ</span>
-        <span className={`-mt-0.5 block font-brush ${light ? "text-crema" : "text-cafe"} ${lg ? "text-[1.375rem]" : "text-[1.125rem] sm:text-[1.25rem]"}`} style={{ lineHeight: 1 }}>Antonio</span>
+        <span className={`block text-[0.625rem] font-bold uppercase tracking-[0.18em] lg:text-[0.75rem] ${light ? "text-crema/80" : "text-cafe-2"}`}>Café &amp; Cacao</span>
+        <span className={`block font-serif font-extrabold tracking-[0.02em] text-dorado ${lg ? "text-[2rem]" : "text-[1.75rem] sm:text-[2.25rem] lg:text-[2.75rem]"}`} style={{ lineHeight: 0.95 }}>JOSÉ</span>
+        <span className={`-mt-0.5 block font-brush ${light ? "text-crema" : "text-cafe"} ${lg ? "text-[1.375rem]" : "text-[1.25rem] sm:text-[1.5rem] lg:text-[1.75rem]"}`} style={{ lineHeight: 1 }}>Antonio</span>
       </span>
     </Link>
   );
@@ -29,7 +29,7 @@ export function Wordmark({ light, size = "md" }: { light?: boolean; size?: "md" 
 export function V1Header() {
   return (
     <header className="sticky top-0 z-30 border-b border-kraft/80 bg-crema/95 shadow-[0_2px_12px_-6px_rgb(46_26_13/0.18)] backdrop-blur supports-[backdrop-filter]:bg-crema/90">
-      <div className="v1-wrap flex min-h-[4.75rem] items-center gap-3 sm:min-h-[5.5rem]">
+      <div className="v1-wrap flex min-h-[5rem] items-center gap-3 py-2 sm:min-h-[6rem] lg:min-h-[7.25rem]">
         <Wordmark />
 
         <nav aria-label="Secciones" className="ml-auto hidden xl:block">

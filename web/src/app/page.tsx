@@ -1,12 +1,9 @@
 import Link from "next/link";
 import Image from "next/image";
-import { Suspense } from "react";
 import { V1Footer } from "@/components/v1/footer";
 import { V1Header } from "@/components/v1/header";
 import { IconCacao, IconDiamond, IconHandshake, IconHeadset, IconLeaf, IconShield, IconTruck } from "@/components/v1/icons";
 import { business } from "@/data/site";
-import { listPublicCatalog, type PublicProduct } from "@/lib/catalog";
-import { ProductCard } from "@/components/v1/product-card";
 import { siteUrl } from "@/lib/site-url";
 
 // Structured data (schema.org) for search engines. No prices: they are not validated yet.
@@ -38,12 +35,10 @@ const jsonLd = {
 
 const facts = [
   { Icon: IconLeaf, title: "Café de Especialidad", color: "text-wa" },
-  { Icon: IconCacao, title: "Cacao Peruano", color: "text-roast" },
-  { Icon: IconDiamond, title: "Calidad Garantizada", color: "text-wa" },
+  { Icon: IconCacao, title: "Cacao Peruano", color: "text-[#b5561c]" },
+  { Icon: IconDiamond, title: "Calidad Garantizada", color: "text-[#1f7f78]" },
   { Icon: IconHandshake, title: "Compromiso con el Productor", color: "text-wa" },
 ];
-
-const featuredIds = ["clasico", "gourmet", "premium", "tableta-70"];
 
 const strip = [
   { Icon: IconTruck, t: "Envíos a todo el Perú", d: "Coordinados contigo por WhatsApp" },
@@ -52,9 +47,9 @@ const strip = [
 ];
 
 const bags = [
-  { src: "/img/real/cafe-clasico.jpg", alt: "Bolsa de Café José Antonio Clásico", pos: "50% 55%" },
-  { src: "/img/real/cafe-gourmet.jpg", alt: "Bolsa de Café José Antonio Gourmet", pos: "50% 55%" },
-  { src: "/img/real/cafe-premium.jpg", alt: "Bolsa de Café José Antonio Premium", pos: "50% 55%" },
+  { src: "/img/recorte/cafe-clasico.webp", alt: "Bolsa de Café José Antonio Clásico", w: "w-[30%]" },
+  { src: "/img/recorte/cafe-gourmet.webp", alt: "Bolsa de Café José Antonio Gourmet", w: "w-[40%]" },
+  { src: "/img/recorte/cafe-premium.webp", alt: "Bolsa de Café José Antonio Premium", w: "w-[26%]" },
 ];
 
 export default function Home() {
@@ -99,7 +94,7 @@ export default function Home() {
                 key={title}
                 className={`flex flex-col items-center gap-3 px-3 py-7 text-center sm:py-9 ${i % 2 ? "border-l border-kraft" : ""} ${i > 1 ? "border-t border-kraft lg:border-t-0" : ""} ${i === 2 ? "lg:border-l" : ""}`}
               >
-                <Icon className={`h-10 w-10 ${color}`} />
+                <Icon className={`h-12 w-12 sm:h-[3.25rem] sm:w-[3.25rem] ${color}`} />
                 <span className="max-w-[14ch] font-serif text-[0.9375rem] font-bold leading-snug text-cafe sm:text-[1.0625rem]">{title}</span>
               </li>
             ))}
@@ -119,27 +114,25 @@ export default function Home() {
                   Ver Tienda <span aria-hidden className="arr">→</span>
                 </Link>
               </div>
-              <ul className="grid min-w-0 grid-cols-3 gap-3 sm:gap-5">
-                {bags.map((b, i) => (
-                  <li key={b.src} className={`relative aspect-[3/4] overflow-hidden rounded-2xl bg-crema-2 shadow-[0_18px_40px_-18px_rgb(0_0_0/0.6)] ring-1 ring-white/40 ${i === 1 ? "lg:-translate-y-4" : "lg:translate-y-3"}`}>
-                    <Image src={b.src} alt={b.alt} fill sizes="(min-width: 1024px) 15rem, 30vw" className="object-cover" style={{ objectPosition: b.pos }} />
-                  </li>
-                ))}
-              </ul>
-            </div>
-          </div>
-
-          <div className="v1-wrap v1-section">
-            <div className="flex flex-wrap items-end justify-between gap-x-8 gap-y-3">
-              <div>
-                <p className="v1-eyebrow">Destacados</p>
-                <h3 className="v1-h2 mt-2">Destacados</h3>
+              <div className="relative mx-auto h-[clamp(16rem,10rem+24vw,26rem)] w-full max-w-[36rem]">
+                <Image
+                  src="/img/stock/mazorca-cacao.jpg"
+                  alt=""
+                  width={320}
+                  height={320}
+                  sizes="10rem"
+                  className="absolute bottom-[4%] right-0 hidden aspect-square w-[24%] rounded-full object-cover object-[75%_50%] shadow-[0_14px_24px_-10px_rgb(0_0_0/0.55)] sm:block"
+                />
+                <div aria-hidden className="absolute inset-x-[6%] bottom-[2%] h-[10%] rounded-[50%] bg-black/45 blur-xl" />
+                <ul className="absolute inset-0 flex items-end justify-center">
+                  {bags.map((b, i) => (
+                    <li key={b.src} className={`relative h-full ${b.w} ${i === 1 ? "z-10 -mx-[4%]" : "z-0 pb-[1%]"}`}>
+                      <Image src={b.src} alt={b.alt} fill sizes="(min-width: 1024px) 14rem, 33vw" className="object-contain object-bottom drop-shadow-[0_14px_14px_rgb(0_0_0/0.45)]" />
+                    </li>
+                  ))}
+                </ul>
               </div>
-              <Link href="/tienda" className="v1-link">Ver toda la tienda <span aria-hidden>→</span></Link>
             </div>
-            <Suspense fallback={<p className="py-10 text-cafe-3">Cargando productos…</p>}>
-              <Featured />
-            </Suspense>
           </div>
         </section>
 
@@ -199,14 +192,3 @@ export default function Home() {
   );
 }
 
-async function Featured() {
-  const catalog = await listPublicCatalog();
-  const items = featuredIds.map((id) => catalog.find((p) => p.id === id)).filter((p): p is PublicProduct => !!p);
-  return (
-    <ul className="mt-8 grid grid-cols-2 gap-4 sm:gap-6 lg:grid-cols-4">
-      {items.map((p) => (
-        <ProductCard key={p.id} p={p} />
-      ))}
-    </ul>
-  );
-}

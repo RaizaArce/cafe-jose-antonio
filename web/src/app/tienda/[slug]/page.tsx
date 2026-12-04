@@ -6,6 +6,7 @@ import { Suspense } from "react";
 import { V1Footer } from "@/components/v1/footer";
 import { V1Header } from "@/components/v1/header";
 import { ProductBuy } from "@/components/v1/product-buy";
+import { isCutout } from "@/components/v1/product-card";
 import { getPublicProduct } from "@/lib/catalog";
 
 export async function generateMetadata({ params }: PageProps<"/tienda/[slug]">): Promise<Metadata> {
@@ -38,9 +39,16 @@ async function Detail({ params }: { params: PageProps<"/tienda/[slug]">["params"
         <Link href="/tienda" className="inline-block py-1 text-cafe-3 no-underline hover:underline">Tienda</Link> <span aria-hidden>/</span> <span aria-current="page">{p.name}</span>
       </nav>
       <div className="mt-6 grid gap-10 lg:grid-cols-[minmax(0,7fr)_minmax(0,5fr)] lg:gap-16">
-        <div className="v1-card relative aspect-[4/5] overflow-hidden bg-crema-2">
+        <div className={`v1-card relative aspect-[4/5] overflow-hidden ${isCutout(p.image) ? "bg-[#fbf7f1]" : "bg-crema-2"}`}>
           {p.image ? (
-            <Image src={p.image} alt={p.name} fill priority sizes="(min-width: 1024px) 44rem, 100vw" className="v1-grade object-cover" />
+            <Image
+              src={p.image}
+              alt={p.name}
+              fill
+              priority
+              sizes="(min-width: 1024px) 44rem, 100vw"
+              className={isCutout(p.image) ? "object-contain p-[10%] drop-shadow-[0_18px_20px_rgb(46_26_13/0.22)]" : "v1-grade object-cover"}
+            />
           ) : (
             <Image src="/img/logo-abuelo.svg" alt="" fill unoptimized className="object-contain p-[25%] opacity-15 grayscale" />
           )}

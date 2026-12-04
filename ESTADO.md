@@ -15,6 +15,8 @@
 
 - 04/12/2026: rediseño fiel a la maqueta del ingeniero (Montserrat + Inter, banners con foto, tarjetas blancas, pie crema). Fotos de stock libres en `web/public/img/stock/` (créditos: `docs/creditos-fotos.md`). Falta visto bueno de la dueña.
 
+- 04/12/2026: recortes rembg (5 productos) en `web/public/img/recorte/`, CATALOG_VERSION 3, logo más grande, iconos de valores a color, sin "Destacados" en inicio. Sin commit.
+
 ## Brechas con la spec
 - Faltan: Cultura del café y cacao, formulario de contacto, páginas propias de Historia y Tienda, compra por WhatsApp por producto con enlace.
 - Falta descripción por producto (la da la empresa).

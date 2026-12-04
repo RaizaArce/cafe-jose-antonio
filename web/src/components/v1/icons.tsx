@@ -79,32 +79,35 @@ export const IconTikTok = ({ className }: P) => (
   </svg>
 );
 
+const tinted = { ...base, strokeWidth: 1.7 } as const;
+
+// Value-strip icons: coloured stroke with a soft tint of the same colour.
 export const IconLeaf = ({ className }: P) => (
-  <svg viewBox="0 0 32 32" className={className} aria-hidden {...base}>
-    <path d="M6 26 C6 14 13 6 27 5 C27 19 19 26 8 25" />
-    <path d="M6 26 C10 20 15 15 21 11" />
+  <svg viewBox="0 0 32 32" className={className} aria-hidden {...tinted}>
+    <path d="M7 25 C5 14 12 5.5 27 4.5 C28 19 20 27 9 25.5 Z" fill="currentColor" fillOpacity={0.16} />
+    <path d="M5 28 C9 21 14 15.5 21.5 10.5" />
+    <path d="M13 17.5 l-1.2 -4.5 M17 14.2 l3.8 0.6" />
   </svg>
 );
 
 export const IconCacao = ({ className }: P) => (
-  <svg viewBox="0 0 32 32" className={className} aria-hidden {...base}>
-    <path d="M7 25 C3 19 8 8 18 5 C25 3 29 8 26 15 C23 23 12 29 7 25 Z" />
-    <path d="M9 22 C12 16 17 11 24 8" />
-    <path d="M12 12.5 c1 1.5 1.3 3.2 1 5" />
-    <path d="M17.5 9 c1 1.5 1.3 3.2 1 5" />
+  <svg viewBox="0 0 32 32" className={className} aria-hidden {...tinted}>
+    <path d="M7 25.5 C3 19.5 8 8 18 5 C25 3 29.5 8 26.5 15 C23.5 23 12.5 29.5 7 25.5 Z" fill="currentColor" fillOpacity={0.16} />
+    <path d="M9 23 C12.5 16.5 17.5 11 24.5 8" />
+    <path d="M11.5 12.5 c1.2 1.6 1.5 3.6 1 5.6 M16.5 9 c1.2 1.6 1.5 3.6 1 5.6 M15 20.5 c1.6 -.6 3.5 -.4 5 .6" />
   </svg>
 );
 
 export const IconDiamond = ({ className }: P) => (
-  <svg viewBox="0 0 32 32" className={className} aria-hidden {...base}>
-    <path d="M4 12 L9.5 5 H22.5 L28 12 L16 27 Z" />
-    <path d="M4 12 H28 M12.5 5 L11 12 L16 27 L21 12 L19.5 5" />
+  <svg viewBox="0 0 32 32" className={className} aria-hidden {...tinted}>
+    <path d="M3.5 12 L9.5 4.5 H22.5 L28.5 12 L16 28 Z" fill="currentColor" fillOpacity={0.16} />
+    <path d="M3.5 12 H28.5 M12.5 4.5 L11 12 L16 28 L21 12 L19.5 4.5" />
   </svg>
 );
 
 export const IconHandshake = ({ className }: P) => (
-  <svg viewBox="0 0 32 32" className={className} aria-hidden {...base}>
-    <path d="M2.5 12 L7 9 L11 16 L7 19 Z M29.5 12 L25 9 L21 16 L25 19 Z" />
+  <svg viewBox="0 0 32 32" className={className} aria-hidden {...tinted}>
+    <path d="M2 11.5 L7 8.5 L11.5 16.5 L7 19.5 Z M30 11.5 L25 8.5 L20.5 16.5 L25 19.5 Z" fill="currentColor" fillOpacity={0.16} />
     <path d="M9.5 10 C12 8 14 8 16.5 9.5 L13 12.5 c-.8 .8 .2 2.3 1.5 1.6 L18 12 L23 16.5" />
     <path d="M9 17.5 L13 21.5 c.8 .8 2 .3 1.8-.8 M12 19 l3.5 3.5 c.8 .8 2 .2 1.8-.9 M15 18.5 l3.5 3 c.9 .7 2-.1 1.6-1.1 M17.5 16.8 l3.2 2.6 c.9 .6 2-.4 1.4-1.3" />
   </svg>

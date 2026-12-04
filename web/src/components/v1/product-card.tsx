@@ -3,6 +3,9 @@ import type { PublicProduct } from "@/lib/catalog";
 import { AddToOrder } from "./add-to-order";
 import { priceLine } from "./price";
 
+/** Background-removed product photos (transparent WebP) are shown whole. */
+export const isCutout = (src: string | null) => !!src?.startsWith("/img/recorte/");
+
 // Framing per photo (they are phone shots with different backgrounds).
 const focus: Record<string, string> = {
   clasico: "50% 60%",
@@ -15,9 +18,10 @@ const categoryNames: Record<string, string> = { cafe: "Café", cacao: "Cacao", c
 export function ProductCard({ p }: { p: PublicProduct }) {
   const { text, from } = priceLine(p);
   const href = `/tienda/${p.id}`;
+  const cut = isCutout(p.image);
   return (
     <li className="v1-card group/card flex min-w-0 flex-col overflow-hidden transition-shadow hover:shadow-[0_2px_4px_rgb(46_26_13/0.06),0_16px_32px_-14px_rgb(46_26_13/0.28)]">
-      <a href={href} className="group relative block aspect-square overflow-hidden bg-crema-2" tabIndex={-1} aria-hidden>
+      <a href={href} className={`group relative block aspect-square overflow-hidden ${cut ? "bg-[#fbf7f1]" : "bg-crema-2"}`} tabIndex={-1} aria-hidden>
         {p.image ? (
           <Image
             src={p.image}
