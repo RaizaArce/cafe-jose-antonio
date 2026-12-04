@@ -17,18 +17,18 @@ export default function AsistentePage() {
       title="Asistente IA"
       subtitle="Estamos aquí para ayudarte."
       aside={
-        <span aria-hidden className="hidden h-32 w-32 place-items-center rounded-full border-2 border-dorado/60 bg-crema/10 text-dorado sm:grid lg:h-40 lg:w-40">
-          <IconRobot className="h-20 w-20 lg:h-24 lg:w-24" />
+        <span aria-hidden className="hidden h-28 w-28 place-items-center rounded-full border border-crema/30 text-crema/90 sm:grid lg:h-32 lg:w-32">
+          <IconRobot className="h-14 w-14 lg:h-16 lg:w-16" />
         </span>
       }
     >
       <section className="mx-auto grid max-w-[72rem] gap-8 px-4 py-12 sm:px-8 sm:py-16 md:grid-cols-[minmax(0,1.2fr)_minmax(0,1fr)]">
         <div className="v1-card p-6 sm:p-8">
-          <h2 className="text-[1.6rem] font-extrabold leading-tight">¿En qué te ayudamos?</h2>
+          <h2 className="text-[1.6rem] font-bold leading-tight tracking-tight">¿En qué te ayudamos?</h2>
           <ul className="mt-5 space-y-3">
             {helps.map((h) => (
               <li key={h} className="flex items-center gap-3 text-[1.1rem]">
-                <span aria-hidden className="grid h-7 w-7 shrink-0 place-items-center rounded-full bg-[var(--wa)] text-[0.9rem] font-bold text-white">✓</span>
+                <span aria-hidden className="shrink-0 text-[1.2rem] font-bold text-[var(--wa-2)]">✓</span>
                 {h}
               </li>
             ))}
@@ -47,7 +47,7 @@ export default function AsistentePage() {
         </div>
 
         <aside className="v1-card bg-crema-2 p-6 sm:p-8">
-          <h2 className="text-[1.6rem] font-extrabold leading-tight">Contacto</h2>
+          <h2 className="text-[1.6rem] font-bold leading-tight tracking-tight">Contacto</h2>
           <p className="text-cafe-3">Estamos cerca de ti.</p>
           <dl className="mt-5 space-y-3 text-[1.05rem]">
             <div><dt className="font-bold">Dirección</dt><dd className="text-cafe-2">{business.address}</dd></div>

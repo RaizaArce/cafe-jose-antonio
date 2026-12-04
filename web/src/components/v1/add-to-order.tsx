@@ -33,7 +33,8 @@ export function AddToOrder({
       }}
     >
       <IconCart className="h-5 w-5 shrink-0" />
-      <span aria-live="polite">{done ? "¡Agregado!" : "Agregar al pedido"}</span>
+      <span>{done ? "¡Agregado!" : "Agregar al pedido"}</span>
+      <span className="sr-only" aria-live="polite">{done ? `${item.name} agregado al pedido` : ""}</span>
     </button>
   );
 }

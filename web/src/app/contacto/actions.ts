@@ -36,7 +36,7 @@ export async function sendContact(_prev: ContactState, form: FormData): Promise<
   if (!parsed.success) return { error: parsed.error.issues[0]?.message ?? "Revisa los datos." };
 
   const h = await headers();
-  const ip = h.get("x-forwarded-for")?.split(",")[0]?.trim() || h.get("x-real-ip") || "local";
+  const ip = h.get("x-real-ip") || h.get("x-vercel-forwarded-for")?.split(",")[0]?.trim() || h.get("x-forwarded-for")?.split(",")[0]?.trim() || "local";
   const ipHash = hashIp(ip);
   if ((await recentFrom(ipHash)) >= MAX_PER_HOUR) return { error: "Recibimos varios mensajes tuyos. Inténtalo más tarde o escríbenos por WhatsApp." };
 

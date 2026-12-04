@@ -2,6 +2,7 @@
 
 import { useSyncExternalStore } from "react";
 import { formatCents } from "@/lib/money";
+import { siteUrl } from "@/lib/site-url";
 
 // "Mi pedido": the cart icon of the mock-up. It only gathers products in the
 // browser (localStorage) and sends them in ONE WhatsApp message; no payment.
@@ -22,10 +23,26 @@ const EMPTY: CartItem[] = [];
 let cache: CartItem[] | null = null;
 const listeners = new Set<() => void>();
 
+function isItem(x: unknown): x is CartItem {
+  if (!x || typeof x !== "object") return false;
+  const i = x as Record<string, unknown>;
+  return (
+    typeof i.key === "string" &&
+    typeof i.productId === "string" &&
+    typeof i.name === "string" &&
+    (i.priceCents === null || typeof i.priceCents === "number") &&
+    typeof i.qty === "number" &&
+    Number.isFinite(i.qty) &&
+    i.qty >= 1
+  );
+}
+
 function read(): CartItem[] {
   if (cache) return cache;
   try {
-    cache = JSON.parse(localStorage.getItem(KEY) ?? "[]") as CartItem[];
+    localStorage.removeItem("ja-pedido-v1"); // old prototype key
+    const raw: unknown = JSON.parse(localStorage.getItem(KEY) ?? "[]");
+    cache = Array.isArray(raw) ? raw.filter(isItem) : [];
   } catch {
     cache = [];
   }
@@ -34,7 +51,11 @@ function read(): CartItem[] {
 
 function write(items: CartItem[]) {
   cache = items;
-  localStorage.setItem(KEY, JSON.stringify(items));
+  try {
+    localStorage.setItem(KEY, JSON.stringify(items));
+  } catch {
+    // Private mode or full storage: keep the order in memory for this visit.
+  }
   listeners.forEach((l) => l());
 }
 
@@ -59,6 +80,7 @@ export function useCart() {
 
 export function addToCart(item: Omit<CartItem, "key" | "qty">, qty = 1) {
   const key = [item.productId, item.presentation, item.option].filter(Boolean).join("|");
+  cache = null;
   const items = read();
   const found = items.find((i) => i.key === key);
   write(
@@ -69,10 +91,12 @@ export function addToCart(item: Omit<CartItem, "key" | "qty">, qty = 1) {
 }
 
 export function setQty(key: string, qty: number) {
+  cache = null;
   write(read().map((i) => (i.key === key ? { ...i, qty: Math.min(99, Math.max(1, qty)) } : i)));
 }
 
 export function removeItem(key: string) {
+  cache = null;
   write(read().filter((i) => i.key !== key));
 }
 
@@ -85,7 +109,8 @@ export function cartTotal(items: CartItem[]) {
   return { cents: known.reduce((s, i) => s + (i.priceCents ?? 0) * i.qty, 0), pending: known.length < items.length };
 }
 
-export function cartMessage(items: CartItem[], origin: string) {
+export function cartMessage(items: CartItem[], fallbackOrigin: string) {
+  const origin = process.env.NEXT_PUBLIC_SITE_URL ? siteUrl : fallbackOrigin;
   const { cents, pending } = cartTotal(items);
   const lines = items.map((i) => {
     const name = [i.name, i.presentation].filter(Boolean).join(" · ") + (i.option ? ` (${i.option})` : "");

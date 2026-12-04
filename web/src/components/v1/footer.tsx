@@ -22,7 +22,7 @@ const socials = [
 
 export function V1Footer() {
   return (
-    <footer id="contacto" className="bg-crema-2 text-cafe">
+    <footer className="bg-crema-2 text-cafe">
       <div className="border-t-4 border-dorado">
         <div className="mx-auto grid max-w-[84rem] items-center gap-8 px-4 py-9 sm:px-8 md:grid-cols-[auto_1fr_auto]">
           <Link href="/" className="flex items-center gap-3 no-underline">

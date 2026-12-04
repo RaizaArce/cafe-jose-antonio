@@ -34,7 +34,7 @@ export function ProductBuy({ id, name, image, presentations, options, path }: { 
           <legend className="font-bold">Presentación</legend>
           <div className="mt-2 flex flex-wrap gap-2">
             {presentations.map((s) => (
-              <label key={s.id} className={`cursor-pointer rounded-full border px-4 py-2 has-[:checked]:border-cafe has-[:checked]:bg-cafe has-[:checked]:text-crema ${s.available ? "border-kraft" : "border-kraft opacity-50"}`}>
+              <label key={s.id} className={`cursor-pointer rounded-md border px-4 py-2 has-[:checked]:border-cafe has-[:checked]:bg-cafe has-[:checked]:text-crema ${s.available ? "border-kraft" : "border-kraft opacity-50"}`}>
                 <input type="radio" name="size" value={s.id} checked={s.id === size.id} disabled={!s.available} onChange={() => setSizeId(s.id)} className="sr-only" />
                 {s.label}
                 {!s.available && " · agotado"}
@@ -48,7 +48,7 @@ export function ProductBuy({ id, name, image, presentations, options, path }: { 
           <legend className="font-bold">Molienda</legend>
           <div className="mt-2 flex flex-wrap gap-2">
             {options.map((o) => (
-              <label key={o} className="cursor-pointer rounded-full border border-kraft px-4 py-2 has-[:checked]:border-cafe has-[:checked]:bg-cafe has-[:checked]:text-crema">
+              <label key={o} className="cursor-pointer rounded-md border border-kraft px-4 py-2 has-[:checked]:border-cafe has-[:checked]:bg-cafe has-[:checked]:text-crema">
                 <input type="radio" name="option" value={o} checked={o === option} onChange={() => setOption(o)} className="sr-only" />
                 {optionNames[o] ?? o}
               </label>

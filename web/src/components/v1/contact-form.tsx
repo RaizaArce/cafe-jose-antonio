@@ -33,10 +33,10 @@ export function ContactForm() {
       <div aria-hidden className="absolute -left-[9999px] h-0 overflow-hidden">
         <label>No llenar <input name="website" tabIndex={-1} autoComplete="off" /></label>
       </div>
-      <label className="font-bold">Nombre<input name="name" required maxLength={80} autoComplete="name" className={field} /></label>
-      <label className="font-bold">Correo o celular<input name="contact" required maxLength={120} autoComplete="email" className={field} /></label>
-      <label className="font-bold">Asunto <span className="font-normal text-cafe-3">(opcional)</span><input name="subject" maxLength={80} className={field} /></label>
-      <label className="font-bold">Mensaje<textarea name="body" required minLength={10} maxLength={2000} rows={5} className={field} /></label>
+      <label className="font-bold">Nombre<input name="name" aria-invalid={state.error ? true : undefined} aria-describedby={state.error ? "contacto-error" : undefined} required maxLength={80} autoComplete="name" className={field} /></label>
+      <label className="font-bold">Correo o celular<input name="contact" aria-invalid={state.error ? true : undefined} aria-describedby={state.error ? "contacto-error" : undefined} required maxLength={120} autoComplete="email" className={field} /></label>
+      <label className="font-bold">Asunto <span className="font-normal text-cafe-3">(opcional)</span><input name="subject" aria-invalid={state.error ? true : undefined} aria-describedby={state.error ? "contacto-error" : undefined} maxLength={80} className={field} /></label>
+      <label className="font-bold">Mensaje<textarea name="body" aria-invalid={state.error ? true : undefined} aria-describedby={state.error ? "contacto-error" : undefined} required minLength={10} maxLength={2000} rows={5} className={field} /></label>
       <label className="flex items-start gap-2 text-[0.95rem] text-cafe-2">
         <input type="checkbox" name="privacy" required className="mt-1 h-4 w-4 shrink-0" />
         <span>
@@ -44,7 +44,7 @@ export function ContactForm() {
           Personales. Puedo pedir que se eliminen escribiendo por WhatsApp.
         </span>
       </label>
-      {state.error && <p role="alert" className="font-medium text-[#a12a1c]">{state.error}</p>}
+      {state.error && <p id="contacto-error" role="alert" className="font-medium text-[#a12a1c]">{state.error}</p>}
       <button type="submit" disabled={pending} className="v1-btn v1-btn-cafe w-full justify-center sm:w-fit disabled:opacity-60">
         {pending ? "Enviando…" : "Enviar mensaje"}
       </button>

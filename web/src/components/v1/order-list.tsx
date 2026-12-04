@@ -1,14 +1,22 @@
 "use client";
 
 import Image from "next/image";
+import { useSyncExternalStore } from "react";
 import Link from "next/link";
 import { formatCents } from "@/lib/money";
 import { cartMessage, cartTotal, clearCart, removeItem, setQty, useCart } from "@/lib/wa-cart";
 import { whatsappLink } from "@/lib/whatsapp";
 import { IconCart, IconWhatsApp } from "./icons";
 
+const noop = () => () => {};
+
 export function OrderList() {
   const items = useCart();
+  // False on the server and during hydration: avoids flashing "empty order".
+  const ready = useSyncExternalStore(noop, () => true, () => false);
+  if (!ready) {
+    return <div className="v1-card px-6 py-14 text-center text-cafe-3" role="status">Cargando tu pedido…</div>;
+  }
   if (!items.length) {
     return (
       <div className="v1-card flex flex-col items-center px-6 py-14 text-center">
@@ -34,11 +42,11 @@ export function OrderList() {
               <p className="text-[0.95rem] tabular">{i.priceCents === null ? "Precio por confirmar" : `${formatCents(i.priceCents)} c/u`}</p>
             </div>
             <div className="flex items-center gap-1" role="group" aria-label={`Cantidad de ${i.name}`}>
-              <button type="button" onClick={() => setQty(i.key, i.qty - 1)} className="grid h-9 w-9 place-items-center rounded-full border border-kraft" aria-label="Quitar uno">−</button>
+              <button type="button" onClick={() => setQty(i.key, i.qty - 1)} className="grid h-9 w-9 place-items-center rounded-md border border-kraft disabled:opacity-40" disabled={i.qty <= 1} aria-label={`Quitar uno de ${i.name}`}>−</button>
               <span className="w-8 text-center font-bold tabular">{i.qty}</span>
-              <button type="button" onClick={() => setQty(i.key, i.qty + 1)} className="grid h-9 w-9 place-items-center rounded-full border border-kraft" aria-label="Agregar uno">+</button>
+              <button type="button" onClick={() => setQty(i.key, i.qty + 1)} className="grid h-9 w-9 place-items-center rounded-md border border-kraft" aria-label={`Agregar uno de ${i.name}`}>+</button>
             </div>
-            <button type="button" onClick={() => removeItem(i.key)} className="text-[0.95rem] text-cafe-3 underline hover:text-cafe">Quitar</button>
+            <button type="button" onClick={() => removeItem(i.key)} aria-label={`Quitar ${i.name} del pedido`} className="text-[0.95rem] text-cafe-3 underline hover:text-cafe">Quitar</button>
           </li>
         ))}
       </ul>
@@ -60,7 +68,7 @@ export function OrderList() {
         >
           <IconWhatsApp className="h-5 w-5" /> Enviar pedido por WhatsApp
         </button>
-        <button type="button" onClick={clearCart} className="mt-3 w-full text-[0.95rem] text-cafe-3 underline hover:text-cafe">
+        <button type="button" onClick={() => window.confirm("¿Vaciar todo el pedido?") && clearCart()} className="mt-3 w-full text-[0.95rem] text-cafe-3 underline hover:text-cafe">
           Vaciar pedido
         </button>
       </aside>

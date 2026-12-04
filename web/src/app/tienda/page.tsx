@@ -60,7 +60,7 @@ async function Catalog({ searchParams }: { searchParams: PageProps<"/tienda">["s
   };
   const count = (cat?: string) => all.filter((p) => (!cat || p.category === cat) && (!onlyAvailable || p.available)).length;
   const row = (on: boolean) =>
-    `flex items-center gap-3 rounded-md px-3 py-2.5 text-[1rem] font-medium no-underline whitespace-nowrap ${on ? "bg-cafe text-crema" : "text-cafe hover:bg-crema-2"}`;
+    `flex items-center gap-3 rounded-r-md px-3 py-2.5 text-[1rem] font-medium no-underline whitespace-nowrap ${on ? "border-l-2 border-dorado-2 bg-crema-2 font-semibold text-cafe" : "border-l-2 border-transparent text-cafe hover:bg-crema-2"}`;
 
   return (
     <div className="grid gap-8 lg:grid-cols-[15rem_minmax(0,1fr)]">
@@ -85,19 +85,21 @@ async function Catalog({ searchParams }: { searchParams: PageProps<"/tienda">["s
         </nav>
         <Link
           href={link(active, !onlyAvailable)}
+          role="checkbox"
+          aria-checked={onlyAvailable}
           className="mt-4 flex items-center gap-2 text-[0.98rem] text-cafe no-underline"
         >
           <span aria-hidden className={`grid h-5 w-5 place-items-center rounded border ${onlyAvailable ? "border-cafe bg-cafe text-crema" : "border-cafe-3"}`}>{onlyAvailable ? "✓" : ""}</span>
           Solo disponibles
         </Link>
-        <div className="mt-6 hidden rounded-lg bg-crema-2 p-4 text-[0.95rem] text-cafe-2 lg:block">
-          <p className="font-bold text-cafe">¿Cómo compro?</p>
+        <div className="mt-6 hidden border-t border-kraft pt-4 text-[0.9rem] text-cafe-3 lg:block">
+          <p className="font-semibold text-cafe-2">¿Cómo compro?</p>
           <p className="mt-1">Agrega productos a tu pedido y envíalo por WhatsApp. Te confirmamos total y envío.</p>
         </div>
       </aside>
 
       <div>
-        <p className="text-cafe-3" aria-live="polite">{items.length} productos</p>
+        <p className="text-cafe-3" aria-live="polite">{items.length} {items.length === 1 ? "producto" : "productos"}</p>
         {items.length ? (
           <ul className="mt-4 grid grid-cols-1 gap-5 min-[30rem]:grid-cols-2 xl:grid-cols-3">
             {items.map((p) => (

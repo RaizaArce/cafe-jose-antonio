@@ -20,7 +20,7 @@ export function PageShell({
 }) {
   return (
     <div className="v1 min-h-dvh">
-      <p className="bg-cafe px-4 py-1.5 text-center text-[0.85rem] text-crema/85">
+      <p className="bg-cafe px-4 py-1 text-center text-xs text-crema/75">
         Prototipo para revisión · precios referenciales por confirmar
       </p>
       <V1Header />
@@ -29,11 +29,11 @@ export function PageShell({
           {image && (
             <Image src={image} alt={imageAlt ?? ""} fill priority sizes="100vw" className="v1-grade -z-10 object-cover object-[60%_45%]" />
           )}
-          <div aria-hidden className="absolute inset-0 -z-10 bg-[linear-gradient(90deg,rgb(28_14_6/0.92)_0%,rgb(28_14_6/0.7)_55%,rgb(28_14_6/0.35)_100%)]" />
+          <div aria-hidden className="absolute inset-0 -z-10 bg-[linear-gradient(90deg,rgb(28_14_6/0.78)_0%,rgb(28_14_6/0.45)_55%,rgb(28_14_6/0.05)_100%)] max-sm:bg-none max-sm:bg-[rgb(28_14_6/0.62)]" />
           <div className="mx-auto flex max-w-[84rem] flex-wrap items-center justify-between gap-8 px-4 py-12 sm:px-8 sm:py-16">
             <div>
-              <h1 className="text-[2.3rem] font-extrabold leading-tight text-crema sm:text-[3rem]">{title}</h1>
-              {subtitle && <p className="mt-2 max-w-[44ch] text-[1.15rem] text-crema/85">{subtitle}</p>}
+              <h1 className="text-[clamp(2rem,1.4rem+2.4vw,3rem)] font-bold leading-tight tracking-tight text-crema [text-shadow:0_2px_12px_rgb(0_0_0/0.35)]">{title}</h1>
+              {subtitle && <p className="mt-2 max-w-[44ch] text-[1.15rem] leading-relaxed text-crema [text-shadow:0_1px_8px_rgb(0_0_0/0.4)]">{subtitle}</p>}
             </div>
             {aside}
           </div>

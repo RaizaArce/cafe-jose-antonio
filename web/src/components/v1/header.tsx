@@ -11,7 +11,7 @@ export { sections } from "./sections";
 function Wordmark() {
   return (
     <Link href="/" className="flex items-center gap-3 text-cafe no-underline" aria-label="Café & Cacao José Antonio, inicio">
-      <span className="relative block h-12 w-12 shrink-0 overflow-hidden rounded-md bg-dorado sm:h-14 sm:w-14">
+      <span className="relative block h-[3.25rem] w-[3.25rem] shrink-0 overflow-hidden rounded-md bg-dorado sm:h-16 sm:w-16">
         <Image src="/img/logo-abuelo.svg" alt="" fill unoptimized priority className="object-cover" />
       </span>
       <span className="hidden leading-none min-[25rem]:block">
@@ -40,24 +40,23 @@ export function V1Header() {
           target="_blank"
           rel="noopener"
           aria-label="Comprar por WhatsApp"
-          className="v1-btn v1-btn-wa ml-auto px-3.5 text-[0.95rem] min-[25rem]:px-4 xl:ml-2"
+          className="v1-btn v1-btn-wa ml-auto h-11 w-11 min-h-0 px-0 text-sm sm:h-10 sm:w-auto sm:px-4 xl:ml-2"
         >
-          <IconWhatsApp className="h-5 w-5" />
+          <IconWhatsApp className="h-5 w-5 shrink-0" />
           <span aria-hidden className="hidden sm:inline">Comprar por WhatsApp</span>
-          <span aria-hidden className="hidden min-[25rem]:inline sm:hidden">WhatsApp</span>
-        </a>
+                  </a>
         <CartButton />
 
         {/* Small screens: a native disclosure, works without JavaScript. */}
         <details className="group relative xl:hidden">
-          <summary className="grid h-11 w-11 cursor-pointer list-none place-items-center rounded-full border border-kraft text-cafe [&::-webkit-details-marker]:hidden">
+          <summary className="grid h-11 w-11 cursor-pointer list-none place-items-center rounded-md border border-kraft text-cafe [&::-webkit-details-marker]:hidden">
             <span className="sr-only">Menú</span>
             <svg viewBox="0 0 24 24" className="h-5 w-5" aria-hidden fill="none" stroke="currentColor" strokeWidth={2} strokeLinecap="round">
               <path d="M4 7h16M4 12h16M4 17h16" className="group-open:hidden" />
               <path d="M6 6l12 12M18 6 6 18" className="hidden group-open:block" />
             </svg>
           </summary>
-          <nav aria-label="Secciones" className="v1-card absolute right-0 mt-2 w-[min(18rem,calc(100vw-2rem))] p-2 shadow-[0_10px_30px_-12px_rgb(61_34_17/0.35)]">
+          <nav aria-label="Secciones (menú)" className="v1-card absolute right-0 mt-2 w-[min(18rem,calc(100vw-2rem))] p-2 shadow-[0_10px_30px_-12px_rgb(61_34_17/0.35)]">
             <Suspense fallback={<NavList mobile path="" />}><NavLinks mobile /></Suspense>
           </nav>
         </details>

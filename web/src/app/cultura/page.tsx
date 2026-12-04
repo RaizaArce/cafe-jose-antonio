@@ -35,15 +35,15 @@ async function List({ searchParams }: { searchParams: PageProps<"/cultura">["sea
   const active = cats.find(([id]) => id === categoria)?.[0];
   const items = await listArticles(active);
   const tile = (on: boolean) =>
-    `flex min-w-[5.5rem] flex-1 flex-col items-center gap-1.5 rounded-lg px-3 py-3 text-[0.98rem] font-semibold no-underline ${on ? "bg-cafe text-crema" : "text-cafe hover:bg-crema-2"}`;
+    `flex min-w-[5.5rem] flex-1 flex-col items-center gap-1.5 -mb-px border-b-2 px-3 py-3 text-[0.98rem] font-semibold no-underline ${on ? "border-cafe text-cafe" : "border-transparent text-cafe-2 hover:border-kraft hover:text-cafe"}`;
   const [featured, ...rest] = items;
   return (
     <>
-      <nav aria-label="Temas" className="v1-card overflow-x-auto p-2">
+      <nav aria-label="Temas" className="overflow-x-auto border-b border-kraft">
         <ul className="flex gap-1">
           <li className="flex flex-1">
             <Link href="/cultura" className={tile(!active)} aria-current={!active ? "page" : undefined}>
-              <IconShop className={`h-7 w-7 ${!active ? "text-dorado" : "text-dorado-2"}`} /> Todo
+              <IconShop className="h-7 w-7 text-cafe" /> Todo
             </Link>
           </li>
           {cats.map(([id, c]) => {
@@ -51,7 +51,7 @@ async function List({ searchParams }: { searchParams: PageProps<"/cultura">["sea
             return (
               <li key={id} className="flex flex-1">
                 <Link href={`/cultura?categoria=${id}`} className={tile(active === id)} aria-current={active === id ? "page" : undefined}>
-                  <Icon className={`h-7 w-7 ${active === id ? "text-dorado" : "text-dorado-2"}`} /> {c.label}
+                  <Icon className="h-7 w-7 text-cafe" /> {c.label}
                 </Link>
               </li>
             );
@@ -63,10 +63,10 @@ async function List({ searchParams }: { searchParams: PageProps<"/cultura">["sea
       {featured && (
         <Link href={`/cultura/${featured.id}`} className="v1-card mt-8 grid overflow-hidden text-cafe no-underline md:grid-cols-[minmax(0,1fr)_minmax(0,1.1fr)]">
           <div className="flex flex-col justify-center p-6 sm:p-9">
-            <p className="v1-eyebrow">Destacado · {categoryLabels[featured.category].label}</p>
-            <h2 className="mt-2 text-[1.8rem] font-extrabold leading-tight sm:text-[2.1rem]">{featured.title}</h2>
+            <p className="text-[0.95rem] font-semibold text-cafe-3">{categoryLabels[featured.category].label}</p>
+            <h2 className="v1-h2 mt-2">{featured.title}</h2>
             <p className="mt-3 max-w-[48ch] text-[1.08rem] text-cafe-2">{featured.summary}</p>
-            <span className="v1-btn v1-btn-cafe mt-6 w-fit">Leer más <span aria-hidden>→</span></span>
+            <span className="mt-6 w-fit font-semibold text-cafe underline decoration-dorado-2 decoration-2 underline-offset-4">Leer más <span aria-hidden>→</span></span>
           </div>
           <div className="relative min-h-[14rem] bg-cafe">
             {featured.cover ? (
@@ -94,7 +94,7 @@ async function List({ searchParams }: { searchParams: PageProps<"/cultura">["sea
                 </div>
                 <div className="flex flex-1 flex-col p-5">
                   <p className="v1-eyebrow">{categoryLabels[a.category].label}</p>
-                  <h2 className="mt-1 text-[1.25rem] font-extrabold leading-snug">{a.title}</h2>
+                  <h2 className="mt-1 text-[1.25rem] font-bold leading-snug tracking-tight">{a.title}</h2>
                   <p className="mt-1 text-cafe-3">{a.summary}</p>
                 </div>
               </Link>

@@ -3,7 +3,7 @@
 export function ArticleBody({ body }: { body: string }) {
   return (
     <div className="space-y-4 text-[1.1rem] leading-relaxed text-cafe-2">
-      {body.split(/\n\s*\n/).map((block, i) => {
+      {body.replace(/^(## .*)$/gm, "\n$1\n").split(/\n\s*\n/).filter((b) => b.trim()).map((block, i) => {
         const b = block.trim();
         if (b.startsWith("## ")) return <h2 key={i} className="pt-4 text-[1.45rem] font-extrabold leading-tight text-cafe">{b.slice(3)}</h2>;
         const lines = b.split("\n").map((l) => l.trim());
