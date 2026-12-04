@@ -8,6 +8,7 @@
 
 - 04/12/2026 · Fase 2: sin Jaén, 85 ni perfiles inventados; carrito, pago, regalos, carta y León XIV ocultos (`web/src/lib/features.ts` + `web/src/proxy.ts`); botones "Comprar por WhatsApp"; panel con precio por presentación. Panel probado con sesión (guardar, errores, persistencia, celular).
 - 04/12/2026 · Fase 2b: Inicio nuevo con el estilo de la maqueta y fotos reales (tienda, foto original del abuelo, bolsas). Falta aprobación del ingeniero.
+- 04/12/2026 · Fase 2b (rev.): Inicio fiel a la maqueta; fotos originales sin reescalar ni IA (`web/public/img/real/`), mismo filtro cálido `.v1-grade`. Catálogo v2. Pendiente: visto bueno del usuario.
 
 ## Brechas con la spec
 - Faltan: Cultura del café y cacao, formulario de contacto, páginas propias de Historia y Tienda, compra por WhatsApp por producto con enlace.

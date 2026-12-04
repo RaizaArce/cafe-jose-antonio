@@ -1,5 +1,5 @@
 import type { Metadata, Viewport } from "next";
-import { Alegreya_Sans, Caveat, Kaushan_Script, Oswald } from "next/font/google";
+import { Alegreya_Sans, Caveat, Kaushan_Script, Libre_Caslon_Text, Oswald } from "next/font/google";
 import { AddedToast } from "@/components/cart/added-toast";
 import { CartProvider } from "@/components/cart/cart-context";
 import { CartDrawer } from "@/components/cart/cart-drawer";
@@ -26,6 +26,14 @@ const kaushan = Kaushan_Script({
   weight: "400",
 });
 
+// Classic serif for headings, like the titles of the brand's own posts.
+const caslon = Libre_Caslon_Text({
+  variable: "--font-caslon",
+  subsets: ["latin"],
+  weight: ["400", "700"],
+  style: ["normal", "italic"],
+});
+
 const alegreya = Alegreya_Sans({
   variable: "--font-alegreya",
   subsets: ["latin"],
@@ -46,7 +54,7 @@ export default function RootLayout({ children }: LayoutProps<"/">) {
   return (
     <html
       lang="es-PE"
-      className={`${oswald.variable} ${caveat.variable} ${kaushan.variable} ${alegreya.variable} antialiased`}
+      className={`${oswald.variable} ${caveat.variable} ${kaushan.variable} ${caslon.variable} ${alegreya.variable} antialiased`}
     >
       <body className="min-h-dvh">
         <LiveCatalogProvider>

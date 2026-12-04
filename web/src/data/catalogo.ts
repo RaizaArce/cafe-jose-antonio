@@ -1,3 +1,4 @@
+// Photos: the shop's own WhatsApp photos, unedited (no upscaling or AI).
 // Official catalogue from the company's list (received 01/12/2026, copy in
 // docs/catalogo-oficial.md). This file only seeds the database: the pages read
 // products and prices from the database, never from here (spec, section 5).
@@ -32,17 +33,17 @@ const coffeeSizes = (p250: number): SeedPresentation[] => [
 export const catalogo: SeedProduct[] = [
   {
     id: "clasico", code: "CAF-001", name: "Café de especialidad Clásico orgánico", category: "cafe",
-    image: "/img/bolsa-clasico.jpg", presentations: coffeeSizes(23), options: ["grano", "molido"],
+    image: "/img/real/cafe-clasico.jpg", presentations: coffeeSizes(23), options: ["grano", "molido"],
     lots: [{ code: "LOTE-CAF-001", score: 80 }],
   },
   {
     id: "gourmet", code: "CAF-002", name: "Café de especialidad Gourmet orgánico", category: "cafe",
-    image: "/img/bolsa-gourmet.jpg", presentations: coffeeSizes(27), options: ["grano", "molido"],
+    image: "/img/real/cafe-gourmet.jpg", presentations: coffeeSizes(27), options: ["grano", "molido"],
     lots: [{ code: "LOTE-CAF-002", origin: "San Ignacio, Cajamarca", score: 83 }],
   },
   {
     id: "premium", code: "CAF-003", name: "Café de especialidad Premium orgánico", category: "cafe",
-    image: "/img/bolsa-premium.jpg", presentations: coffeeSizes(33), options: ["grano", "molido"],
+    image: "/img/real/cafe-premium.jpg", presentations: coffeeSizes(33), options: ["grano", "molido"],
     lots: [{ code: "LOTE-CAF-003", score: 85 }],
   },
   {
@@ -55,7 +56,7 @@ export const catalogo: SeedProduct[] = [
   },
   {
     id: "tableta-70", code: "CHO-002", name: "Tableta de chocolate 70 % cacao orgánico", category: "chocolate",
-    image: "/img/producto-tableta-70.jpg", presentations: [{ label: "90 g", price: 20 }],
+    image: "/img/real/tableta-70.jpg", presentations: [{ label: "90 g", price: 20 }],
   },
   {
     id: "tableta-55", code: "CHO-003", name: "Tableta de chocolate 55 % cacao orgánico", category: "chocolate",

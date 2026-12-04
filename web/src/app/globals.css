@@ -64,6 +64,7 @@
   --color-wa: var(--wa);
   --color-wa-2: var(--wa-2);
   --font-brush: var(--font-kaushan);
+  --font-serif: var(--font-caslon);
 
   --font-display: var(--font-oswald);
   --font-script: var(--font-caveat);
@@ -312,13 +313,26 @@ dialog::backdrop {
 }
 .v1-kraft {
   background-color: var(--crema-2);
-  background-image: radial-gradient(color-mix(in oklab, var(--cafe-3) 9%, transparent) 0.6px, transparent 0.7px);
-  background-size: 5px 5px;
+}
+/* Same warm, slightly muted grade on every real photo so they read as one set. */
+.v1-grade {
+  filter: saturate(0.88) contrast(1.04) sepia(0.12);
+}
+/* Photo with its caption, like a printed page: no rounded card, no shadow. */
+.v1-photo {
+  background: var(--crema-2);
+  outline: 1px solid color-mix(in oklab, var(--cafe-3) 22%, transparent);
+  outline-offset: -1px;
+}
+.v1-caption {
+  font-size: 0.9rem;
+  line-height: 1.35;
+  color: var(--cafe-3);
 }
 .v1-card {
   background: #fffdf8;
   border: 1px solid color-mix(in oklab, var(--cafe-3) 28%, transparent);
-  border-radius: 0.5rem;
+  border-radius: 0.375rem;
 }
 .v1-eyebrow {
   font-family: var(--font-oswald);
