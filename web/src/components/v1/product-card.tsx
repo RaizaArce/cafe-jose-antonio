@@ -16,41 +16,41 @@ export function ProductCard({ p }: { p: PublicProduct }) {
   const { text, from } = priceLine(p);
   const href = `/tienda/${p.id}`;
   return (
-    <li className="flex min-w-0 flex-col">
-      <a href={href} className="group relative block aspect-[4/5] overflow-hidden bg-crema-2" tabIndex={-1} aria-hidden>
+    <li className="v1-card group/card flex min-w-0 flex-col overflow-hidden transition-shadow hover:shadow-[0_2px_4px_rgb(46_26_13/0.06),0_16px_32px_-14px_rgb(46_26_13/0.28)]">
+      <a href={href} className="group relative block aspect-square overflow-hidden bg-crema-2" tabIndex={-1} aria-hidden>
         {p.image ? (
           <Image
             src={p.image}
             alt=""
             fill
-            sizes="(min-width: 1024px) 22rem, 50vw"
-            className="v1-grade object-cover transition-transform duration-500 group-hover:scale-[1.02]"
+            sizes="(min-width: 1024px) 18rem, 50vw"
+            className="v1-grade object-cover transition-transform duration-500 group-hover:scale-[1.03]"
             style={{ objectPosition: focus[p.id] ?? "50% 50%" }}
           />
         ) : (
           <Image src="/img/logo-abuelo.svg" alt="" fill unoptimized className="object-contain p-[22%] opacity-15 grayscale" />
         )}
       </a>
-      <div className="flex flex-1 flex-col pt-4">
-        <p className="v1-eyebrow">{p.category ? categoryNames[p.category] : "Producto"}</p>
-        <h3 className="mt-1.5 text-pretty hyphens-auto font-serif text-[1.125rem] font-semibold leading-snug sm:text-[1.25rem]">
+      <div className="flex flex-1 flex-col p-3 text-center sm:p-4">
+        <p className="v1-eyebrow text-[0.6875rem]">{p.category ? categoryNames[p.category] : "Producto"}</p>
+        <h3 className="mt-1 text-pretty hyphens-auto font-serif text-[0.9375rem] font-bold leading-snug sm:text-[1.0625rem]">
           <a href={href} className="text-cafe no-underline hover:underline">{p.name}</a>
         </h3>
-        <p className="mt-1 text-[0.875rem] text-cafe-3">{p.presentations.map((s) => s.label).join(" · ")}</p>
-        <div className="mt-auto flex flex-wrap items-baseline justify-between gap-x-3 gap-y-1 pt-3">
-          <p className="tnum text-[1rem] font-semibold">
-            {text}
-            {from && !from.priceValidated && <span className="ml-1.5 text-[0.8125rem] font-normal text-cafe-3">referencial</span>}
-          </p>
+        <p className="mt-0.5 text-[0.8125rem] text-cafe-3">{p.presentations.map((s) => s.label).join(" · ")}</p>
+        <p className="tnum mt-2 text-[1.0625rem] font-extrabold text-cafe">
+          {text}
+          {from && !from.priceValidated && <span className="ml-1.5 text-[0.75rem] font-medium text-cafe-3">referencial</span>}
+        </p>
+        <div className="mt-auto pt-3">
           {p.available ? (
             <AddToOrder
               item={{ productId: p.id, name: p.name, presentation: from?.label ?? p.presentations[0]?.label, priceCents: from?.priceCents ?? null, image: p.image }}
-              label="Agregar +"
+              label="Agregar al WhatsApp"
               icon={false}
-              className="min-h-11 text-[0.9375rem] font-semibold text-cafe underline decoration-dorado decoration-[1.5px] underline-offset-[0.3em] hover:text-dorado-2"
+              className="v1-btn v1-btn-wa v1-btn-sm w-full px-2 text-[0.8125rem]"
             />
           ) : (
-            <span className="text-[0.875rem] font-semibold text-agotado">Agotado</span>
+            <span className="inline-flex min-h-10 items-center text-[0.875rem] font-semibold text-agotado">Agotado</span>
           )}
         </div>
       </div>

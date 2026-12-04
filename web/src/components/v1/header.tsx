@@ -8,15 +8,19 @@ import { Suspense } from "react";
 
 export { sections } from "./sections";
 
-export function Wordmark({ light }: { light?: boolean }) {
+// Logo as in the engineer's mock-up: portrait, "CAFÉ & CACAO", a large
+// mustard "JOSÉ" and a handwritten "Antonio".
+export function Wordmark({ light, size = "md" }: { light?: boolean; size?: "md" | "lg" }) {
+  const lg = size === "lg";
   return (
-    <Link href="/" className={`flex items-center gap-3 no-underline ${light ? "text-crema" : "text-cafe"}`} aria-label="Café & Cacao José Antonio, inicio">
-      <span className="relative block h-11 w-11 shrink-0 overflow-hidden rounded-[4px] bg-logo">
+    <Link href="/" className={`flex shrink-0 items-center gap-2.5 no-underline ${light ? "text-crema" : "text-cafe"}`} aria-label="Café & Cacao José Antonio, inicio">
+      <span className={`relative block shrink-0 overflow-hidden rounded-[0.625rem] bg-logo shadow-[0_1px_2px_rgb(46_26_13/0.2)] ${lg ? "h-16 w-16 sm:h-[4.5rem] sm:w-[4.5rem]" : "h-12 w-12 sm:h-14 sm:w-14"}`}>
         <Image src="/img/logo-abuelo.svg" alt="" fill unoptimized priority className="object-cover" />
       </span>
-      <span className={`whitespace-nowrap leading-none ${light ? "" : "max-[22.5rem]:sr-only"}`}>
-        <span className="block font-serif text-[1.125rem] sm:text-[1.25rem] font-semibold tracking-[-0.01em]">José Antonio</span>
-        <span className={`mt-1 block text-[0.6875rem] font-semibold uppercase tracking-[0.14em] ${light ? "text-crema/70" : "text-cafe-3"}`}>Café &amp; Cacao</span>
+      <span className="whitespace-nowrap leading-none">
+        <span className={`block text-[0.625rem] font-bold uppercase tracking-[0.18em] ${light ? "text-crema/80" : "text-cafe-2"}`}>Café &amp; Cacao</span>
+        <span className={`block font-serif font-extrabold tracking-[0.02em] text-dorado ${lg ? "text-[2rem]" : "text-[1.625rem] sm:text-[1.875rem]"}`} style={{ lineHeight: 0.95 }}>JOSÉ</span>
+        <span className={`-mt-0.5 block font-brush ${light ? "text-crema" : "text-cafe"} ${lg ? "text-[1.375rem]" : "text-[1.125rem] sm:text-[1.25rem]"}`} style={{ lineHeight: 1 }}>Antonio</span>
       </span>
     </Link>
   );
@@ -24,37 +28,37 @@ export function Wordmark({ light }: { light?: boolean }) {
 
 export function V1Header() {
   return (
-    <header className="sticky top-0 z-30 border-b border-kraft bg-crema">
-      <div className="v1-wrap flex min-h-[4.5rem] items-center gap-3">
+    <header className="sticky top-0 z-30 border-b border-kraft/80 bg-crema/95 shadow-[0_2px_12px_-6px_rgb(46_26_13/0.18)] backdrop-blur supports-[backdrop-filter]:bg-crema/90">
+      <div className="v1-wrap flex min-h-[4.75rem] items-center gap-3 sm:min-h-[5.5rem]">
         <Wordmark />
 
         <nav aria-label="Secciones" className="ml-auto hidden xl:block">
           <Suspense fallback={<NavList path="" />}><NavLinks /></Suspense>
         </nav>
 
-        <div className="ml-auto flex items-center gap-2 xl:ml-4">
-          <CartButton />
+        <div className="ml-auto flex items-center gap-1.5 sm:gap-2 xl:ml-3">
           <a
             href={whatsappLink("¡Hola! Quiero hacer una consulta.")}
             target="_blank"
             rel="noopener"
-            aria-label="Escríbenos por WhatsApp (se abre en otra pestaña)"
-            className="v1-btn v1-btn-wa h-11 min-h-0 w-11 px-0 lg:w-auto lg:px-4"
+            aria-label="Comprar por WhatsApp (se abre en otra pestaña)"
+            className="v1-btn v1-btn-wa h-11 min-h-0 w-11 px-0 sm:w-auto sm:px-4"
           >
             <IconWhatsApp className="h-5 w-5 shrink-0" />
-            <span aria-hidden className="hidden lg:inline">WhatsApp</span>
+            <span aria-hidden className="hidden text-left text-[0.8125rem] leading-[1.1] sm:inline">Comprar por<br />WhatsApp</span>
           </a>
+          <CartButton />
 
           {/* Small screens: a native disclosure, works without JavaScript. */}
           <details className="group relative xl:hidden">
-            <summary className="grid h-11 w-11 cursor-pointer list-none place-items-center rounded-[4px] text-cafe hover:bg-crema-2 [&::-webkit-details-marker]:hidden">
+            <summary className="grid h-11 w-11 cursor-pointer list-none place-items-center rounded-full text-cafe hover:bg-crema-2 [&::-webkit-details-marker]:hidden">
               <span className="sr-only">Menú</span>
-              <svg viewBox="0 0 24 24" className="h-6 w-6" aria-hidden fill="none" stroke="currentColor" strokeWidth={1.5} strokeLinecap="round">
+              <svg viewBox="0 0 24 24" className="h-6 w-6" aria-hidden fill="none" stroke="currentColor" strokeWidth={2} strokeLinecap="round">
                 <path d="M4 7h16M4 12h16M4 17h16" className="group-open:hidden" />
                 <path d="M6 6l12 12M18 6 6 18" className="hidden group-open:block" />
               </svg>
             </summary>
-            <nav aria-label="Secciones (menú)" className="absolute right-0 mt-3 w-[min(18rem,calc(100vw-2.5rem))] rounded-[4px] border border-kraft bg-crema p-2 shadow-[0_12px_32px_-16px_rgb(42_26_16/0.35)]">
+            <nav aria-label="Secciones (menú)" className="absolute right-0 mt-3 w-[min(18rem,calc(100vw-2.5rem))] rounded-2xl border border-kraft bg-white p-2 shadow-[0_16px_40px_-16px_rgb(46_26_13/0.4)]">
               <Suspense fallback={<NavList mobile path="" />}><NavLinks mobile /></Suspense>
             </nav>
           </details>

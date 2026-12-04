@@ -17,11 +17,11 @@ export default function ProductPage({ params }: PageProps<"/tienda/[slug]">) {
   return (
     <div className="v1 min-h-dvh">
       <V1Header />
-      <main className="v1-wrap pb-[clamp(4rem,3rem+5vw,8rem)] pt-8 sm:pt-10">
+      <main className="bg-crema-2/60"><div className="v1-wrap pb-[clamp(4rem,3rem+5vw,8rem)] pt-8 sm:pt-10">
         <Suspense fallback={<p className="py-10 text-cafe-3">Cargando…</p>}>
           <Detail params={params} />
         </Suspense>
-      </main>
+      </div></main>
       <V1Footer />
     </div>
   );
@@ -38,16 +38,16 @@ async function Detail({ params }: { params: PageProps<"/tienda/[slug]">["params"
         <Link href="/tienda" className="inline-block py-1 text-cafe-3 no-underline hover:underline">Tienda</Link> <span aria-hidden>/</span> <span aria-current="page">{p.name}</span>
       </nav>
       <div className="mt-6 grid gap-10 lg:grid-cols-[minmax(0,7fr)_minmax(0,5fr)] lg:gap-16">
-        <div className="relative aspect-[4/5] overflow-hidden bg-crema-2">
+        <div className="v1-card relative aspect-[4/5] overflow-hidden bg-crema-2">
           {p.image ? (
             <Image src={p.image} alt={p.name} fill priority sizes="(min-width: 1024px) 44rem, 100vw" className="v1-grade object-cover" />
           ) : (
             <Image src="/img/logo-abuelo.svg" alt="" fill unoptimized className="object-contain p-[25%] opacity-15 grayscale" />
           )}
         </div>
-        <div className="min-w-0 lg:sticky lg:top-28 lg:self-start">
+        <div className="v1-card min-w-0 p-6 sm:p-8 lg:sticky lg:top-32 lg:self-start">
           <p className="v1-eyebrow">{[categoryName, p.code].filter(Boolean).join(" · ")}</p>
-          <h1 className="v1-h1 mt-3">{p.name}</h1>
+          <h1 className="mt-3 font-serif text-[clamp(1.875rem,1.5rem+1.6vw,2.75rem)] font-extrabold leading-[1.1] tracking-[-0.015em]">{p.name}</h1>
           <ProductBuy id={p.id} name={p.name} image={p.image} presentations={p.presentations} options={p.options} path={`/tienda/${p.id}`} />
           {p.description && <p className="v1-prose mt-10 border-t border-kraft pt-6 text-cafe-2">{p.description}</p>}
           {(p.features || p.lot) && (

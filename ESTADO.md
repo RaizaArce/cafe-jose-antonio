@@ -13,6 +13,8 @@
 - 04/12/2026 · Fase 4: `/historia` con línea de tiempo (solo datos confirmados) y video sin autoplay; `/contacto` con formulario (zod, honeypot, 4 s mínimo, 3 por hora por IP con hash) guardado en tabla `messages` y visible en Panel → Mensajes; aviso Ley 29733. Componente `RecreationLabel`. Pendiente: correo de destino (🔴) y confirmar si el video tiene imágenes hechas con IA.
 - 04/12/2026 · Fase 5: tabla `articles` (5 categorías, borrador/publicado, fuentes IEEE, productos relacionados); 18 artículos en `web/src/data/cultura.ts` (16 publicados; 2 mitos de salud en borrador hasta validación). `/cultura?categoria=` y `/cultura/[slug]`. Reels con imágenes IA no se migraron.
 
+- 04/12/2026: rediseño fiel a la maqueta del ingeniero (Montserrat + Inter, banners con foto, tarjetas blancas, pie crema). Fotos de stock libres en `web/public/img/stock/` (créditos: `docs/creditos-fotos.md`). Falta visto bueno de la dueña.
+
 ## Brechas con la spec
 - Faltan: Cultura del café y cacao, formulario de contacto, páginas propias de Historia y Tienda, compra por WhatsApp por producto con enlace.
 - Falta descripción por producto (la da la empresa).

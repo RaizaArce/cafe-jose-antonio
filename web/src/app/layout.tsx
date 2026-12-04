@@ -1,6 +1,6 @@
 import { siteUrl } from "@/lib/site-url";
 import type { Metadata, Viewport } from "next";
-import { Fraunces, Inter_Tight, Kaushan_Script } from "next/font/google";
+import { Inter, Kaushan_Script, Montserrat } from "next/font/google";
 import { AddedToast } from "@/components/cart/added-toast";
 import { CartProvider } from "@/components/cart/cart-context";
 import { CartDrawer } from "@/components/cart/cart-drawer";
@@ -8,18 +8,18 @@ import { LiveCatalogProvider } from "@/components/live-catalog";
 import { features } from "@/lib/features";
 import "./globals.css";
 
-// Serif for headings, sans for text and UI; brush lettering only for the home motto.
-const fraunces = Fraunces({
-  variable: "--font-fraunces",
+// Bold sans for headings (as in the engineer's mock-up), Inter for text;
+// brush lettering only for the mottos.
+const montserrat = Montserrat({
+  variable: "--font-head",
   subsets: ["latin"],
-  axes: ["opsz"],
-  style: ["normal", "italic"],
+  weight: ["600", "700", "800"],
 });
 
-const inter = Inter_Tight({
+const inter = Inter({
   variable: "--font-inter",
   subsets: ["latin"],
-  weight: ["400", "500", "600"],
+  weight: ["400", "500", "600", "700"],
 });
 
 const kaushan = Kaushan_Script({
@@ -44,14 +44,14 @@ export const metadata: Metadata = {
 };
 
 export const viewport: Viewport = {
-  themeColor: "#faf7f2",
+  themeColor: "#fbf4e8",
 };
 
 export default function RootLayout({ children }: LayoutProps<"/">) {
   return (
     <html
       lang="es-PE"
-      className={`${fraunces.variable} ${inter.variable} ${kaushan.variable} antialiased`}
+      className={`${montserrat.variable} ${inter.variable} ${kaushan.variable} antialiased`}
     >
       <body className="min-h-dvh">
         <LiveCatalogProvider>

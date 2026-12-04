@@ -11,3 +11,4 @@
 - 04/12/2026: no se usa `portada-bolsas.jpg` ni las fotos de la maqueta: son IA con texto deformado. Solo fotos reales.
 - 04/12/2026: redes verificadas: Facebook, Instagram y TikTok existen; YouTube no tiene cuenta y se omite.
 - 04/12/2026: dirección visual "Etiqueta de origen" (referentes Onyx, Blue Bottle, Counter Culture). Kaushan solo en el lema; se quitaron Oswald, Caveat, Caslon y Alegreya.
+- 04/12/2026: la dueña rechazó el estilo minimalista; se vuelve a la maqueta del ingeniero con fotos libres reales de Unsplash (créditos en docs/creditos-fotos.md). Bolsas y abuelo siempre con fotos propias.

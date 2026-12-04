@@ -14,9 +14,9 @@ export const metadata: Metadata = {
 export default function ContactoPage() {
   const days = [1, 2, 3, 4, 5, 6, 7];
   return (
-    <PageShell title="Contacto" eyebrow="Visítanos" subtitle="Estamos cerca de ti.">
+    <PageShell title="Contacto" subtitle="Estamos cerca de ti" image="/img/stock/taza-cafe-granos.jpg" imagePosition="50% 45%">
       <section className="v1-wrap v1-section grid gap-12 lg:grid-cols-[minmax(0,5fr)_minmax(0,7fr)] lg:gap-16">
-        <div className="min-w-0 space-y-10">
+        <div className="v1-card min-w-0 space-y-9 p-6 sm:p-8">
           <div>
             <h2 className="v1-eyebrow">Tienda</h2>
             <p className="mt-3 text-[1.125rem]">{business.address}</p>
@@ -46,13 +46,13 @@ export default function ContactoPage() {
             </p>
           </div>
         </div>
-        <div className="min-h-[22rem] overflow-hidden bg-crema-2 lg:min-h-full">
+        <div className="v1-card min-h-[22rem] overflow-hidden bg-crema-2 lg:min-h-full">
           <iframe title={`Mapa: ${business.address}`} src={business.mapsEmbed} loading="lazy" className="h-full min-h-[22rem] w-full border-0" referrerPolicy="no-referrer-when-downgrade" />
         </div>
       </section>
-      <section aria-labelledby="mensaje" className="border-t border-kraft">
+      <section aria-labelledby="mensaje" className="bg-crema-2">
         <div className="v1-wrap v1-section">
-          <div className="max-w-[42rem]">
+          <div className="v1-card mx-auto max-w-[44rem] p-6 sm:p-10">
             <h2 id="mensaje" className="v1-h2">Déjanos un mensaje</h2>
             <div className="relative mt-8">
               <ContactForm />

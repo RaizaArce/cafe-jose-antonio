@@ -23,6 +23,7 @@ Web del negocio (Chiclayo). App en `web/`: Next.js 16, Tailwind, Drizzle + PGlit
 | Alcance oficial | `docs/Especificacion_*.docx` |
 | Catálogo oficial (14 productos) | `docs/catalogo-oficial.md` |
 | Maqueta visual del ingeniero | `docs/maqueta-ingeniero.jpg` |
+| Créditos de fotos libres | `docs/creditos-fotos.md` |
 | Marca y catálogo conocido | `PRODUCT.md` (alcance anterior a la spec) |
 | Sistema visual | `DESIGN.md` |
 | Textos y productos semilla | `web/src/data/site.ts` |

@@ -49,7 +49,7 @@ async function Article({ params }: { params: PageProps<"/cultura/[slug]">["param
         </div>
         {a.cover && (
           <figure className="mx-auto mt-10 max-w-[60rem]">
-            <div className="relative aspect-[3/2] overflow-hidden bg-crema-2">
+            <div className="v1-card relative aspect-[3/2] overflow-hidden bg-crema-2">
               <Image src={a.cover} alt="" fill priority sizes="(min-width: 1024px) 60rem, 100vw" className="v1-grade object-cover" />
             </div>
             {a.coverIsAi && <figcaption className="v1-caption mt-2">Imagen referencial generada con IA.</figcaption>}
@@ -72,7 +72,7 @@ async function Article({ params }: { params: PageProps<"/cultura/[slug]">["param
       {related.length > 0 && (
         <section aria-labelledby="relacionados" className="mt-24 border-t border-kraft pt-14">
           <h2 id="relacionados" className="v1-h2">Para prepararlo</h2>
-          <ul className="mt-10 grid grid-cols-2 gap-x-4 gap-y-10 sm:gap-x-6 lg:grid-cols-4 lg:gap-x-8">
+          <ul className="mt-10 grid grid-cols-2 gap-4 sm:gap-6 lg:grid-cols-4">
             {related.map((p) => <ProductCard key={p.id} p={p} />)}
           </ul>
         </section>

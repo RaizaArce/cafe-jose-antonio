@@ -1,8 +1,7 @@
-import Image from "next/image";
 import Link from "next/link";
 import { business, dayNames, openingHours } from "@/data/site";
 import { whatsappLink } from "@/lib/whatsapp";
-import { sections } from "./header";
+import { sections, Wordmark } from "./header";
 import { IconFacebook, IconInstagram, IconTikTok, IconWhatsApp } from "./icons";
 
 const hoursLine = (() => {
@@ -17,69 +16,59 @@ const socials = [
   { href: business.tiktok, label: "TikTok", Icon: IconTikTok },
 ];
 
-const heading = "text-[0.75rem] font-semibold uppercase tracking-[0.14em] text-crema/60";
 const link = "inline-block py-1 text-crema/85 no-underline hover:text-crema hover:underline";
 
+// Footer as in the mock-up: cream band with logo, motto, socials and
+// WhatsApp; a dark brown bar with legal links below.
 export function V1Footer() {
   return (
-    <footer className="bg-cafe text-crema">
-      <div className="v1-wrap grid gap-10 py-16 sm:grid-cols-2 lg:grid-cols-[1.4fr_1fr_1.2fr_1fr] lg:py-20">
-        <div>
-          <Link href="/" className="flex items-center gap-3 text-crema no-underline" aria-label="Café & Cacao José Antonio, inicio">
-            <span className="relative block h-12 w-12 shrink-0 overflow-hidden rounded-[4px] bg-logo">
-              <Image src="/img/logo-abuelo.svg" alt="" fill unoptimized className="object-cover" />
-            </span>
-            <span className="leading-none">
-              <span className="block font-serif text-[1.375rem] font-semibold">José Antonio</span>
-              <span className="mt-1 block text-[0.6875rem] font-semibold uppercase tracking-[0.14em] text-crema/70">Café &amp; Cacao</span>
-            </span>
-          </Link>
-          <p className="mt-6 max-w-[22ch] font-serif text-[1.375rem] italic leading-snug text-crema/90">Tradición peruana que nos une</p>
+    <footer>
+      <div className="border-t border-kraft bg-crema-2">
+        <div className="v1-wrap grid items-center gap-8 py-10 md:grid-cols-[auto_1fr_auto] md:gap-10 lg:py-12">
+          <Wordmark size="lg" />
+          <div className="min-w-0 md:text-center">
+            <p className="font-brush text-[1.75rem] leading-tight text-cafe sm:text-[2rem]">Tradición peruana que nos une</p>
+            <p className="mt-2 text-[0.875rem] text-cafe-3">
+              {business.address} · {hoursLine} ·{" "}
+              <a href={business.mapsUrl} target="_blank" rel="noopener" className="font-semibold text-cafe underline decoration-dorado decoration-2 underline-offset-[0.25em]">Ver en el mapa</a>
+            </p>
+          </div>
+          <div className="flex flex-wrap items-center gap-x-6 gap-y-4">
+            <div>
+              <p className="text-[0.8125rem] font-bold text-cafe">Síguenos en:</p>
+              <ul className="mt-1.5 flex gap-1.5">
+                {socials.map(({ href, label, Icon }) => (
+                  <li key={label}>
+                    <a href={href} target="_blank" rel="noopener" aria-label={`${label} (se abre en otra pestaña)`} className="grid h-10 w-10 place-items-center rounded-full bg-marca text-crema transition-colors hover:bg-dorado hover:text-cafe">
+                      <Icon className="h-5 w-5" />
+                    </a>
+                  </li>
+                ))}
+              </ul>
+            </div>
+            <a href={whatsappLink()} target="_blank" rel="noopener" className="v1-btn v1-btn-wa">
+              <IconWhatsApp className="h-5 w-5" /> WhatsApp <span className="tnum font-semibold opacity-90">{business.phoneDisplay}</span>
+            </a>
+          </div>
         </div>
-
-        <nav aria-label="Secciones del sitio">
-          <p className={heading}>Secciones</p>
-          <ul className="mt-4 space-y-0.5 text-[0.9375rem]">
+        <nav aria-label="Secciones del sitio" className="v1-wrap pb-8">
+          <ul className="flex flex-wrap justify-center gap-x-5 gap-y-1 border-t border-kraft pt-5 text-[0.875rem]">
             {sections.map((s) => (
-              <li key={s.href}><Link href={s.href} className={link}>{s.label}</Link></li>
+              <li key={s.href}><Link href={s.href} className="inline-block py-1 font-semibold text-cafe-2 no-underline hover:text-cafe hover:underline">{s.label}</Link></li>
             ))}
           </ul>
         </nav>
-
-        <div className="text-[0.9375rem]">
-          <p className={heading}>Visítanos</p>
-          <address className="mt-4 not-italic leading-relaxed text-crema/85">{business.address}</address>
-          <p className="mt-2 text-crema/85">{hoursLine}</p>
-          <p className="mt-2 tnum text-crema/85">WhatsApp {business.phoneDisplay}</p>
-          <a href={business.mapsUrl} target="_blank" rel="noopener" className={`mt-3 inline-block underline ${link}`}>Ver en el mapa</a>
-        </div>
-
-        <div>
-          <p className={heading}>Síguenos</p>
-          <ul className="mt-4 flex gap-4">
-            {socials.map(({ href, label, Icon }) => (
-              <li key={label}>
-                <a href={href} target="_blank" rel="noopener" aria-label={`${label} (se abre en otra pestaña)`} className="grid h-10 w-10 place-items-center text-crema/85 hover:text-dorado">
-                  <Icon className="h-6 w-6" />
-                </a>
-              </li>
-            ))}
-          </ul>
-          <a href={whatsappLink()} target="_blank" rel="noopener" className="v1-btn v1-btn-wa mt-6">
-            <IconWhatsApp className="h-5 w-5" /> WhatsApp
-          </a>
-        </div>
       </div>
 
-      <div className="border-t border-crema/15">
-        <div className="v1-wrap flex flex-wrap items-center justify-between gap-x-6 gap-y-2 py-5 text-[0.875rem] text-crema/70">
-          <p>© 2026 Agroindustrias José Antonio. Todos los derechos reservados.</p>
-          <p className="flex flex-wrap gap-3">
+      <div className="bg-marca text-crema">
+        <div className="v1-wrap flex flex-wrap items-center justify-between gap-x-6 gap-y-1 py-4 text-[0.8125rem]">
+          <p className="text-crema/85">© 2026 Agroindustrias José Antonio. Todos los derechos reservados.</p>
+          <p className="flex flex-wrap gap-2">
             <Link href="/terminos" className={link}>Términos y Condiciones</Link>
-            <span aria-hidden>|</span>
+            <span aria-hidden className="py-1 text-crema/50">|</span>
             <Link href="/privacidad" className={link}>Política de Privacidad</Link>
           </p>
-          <p className="w-full text-[0.8125rem] text-crema/55">Prototipo · precios referenciales por confirmar</p>
+          <p className="w-full text-[0.75rem] text-crema/75">Prototipo · precios referenciales por confirmar</p>
         </div>
       </div>
     </footer>

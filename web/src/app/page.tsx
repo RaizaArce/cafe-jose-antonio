@@ -31,22 +31,30 @@ const jsonLd = {
   sameAs: [business.instagram, business.facebook],
 };
 
-// Home page (spec 4.1), in the engineer's mock-up order: hero, values,
-// products, history and culture, services. Only the shop's own photos.
+// Home page (spec 4.1), following the engineer's mock-up: photo hero with the
+// brush motto, values strip, products band, history + culture cards and a
+// dark services band. Stock photos (docs/creditos-fotos.md) are illustrative;
+// bags and products are always the shop's own photos.
 
 const facts = [
-  { Icon: IconLeaf, title: "Café de especialidad", text: "De San Ignacio, Cajamarca" },
-  { Icon: IconCacao, title: "Cacao peruano", text: "Chocolates y derivados" },
-  { Icon: IconDiamond, title: "Calidad garantizada", text: "Seleccionamos cada producto" },
-  { Icon: IconHandshake, title: "Compromiso con el productor", text: "Un legado desde los años 60" },
+  { Icon: IconLeaf, title: "Café de Especialidad", color: "text-wa" },
+  { Icon: IconCacao, title: "Cacao Peruano", color: "text-roast" },
+  { Icon: IconDiamond, title: "Calidad Garantizada", color: "text-wa" },
+  { Icon: IconHandshake, title: "Compromiso con el Productor", color: "text-wa" },
 ];
 
 const featuredIds = ["clasico", "gourmet", "premium", "tableta-70"];
 
 const strip = [
   { Icon: IconTruck, t: "Envíos a todo el Perú", d: "Coordinados contigo por WhatsApp" },
-  { Icon: IconShield, t: "Compra segura", d: "Yape o transferencia, verificamos tu pago" },
-  { Icon: IconHeadset, t: "Atención personalizada", d: "Te asesoramos en tu elección" },
+  { Icon: IconShield, t: "Compra Segura", d: "Yape o transferencia, verificamos tu pago" },
+  { Icon: IconHeadset, t: "Atención Personalizada", d: "Te asesoramos en tu elección" },
+];
+
+const bags = [
+  { src: "/img/real/cafe-clasico.jpg", alt: "Bolsa de Café José Antonio Clásico", pos: "50% 55%" },
+  { src: "/img/real/cafe-gourmet.jpg", alt: "Bolsa de Café José Antonio Gourmet", pos: "50% 55%" },
+  { src: "/img/real/cafe-premium.jpg", alt: "Bolsa de Café José Antonio Premium", pos: "50% 55%" },
 ];
 
 export default function Home() {
@@ -57,111 +65,128 @@ export default function Home() {
       <main>
         <script type="application/ld+json" dangerouslySetInnerHTML={{ __html: JSON.stringify(jsonLd) }} />
 
-        {/* ── Portada: texto a la izquierda, foto real a la derecha ── */}
-        <section aria-labelledby="lema" className="v1-wrap grid items-center gap-10 pb-16 pt-10 sm:pt-14 lg:grid-cols-[minmax(0,7fr)_minmax(0,5fr)] lg:gap-16 lg:pb-24 lg:pt-20">
-          <div className="min-w-0">
-            <p className="v1-eyebrow">Chiclayo · desde los años 60</p>
-            <h1 id="lema" className="v1-display mt-5 max-w-[14ch] font-brush! font-normal! tracking-normal! text-cafe">
-              Tradición que inspira, <span className="text-dorado-2">calidad que se disfruta</span>
+        {/* ── Hero: foto a todo el ancho, lema en pincel ── */}
+        <section aria-labelledby="lema" className="relative isolate overflow-hidden bg-marca">
+          <Image
+            src="/img/stock/hero-cerezas-cafe.jpg"
+            alt="Planta de café con cerezas rojas maduras"
+            fill
+            priority
+            sizes="100vw"
+            className="-z-20 object-cover object-[60%_50%]"
+          />
+          <div aria-hidden className="v1-banner-shade absolute inset-0 -z-10" />
+          <div className="v1-wrap flex min-h-[30rem] flex-col justify-center py-16 sm:min-h-[34rem] lg:min-h-[38rem] lg:py-20">
+            <h1 id="lema" className="hero-rise max-w-[13ch] font-brush text-[clamp(2.75rem,1.6rem+4.6vw,5.5rem)] leading-[1.08] text-white [text-shadow:0_2px_18px_rgb(0_0_0/0.45)]">
+              Tradición que inspira, calidad que se disfruta
             </h1>
-            <p className="v1-lead mt-6 max-w-[40ch]">Café de San Ignacio, cacao y chocolates peruanos, desde nuestra tienda en Chiclayo.</p>
-            <div className="mt-9 flex flex-wrap items-center gap-x-8 gap-y-4">
-              <Link href="/tienda" className="v1-btn v1-btn-cafe">Ver la tienda</Link>
-              <Link href="/historia" className="v1-link">Nuestra historia <span aria-hidden>→</span></Link>
+            <p className="mt-6 max-w-[34ch] text-[1.125rem] font-medium leading-snug text-white/95 [text-shadow:0_1px_10px_rgb(0_0_0/0.5)] sm:text-[1.3125rem]">
+              Café y Cacao José Antonio, el sabor auténtico del Perú en cada taza y en cada bocado.
+            </p>
+            <div className="mt-9">
+              <Link href="/historia" className="v1-btn v1-btn-dorado min-h-[3.25rem] px-7 text-[1rem]">
+                Conoce nuestra historia <span aria-hidden className="arr">→</span>
+              </Link>
             </div>
           </div>
-          <figure className="min-w-0">
-            <div className="relative aspect-[4/3] overflow-hidden bg-crema-2 lg:aspect-[4/5]">
-              <Image
-                src="/img/real/v60.jpg"
-                alt="Gotero V60 sobre el mostrador de la tienda, con una bolsa de café José Antonio y el retrato de la marca al fondo"
-                fill
-                priority
-                sizes="(min-width: 1024px) 34rem, 100vw"
-                className="v1-grade object-cover object-[50%_35%]"
-              />
-            </div>
-            <figcaption className="v1-caption mt-3">En nuestra tienda de la calle Torres Paz, Chiclayo.</figcaption>
-          </figure>
         </section>
 
         {/* ── Valores ─────────────────────────────────────────── */}
-        <section aria-label="Lo que nos define" className="border-y border-kraft">
-          <ul className="v1-wrap grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4">
-            {facts.map(({ Icon, title, text }, i) => (
+        <section aria-label="Lo que nos define" className="border-b border-kraft bg-crema-2">
+          <ul className="v1-wrap grid grid-cols-2 lg:grid-cols-4">
+            {facts.map(({ Icon, title, color }, i) => (
               <li
                 key={title}
-                className={`flex items-start gap-3 py-7 sm:px-6 ${i > 0 ? "border-t border-kraft sm:border-t-0" : ""} ${i > 1 ? "sm:border-t lg:border-t-0" : ""} ${i % 2 ? "sm:border-l" : "sm:pl-0"} ${i === 2 ? "lg:border-l lg:pl-6" : ""} border-kraft lg:last:pr-0`}
+                className={`flex flex-col items-center gap-3 px-3 py-7 text-center sm:py-9 ${i % 2 ? "border-l border-kraft" : ""} ${i > 1 ? "border-t border-kraft lg:border-t-0" : ""} ${i === 2 ? "lg:border-l" : ""}`}
               >
-                <Icon className="mt-0.5 h-6 w-6 shrink-0 text-cafe-3" />
-                <span>
-                  <span className="block font-semibold leading-snug text-cafe">{title}</span>
-                  <span className="mt-0.5 block text-[0.875rem] leading-snug text-cafe-3">{text}</span>
-                </span>
+                <Icon className={`h-10 w-10 ${color}`} />
+                <span className="max-w-[14ch] font-serif text-[0.9375rem] font-bold leading-snug text-cafe sm:text-[1.0625rem]">{title}</span>
               </li>
             ))}
           </ul>
         </section>
 
-        {/* ── Nuestros productos ──────────────────────────────── */}
-        <section id="productos" aria-labelledby="productos-titulo" className="v1-section v1-wrap scroll-mt-24">
-          <div className="flex flex-wrap items-end justify-between gap-x-8 gap-y-4">
-            <div>
-              <h2 id="productos-titulo" className="v1-h2">Nuestros productos</h2>
-              <p className="mt-3 max-w-[48ch] text-cafe-3">Café, cacao y chocolates de alta calidad, con el sabor y aroma de nuestra tierra.</p>
+        {/* ── Nuestros productos: banda con fotos reales de las bolsas ── */}
+        <section id="productos" aria-labelledby="productos-titulo" className="scroll-mt-24">
+          <div className="relative isolate overflow-hidden bg-cafe">
+            <Image src="/img/stock/saco-granos-cafe.jpg" alt="" fill sizes="100vw" className="-z-20 object-cover object-[70%_50%] opacity-90" />
+            <div aria-hidden className="absolute inset-0 -z-10 bg-[linear-gradient(90deg,var(--hueso)_0%,var(--hueso)_34%,rgb(251_244_232/0.55)_48%,transparent_66%)] max-lg:bg-[linear-gradient(180deg,var(--hueso)_0%,var(--hueso)_46%,rgb(251_244_232/0.2)_70%,transparent_100%)]" />
+            <div className="v1-wrap grid items-center gap-10 py-12 lg:grid-cols-[minmax(0,5fr)_minmax(0,7fr)] lg:py-16">
+              <div className="min-w-0">
+                <h2 id="productos-titulo" className="v1-h2 text-dorado-2">Nuestros Productos</h2>
+                <p className="mt-4 max-w-[34ch] text-[1.125rem] leading-relaxed text-cafe-2">Café, cacao y chocolates de alta calidad, con el sabor y aroma de nuestra tierra.</p>
+                <Link href="/tienda" className="v1-btn v1-btn-cafe mt-8">
+                  Ver Tienda <span aria-hidden className="arr">→</span>
+                </Link>
+              </div>
+              <ul className="grid min-w-0 grid-cols-3 gap-3 sm:gap-5">
+                {bags.map((b, i) => (
+                  <li key={b.src} className={`relative aspect-[3/4] overflow-hidden rounded-2xl bg-crema-2 shadow-[0_18px_40px_-18px_rgb(0_0_0/0.6)] ring-1 ring-white/40 ${i === 1 ? "lg:-translate-y-4" : "lg:translate-y-3"}`}>
+                    <Image src={b.src} alt={b.alt} fill sizes="(min-width: 1024px) 15rem, 30vw" className="object-cover" style={{ objectPosition: b.pos }} />
+                  </li>
+                ))}
+              </ul>
             </div>
-            <Link href="/tienda" className="v1-link">Ver toda la tienda <span aria-hidden>→</span></Link>
           </div>
-          <Suspense fallback={<p className="py-10 text-cafe-3">Cargando productos…</p>}>
-            <Featured />
-          </Suspense>
+
+          <div className="v1-wrap v1-section">
+            <div className="flex flex-wrap items-end justify-between gap-x-8 gap-y-3">
+              <div>
+                <p className="v1-eyebrow">Destacados</p>
+                <h3 className="v1-h2 mt-2">Destacados</h3>
+              </div>
+              <Link href="/tienda" className="v1-link">Ver toda la tienda <span aria-hidden>→</span></Link>
+            </div>
+            <Suspense fallback={<p className="py-10 text-cafe-3">Cargando productos…</p>}>
+              <Featured />
+            </Suspense>
+          </div>
         </section>
 
-        {/* ── Historia y cultura: dos bloques editoriales alternados ── */}
-        <section aria-label="Historia y cultura" className="v1-wrap space-y-20 pb-[clamp(4rem,3rem+5vw,8rem)] lg:space-y-28">
-          <article id="historia" className="grid scroll-mt-24 items-center gap-8 md:grid-cols-2 lg:gap-20">
-            <div className="relative mx-auto aspect-[4/5] w-full max-w-[30rem] overflow-hidden bg-crema-2">
+        {/* ── Historia y cultura: dos tarjetas ── */}
+        <section aria-label="Historia y cultura" className="v1-wrap grid gap-6 pb-[clamp(3.5rem,2.5rem+4vw,6.5rem)] md:grid-cols-2 lg:gap-8">
+          <article id="historia" className="v1-card grid scroll-mt-24 overflow-hidden sm:grid-cols-[minmax(0,5fr)_minmax(0,6fr)]">
+            <div className="relative aspect-[4/3] bg-crema-2 sm:aspect-auto sm:min-h-[17rem]">
               <Image
                 src="/img/abuelo-foto-real.jpg"
-                alt="Fotografía familiar en blanco y negro de José Sánchez Delgado, José Antonio"
+                alt="Fotografía familiar de José Sánchez Delgado, José Antonio"
                 fill
-                sizes="(min-width: 768px) 30rem, 100vw"
-                className="v1-bw object-cover object-[50%_30%]"
+                sizes="(min-width: 768px) 18rem, 100vw"
+                className="v1-sepia object-cover object-[50%_25%]"
               />
             </div>
-            <div className="min-w-0">
-              <p className="v1-eyebrow">Nuestra historia</p>
-              <h2 className="v1-h2 mt-3 max-w-[18ch]">Un legado familiar que vive en cada producto</h2>
-              <p className="v1-prose mt-5 text-cafe-2">
-                José Sánchez Delgado, José Antonio, compró, produjo y vendió café en Chota, Cajamarca, desde los años 60. Hoy su
-                familia sigue el camino desde Chiclayo, con su rostro en la marca.
-              </p>
-              <Link href="/historia" className="v1-link mt-7">Conoce nuestra historia <span aria-hidden>→</span></Link>
+            <div className="flex min-w-0 flex-col justify-center p-6 lg:p-8">
+              <h2 className="v1-h3 text-[1.5rem]!">Nuestra Historia</h2>
+              <p className="mt-2 text-cafe-2">Un legado familiar que vive en cada producto.</p>
+              <div className="mt-6">
+                <Link href="/historia" className="v1-btn v1-btn-cafe v1-btn-sm">Conoce más <span aria-hidden className="arr">→</span></Link>
+              </div>
             </div>
           </article>
 
-          <article id="cultura" className="grid scroll-mt-24 items-center gap-8 md:grid-cols-2 lg:gap-20">
-            <div className="relative mx-auto aspect-[4/5] w-full max-w-[30rem] overflow-hidden bg-crema-2 md:order-2">
-              <Image src="/img/real/prensa.jpg" alt="Prensa francesa sobre el mostrador de la tienda" fill sizes="(min-width: 768px) 30rem, 100vw" className="v1-grade object-cover object-[50%_60%]" />
+          <article id="cultura" className="v1-card grid scroll-mt-24 overflow-hidden sm:grid-cols-[minmax(0,5fr)_minmax(0,6fr)]">
+            <div className="relative aspect-[4/3] bg-crema-2 sm:aspect-auto sm:min-h-[17rem]">
+              <Image src="/img/stock/mazorca-cacao.jpg" alt="Mazorcas de cacao en la rama" fill sizes="(min-width: 768px) 18rem, 100vw" className="object-cover object-[75%_50%]" />
             </div>
-            <div className="min-w-0 md:order-1">
-              <p className="v1-eyebrow">Cultura del café y cacao</p>
-              <h2 className="v1-h2 mt-3 max-w-[18ch]">Aprende, descubre y disfruta</h2>
-              <p className="v1-prose mt-5 text-cafe-2">Métodos de preparación, recetas con cacao y lo que dice la evidencia sobre los mitos del café.</p>
-              <Link href="/cultura" className="v1-link mt-7">Explorar artículos <span aria-hidden>→</span></Link>
+            <div className="flex min-w-0 flex-col justify-center p-6 lg:p-8">
+              <h2 className="v1-h3 text-[1.5rem]!">Cultura del Café y Cacao</h2>
+              <p className="mt-2 text-cafe-2">Aprende, descubre y disfruta.</p>
+              <div className="mt-6">
+                <Link href="/cultura" className="v1-btn v1-btn-cafe v1-btn-sm">Explorar <span aria-hidden className="arr">→</span></Link>
+              </div>
             </div>
           </article>
         </section>
 
         {/* ── Servicios ───────────────────────────────────────── */}
         <section aria-label="Cómo compras" className="bg-marca text-crema">
-          <ul className="v1-wrap grid gap-8 py-12 sm:grid-cols-3 sm:gap-10 lg:py-14">
+          <ul className="v1-wrap grid gap-7 py-10 sm:grid-cols-3 sm:gap-8 lg:py-12">
             {strip.map(({ Icon, t, d }) => (
-              <li key={t} className="flex items-start gap-4">
-                <Icon className="h-7 w-7 shrink-0 text-dorado" />
+              <li key={t} className="flex items-center gap-4 sm:justify-center">
+                <Icon className="h-10 w-10 shrink-0 text-crema" />
                 <span>
-                  <span className="block font-semibold leading-snug">{t}</span>
-                  <span className="mt-1 block text-[0.875rem] text-crema/75">{d}</span>
+                  <span className="block font-serif text-[1.0625rem] font-bold leading-snug">{t}</span>
+                  <span className="mt-0.5 block text-[0.875rem] text-crema/80">{d}</span>
                 </span>
               </li>
             ))}
@@ -178,7 +203,7 @@ async function Featured() {
   const catalog = await listPublicCatalog();
   const items = featuredIds.map((id) => catalog.find((p) => p.id === id)).filter((p): p is PublicProduct => !!p);
   return (
-    <ul className="mt-10 grid grid-cols-2 gap-x-4 gap-y-10 sm:gap-x-6 lg:grid-cols-4 lg:gap-x-8">
+    <ul className="mt-8 grid grid-cols-2 gap-4 sm:gap-6 lg:grid-cols-4">
       {items.map((p) => (
         <ProductCard key={p.id} p={p} />
       ))}
