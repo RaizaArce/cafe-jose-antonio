@@ -1,7 +1,7 @@
 "use client";
 
 import { useActionState } from "react";
-import { createZone, saveFreeShipping, saveProduct, saveZone, type FormState } from "../actions";
+import { createZone, saveFreeShipping, savePresentation, saveProduct, saveZone, type FormState } from "../actions";
 
 type Saved = FormState & { saved?: boolean };
 
@@ -41,6 +41,52 @@ export function ProductRow({ id, name, priceCents, available }: { id: string; na
     <form action={action} className="rule-b grid grid-cols-[1fr_auto] items-center gap-x-4 gap-y-2 py-3 sm:grid-cols-[1fr_auto_auto_auto_7rem]">
       <span className="col-span-2 font-medium sm:col-span-1">{name}</span>
       <SolesInput name="price" value={priceCents} label={`Precio de ${name}`} />
+      <label className="flex min-h-11 items-center gap-2">
+        <input type="checkbox" name="available" defaultChecked={available} className="h-4 w-4 accent-[var(--roast)]" />
+        Disponible
+      </label>
+      <button className={saveBtn} disabled={pending}>
+        Guardar
+      </button>
+      <Status state={state} pending={pending} />
+    </form>
+  );
+}
+
+export function PresentationRow({
+  id,
+  label,
+  priceCents,
+  priceValidated,
+  available,
+}: {
+  id: string;
+  label: string;
+  priceCents: number | null;
+  priceValidated: boolean;
+  available: boolean;
+}) {
+  const [state, action, pending] = useActionState<Saved, FormData>(savePresentation.bind(null, id), {});
+  return (
+    <form action={action} className="grid grid-cols-[minmax(0,1fr)_auto] items-center gap-x-4 gap-y-1 py-2 sm:grid-cols-[6rem_auto_auto_auto_auto_minmax(0,8rem)]">
+      <span className="font-display text-[1rem] font-medium">{label}</span>
+      <span className="flex items-baseline gap-1">
+        <span aria-hidden className="text-ink-soft">
+          S/
+        </span>
+        <input
+          name="price"
+          defaultValue={priceCents === null ? "" : (priceCents / 100).toFixed(2)}
+          placeholder="por confirmar"
+          inputMode="decimal"
+          aria-label={`Precio de ${label}`}
+          className={`${input} tabular w-32 text-right`}
+        />
+      </span>
+      <label className="flex min-h-11 items-center gap-2">
+        <input type="checkbox" name="validated" defaultChecked={priceValidated} className="h-4 w-4 accent-[var(--roast)]" />
+        Validado
+      </label>
       <label className="flex min-h-11 items-center gap-2">
         <input type="checkbox" name="available" defaultChecked={available} className="h-4 w-4 accent-[var(--roast)]" />
         Disponible

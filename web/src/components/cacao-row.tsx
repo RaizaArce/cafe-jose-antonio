@@ -1,19 +1,16 @@
 "use client";
 
-import { useId, useState } from "react";
+import { useId } from "react";
 import { useCacaoFlavor } from "@/components/cacao-flavor";
-import { useCart } from "@/components/cart/cart-context";
 import { useLiveCatalog } from "@/components/live-catalog";
-import { PenCheck } from "@/components/pen";
+import { toCents } from "@/lib/money";
+import { buyMessage, whatsappLink } from "@/lib/whatsapp";
 import { formatPEN, minitabletas } from "@/data/site";
 
-// Tapping a flavor only selects it; nothing reaches the order until the
-// visitor presses Agregar, so a stray tap while scrolling adds nothing.
+// Tapping a flavor only selects it; WhatsApp opens only from the button.
 export function CacaoPicker() {
-  const { add } = useCart();
   const groupId = useId();
   const { flavorId, setFlavorId } = useCacaoFlavor();
-  const [added, setAdded] = useState(false);
   const live = useLiveCatalog();
   const priceOf = (f: { id: string; price: number }) => (live?.[f.id] ? live[f.id].priceCents / 100 : f.price);
   const soldOut = (id: string) => live?.[id]?.available === false;
@@ -37,7 +34,6 @@ export function CacaoPicker() {
                 checked={flavorId === f.id}
                 onChange={() => {
                   setFlavorId(f.id);
-                  setAdded(false);
                 }}
                 className="sr-only"
               />
@@ -52,21 +48,18 @@ export function CacaoPicker() {
         disabled={!flavor}
         onClick={() => {
           if (!flavor) return;
-          add({
-            key: flavor.id,
-            productId: flavor.id,
-            name: `Minitableta 70 % ${flavor.flavor}`,
-            unitPrice: priceOf(flavor),
-            image: flavor.image,
+          const text = buyMessage({
+            product: `Minitableta de chocolate 70 % cacao con ${flavor.flavor.toLowerCase()}`,
+            presentation: "10 g",
+            priceCents: toCents(priceOf(flavor)),
+            quantity: 1,
+            url: `${window.location.origin}/#cacao`,
           });
-          setAdded(true);
+          window.open(whatsappLink(text), "_blank", "noopener");
         }}
         className="mt-4 inline-flex min-h-11 items-center gap-2 border-2 border-ink bg-ink px-4 font-display text-[0.95rem] font-medium uppercase tracking-[0.12em] text-paper transition-colors hover:bg-roast disabled:cursor-not-allowed disabled:border-ink/40 disabled:bg-transparent disabled:text-ink-soft"
       >
-        <span aria-live="polite">
-          {added && flavor ? `Agregada: ${flavor.flavor}` : flavor ? `Agregar ${flavor.flavor}` : "Elige un sabor"}
-        </span>
-        <PenCheck on={added} className="-mr-1 h-5 w-5 [&_.pen-stroke]:stroke-yellow" />
+        {flavor ? `Comprar ${flavor.flavor} por WhatsApp` : "Elige un sabor"}
       </button>
     </div>
   );

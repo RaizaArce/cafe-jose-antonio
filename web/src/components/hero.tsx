@@ -14,7 +14,7 @@ export function Hero() {
         <div className="grid items-center gap-8 pt-12 pb-8 sm:py-[clamp(1.5rem,4svh,3.5rem)] lg:grid-cols-[minmax(0,1.15fr)_minmax(0,0.85fr)] lg:gap-16">
           <div className="hero-rise">
             <p className="font-script leading-none text-yellow" style={{ fontSize: "clamp(1.6rem, min(2.4vw, 4.2svh), 2.4rem)" }}>
-              Desde Jaén, con el cariño del abuelo
+              Desde San Ignacio, con el cariño del abuelo
             </p>
             <h1
               id="hero-titulo"
@@ -29,11 +29,11 @@ export function Hero() {
               className="mt-[clamp(0.75rem,2svh,1.25rem)] font-script leading-tight text-paper"
               style={{ fontSize: "clamp(1.8rem, min(2.6vw, 4.6svh), 2.6rem)" }}
             >
-              donde cada taza cuenta una historia
+              tradición que inspira, calidad que se disfruta
             </p>
             <p className="mt-[clamp(0.75rem,2.4svh,1.5rem)] max-w-[46ch] sm:[@media(max-height:720px)]:hidden text-[1.1rem] leading-relaxed text-paper/80 sm:text-[clamp(1.05rem,2.1svh,1.2rem)]">
-              Café peruano orgánico de Jaén y cacao 70 %, de la mano de una familia que empezó con el abuelo José
-              Antonio. Visítanos en Chiclayo o pide desde cualquier parte del Perú.
+              Café de especialidad de San Ignacio, Cajamarca, cacao y chocolates peruanos, de la mano de una familia que
+              empezó con el abuelo José Antonio. Visítanos en Chiclayo o compra por WhatsApp desde cualquier parte del Perú.
             </p>
             <div className="mt-[clamp(1.25rem,3.4svh,2rem)] flex flex-wrap gap-3">
               <a
@@ -46,7 +46,7 @@ export function Hero() {
                 message="¡Hola! Quiero hacer un pedido de café."
                 className="inline-flex min-h-12 items-center border-2 border-paper/70 px-6 font-display text-[1rem] font-medium uppercase tracking-[0.12em] text-paper no-underline hover:border-paper hover:bg-paper hover:text-night"
               >
-                Pedir por WhatsApp
+                Comprar por WhatsApp
               </AskBaristaLink>
             </div>
           </div>
@@ -84,8 +84,8 @@ export function Hero() {
         <div className="hero-rise border-t border-paper/25 [animation-delay:240ms]">
           <dl className="grid grid-cols-3 divide-x divide-paper/25">
             {[
-              ["85", "puntaje de cata"],
-              ["70 %", "cacao orgánico"],
+              ["San Ignacio", "café de Cajamarca"],
+              ["70 %", "chocolate de cacao"],
               ["Chiclayo", "Torres Paz 792"],
             ].map(([v, k]) => (
               <div key={k} className="flex flex-col-reverse px-3 py-3 first:pl-0 sm:px-6 sm:py-[clamp(0.6rem,1.8svh,1.25rem)]">
@@ -102,7 +102,7 @@ export function Hero() {
             href="#cafe"
             className="flex items-center justify-center gap-2 pb-[clamp(0.5rem,1.6svh,1.25rem)] font-script text-[1.35rem] text-paper/80 no-underline hover:text-paper"
           >
-            Baja para ver la ficha de cata
+            Baja para ver nuestros cafés
             <svg aria-hidden viewBox="0 0 24 28" className="hero-nudge h-6 w-5">
               <path
                 d="M12 3 C11.6 10 12.4 16 12 24 M5 17 C8 19.5 10 21.5 12 24 C14 21.5 16 19.5 19 17"

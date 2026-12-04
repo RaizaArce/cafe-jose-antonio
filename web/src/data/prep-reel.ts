@@ -55,7 +55,7 @@ export const prepReels: Record<string, Reel> = {
   },
   chocolate: {
     shots: [
-      { src: "/img/metodo-chocolate.jpg", step: 1, caption: "Cacao de Quillabamba batido en leche caliente", focus: [60, 60] },
+      { src: "/img/metodo-chocolate.jpg", step: 1, caption: "Cacao batido en leche caliente", focus: [60, 60] },
     ],
     served: { src: "/img/minitabletas-cacao.jpg", title: "Chocolate espeso, 70 % cacao", focus: [50, 55] },
   },

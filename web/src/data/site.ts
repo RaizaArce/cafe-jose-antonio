@@ -155,7 +155,7 @@ export type Cacao = {
 
 // Real price and spec from the 15 Oct 2026 Instagram post and the packaging.
 export const minitabletas = {
-  title: "Minitabletas de cacao orgánico 70 %",
+  title: "Minitabletas de chocolate 70 % cacao",
   detail: "10 g cada una · endulzadas con panela",
   price: 3.5,
   flavors: [

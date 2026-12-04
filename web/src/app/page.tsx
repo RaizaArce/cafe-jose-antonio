@@ -9,12 +9,13 @@ import { HouseShowcase } from "@/components/house-showcase";
 import { LiveFromPrice, LivePrice } from "@/components/live-catalog";
 import { HoursTable } from "@/components/hours-table";
 import { OpenStatus } from "@/components/open-status";
-import { PenArrow, PenCircle, PenUnderline } from "@/components/pen";
+import { PenUnderline } from "@/components/pen";
 import { Recipes } from "@/components/recipes";
 import { SiteFooter } from "@/components/site-footer";
 import { SiteHeader } from "@/components/site-header";
 import { StoryVideo } from "@/components/story-video";
-import { TickScale } from "@/components/tick-scale";
+import { unpublishedIds } from "@/data/catalogo";
+import { features } from "@/lib/features";
 import { alPaso, business, carta, coffees, formatPEN, minitabletas, regalos } from "@/data/site";
 
 export default function Home() {
@@ -42,7 +43,7 @@ export default function Home() {
             </div>
             <div className="flex flex-col gap-1.5 sm:ml-auto sm:items-end">
               <h2 id="ficha-titulo" className="font-display text-[0.95rem] font-medium uppercase tracking-[0.18em] text-balance text-ink">
-                Ficha de cata<span className="hidden sm:inline"> · Chiclayo · Torres Paz 792</span>
+                Nuestros cafés<span className="hidden sm:inline"> · Chiclayo · Torres Paz 792</span>
               </h2>
               <OpenStatus />
             </div>
@@ -50,26 +51,16 @@ export default function Home() {
 
           <div className="grid lg:grid-cols-[minmax(0,26rem)_1fr]">
             <div className="rule-b flex flex-col px-4 pt-4 pb-5 sm:px-6 lg:border-r lg:border-b-0 lg:border-ink/75 lg:pb-6">
-              <span className="field-label">Puntaje de cata</span>
-              <div className="mt-8 flex items-end gap-6 pl-3 lg:mt-10 lg:block lg:pl-0">
-                <div className="relative w-fit shrink-0">
-                  <p
-                    className="relative font-display font-bold leading-[0.82] tracking-[-0.03em] text-roast"
-                    style={{ fontSize: "clamp(6.25rem, 22vw, 15.5rem)" }}
-                  >
-                    85
-                    <span className="sr-only"> puntos</span>
-                  </p>
-                  <PenCircle drawn className="top-[-24%] left-[-12%] h-[146%] w-[124%]" />
-                  <p className="absolute top-[-6%] left-[calc(100%+1.25rem)] hidden w-[6.75rem] lg:block">
-                    <PenArrow className="-ml-6 h-8 w-16" />
-                    <span className="block font-script text-[1.25rem] leading-tight text-caramel-ink">
-                      desde 80 ya es café de especialidad
-                    </span>
-                  </p>
-                </div>
-                <p className="pb-1 font-display text-[1.2rem] font-bold uppercase leading-tight tracking-[0.04em] text-ink sm:text-[1.35rem] lg:mt-9 lg:pb-0">
-                  Jaén, Cajamarca <span className="lg:inline">· orgánico</span>
+              <span className="field-label">Origen del café</span>
+              <div className="mt-6 lg:mt-8">
+                <p
+                  className="font-display font-bold uppercase leading-[0.85] tracking-[-0.01em] text-roast"
+                  style={{ fontSize: "clamp(3.25rem, 11vw, 6.5rem)" }}
+                >
+                  San Ignacio
+                </p>
+                <p className="mt-3 font-display text-[1.2rem] font-bold uppercase leading-tight tracking-[0.04em] text-ink sm:text-[1.35rem]">
+                  Cajamarca · Perú
                 </p>
               </div>
               <p className="mt-3 max-w-[34ch] text-[1.05rem] leading-relaxed text-ink-soft sm:text-[1.12rem]">
@@ -96,7 +87,7 @@ export default function Home() {
 
             <div className="px-4 sm:px-6">
               <ul aria-label="Cafés disponibles" className="@container">
-                {coffees.map((c) => (
+                {coffees.filter((c) => !unpublishedIds.includes(c.id)).map((c) => (
                   <CoffeeRow key={c.id} coffee={c} />
                 ))}
               </ul>
@@ -107,35 +98,6 @@ export default function Home() {
             </div>
           </div>
 
-          {/* Perfil en taza: the sheet's scales */}
-          <div className="rule-t px-4 py-6 sm:px-6">
-            <h2 className="font-display text-[1.6rem] font-bold leading-none">Perfil en taza</h2>
-            <div className="@container mt-5"><div className="grid gap-x-10 gap-y-6 @[38rem]:grid-cols-2 @[70rem]:grid-cols-4">
-              {coffees.map((c) => (
-                <div key={c.id}>
-                  <p className="flex items-center gap-2 font-display text-[1.05rem] font-bold uppercase tracking-[0.06em]">
-                    <span aria-hidden className="inline-block h-3.5 w-3.5 border border-ink" style={{ background: c.swatch }} />
-                    {c.name}
-                  </p>
-                  <p className="mt-1 text-[0.98rem] text-ink-soft">{c.notes}</p>
-                  <dl className="mt-3 space-y-2">
-                    {c.profile.map((p) => (
-                      <div key={p.label} className="grid grid-cols-[4.5rem_1fr_1.5rem] items-center gap-3">
-                        <dt className="field-label">{p.label}</dt>
-                        <dd>
-                          <TickScale value={p.value} label={p.label} />
-                        </dd>
-                        <dd aria-hidden className="tabular font-script text-[1.25rem] leading-none text-caramel-ink">
-                          {p.value}
-                        </dd>
-                      </div>
-                    ))}
-                  </dl>
-                </div>
-              ))}
-            </div>
-            </div>
-          </div>
         </section>
 
         {/* ── Historia ──────────────────────────────────── */}
@@ -160,16 +122,14 @@ export default function Home() {
                 personaje inventado, es él.
               </p>
               <p>
-                Hoy su nieto retoma ese camino. Trabajamos de la mano con caficultores de Jaén y la sierra de Cajamarca, y
-                traemos su café a Chiclayo para que llegue a tu taza con el mismo cariño.
+                Hoy su nieto retoma ese camino. Nuestro café viene de San Ignacio, Cajamarca, y lo traemos a Chiclayo
+                para que llegue a tu taza con el mismo cariño.
               </p>
             </div>
 
             <dl className="mt-8 border-t border-ink/75">
               {[
-                ["Origen", "Jaén, Cajamarca"],
-                ["Certificación", "Café orgánico"],
-                ["Puntaje de cata", "85 puntos"],
+                ["Origen del café", "San Ignacio, Cajamarca"],
                 ["Tienda", "Torres Paz 792, Chiclayo"],
                 ["Envíos", "A todo el Perú"],
               ].map(([k, v]) => (
@@ -186,7 +146,7 @@ export default function Home() {
         <section id="cacao" aria-labelledby="cacao-titulo" className="sheet mt-10 sm:mt-14">
           <div className="rule-b flex flex-wrap items-baseline justify-between gap-x-6 gap-y-1 px-4 py-3 sm:px-6">
             <span className="field-label">Ficha de cacao</span>
-            <span className="font-display text-[0.95rem] font-medium uppercase tracking-[0.14em]">Minitabletas · 70 % · orgánico</span>
+            <span className="font-display text-[0.95rem] font-medium uppercase tracking-[0.14em]">Minitabletas · 70 % cacao</span>
           </div>
           <CacaoFlavorProvider>
           <div className="grid lg:grid-cols-[minmax(0,26rem)_1fr]">
@@ -215,7 +175,8 @@ export default function Home() {
           </CacaoFlavorProvider>
         </section>
 
-        {/* ── Carta ─────────────────────────────────────── */}
+        {features.menu && (
+        <>{/* ── Carta ─────────────────────────────────────── */}
         <section id="carta" aria-labelledby="carta-titulo" className="sheet mt-10 sm:mt-14">
           <div className="rule-b flex flex-wrap items-baseline justify-between gap-x-6 gap-y-1 px-4 py-3 sm:px-6">
             <span className="field-label">Carta de la casa</span>
@@ -253,7 +214,10 @@ export default function Home() {
           </div>
         </section>
 
-        {/* ── Regalos ───────────────────────────────────── */}
+        </>
+        )}
+        {features.gifts && (
+        <>{/* ── Regalos ───────────────────────────────────── */}
         <section id="regalos" aria-labelledby="regalos-titulo" className="sheet mt-10 sm:mt-14">
           <div className="rule-b flex flex-wrap items-baseline justify-between gap-x-6 gap-y-1 px-4 py-3 sm:px-6">
             <span className="field-label">Boxes de regalo</span>
@@ -293,6 +257,8 @@ export default function Home() {
             </Link>
           </div>
         </section>
+        </>
+        )}
       </main>
 
       {/* ── Preparaciones ──────────────────────────────── */}

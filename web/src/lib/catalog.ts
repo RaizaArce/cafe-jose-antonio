@@ -91,6 +91,12 @@ export function optionLabel(product: Product, option: string | undefined): strin
   return value ? (grindLabel[value as keyof typeof grindLabel] ?? value) : null;
 }
 
+/** Change one presentation's price (null = por confirmar), validation and stock. */
+export async function updatePresentation(id: string, change: { priceCents: number | null; priceValidated: boolean; available: boolean }) {
+  const db = await getDb();
+  await db.update(productPresentations).set(change).where(eq(productPresentations.id, id));
+}
+
 export async function updateProduct(id: string, change: { priceCents: number; available: boolean }) {
   const db = await getDb();
   await db

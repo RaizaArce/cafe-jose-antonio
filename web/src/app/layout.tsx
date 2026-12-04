@@ -4,6 +4,7 @@ import { AddedToast } from "@/components/cart/added-toast";
 import { CartProvider } from "@/components/cart/cart-context";
 import { CartDrawer } from "@/components/cart/cart-drawer";
 import { LiveCatalogProvider } from "@/components/live-catalog";
+import { features } from "@/lib/features";
 import "./globals.css";
 
 const oswald = Oswald({
@@ -27,7 +28,7 @@ const alegreya = Alegreya_Sans({
 export const metadata: Metadata = {
   title: "Café & Cacao José Antonio · Café de especialidad en Chiclayo",
   description:
-    "Café peruano orgánico de Jaén con puntaje de cata 85 y cacao 70 %. Cafetería en Torres Paz 792, Chiclayo, y envíos a todo el Perú.",
+    "Café de especialidad de San Ignacio, Cajamarca, cacao y chocolates peruanos. Tienda en Torres Paz 792, Chiclayo; compra por WhatsApp con envíos a todo el Perú.",
 };
 
 export const viewport: Viewport = {
@@ -44,8 +45,12 @@ export default function RootLayout({ children }: LayoutProps<"/">) {
         <LiveCatalogProvider>
           <CartProvider>
             {children}
-            <CartDrawer />
-            <AddedToast />
+            {features.shop && (
+              <>
+                <CartDrawer />
+                <AddedToast />
+              </>
+            )}
           </CartProvider>
         </LiveCatalogProvider>
       </body>

@@ -14,7 +14,8 @@ import {
   recordLoginFailure,
   startAdminSession,
 } from "@/lib/admin-auth";
-import { addZone, setSetting, updateProduct, updateZone } from "@/lib/catalog";
+import { addZone, setSetting, updatePresentation, updateProduct, updateZone } from "@/lib/catalog";
+import { features, SHOP_CLOSED } from "@/lib/features";
 import { moveOrder, reviewWalletPayment } from "@/lib/orders";
 
 export type FormState = { error?: string };
@@ -29,7 +30,7 @@ export async function login(_prev: FormState, form: FormData): Promise<FormState
   }
   clearLoginFailures(ip);
   await startAdminSession();
-  redirect("/admin");
+  redirect(features.shop ? "/admin" : "/admin/productos");
 }
 
 export async function logout() {
@@ -43,6 +44,7 @@ async function guard() {
 
 export async function reviewPayment(paymentId: string, approve: boolean, _prev: FormState, form: FormData): Promise<FormState> {
   await guard();
+  if (!features.shop) return { error: SHOP_CLOSED };
   const note = String(form.get("note") ?? "").trim().slice(0, 200);
   if (!approve && !note) return { error: "Escribe el motivo para que el cliente sepa qué corregir." };
   const r = await reviewWalletPayment(paymentId, approve, note || undefined);
@@ -59,6 +61,7 @@ const moveSchema = z.object({
 
 export async function changeStatus(code: string, _prev: FormState, form: FormData): Promise<FormState> {
   await guard();
+  if (!features.shop) return { error: SHOP_CLOSED };
   const parsed = moveSchema.safeParse({
     to: form.get("to"),
     carrier: form.get("carrier") ?? undefined,
@@ -84,6 +87,22 @@ export async function saveProduct(id: string, _prev: FormState, form: FormData):
   const price = soles.safeParse(String(form.get("price") ?? ""));
   if (!price.success || price.data <= 0) return { error: "Precio no válido." };
   await updateProduct(id, { priceCents: Math.round(price.data * 100), available: form.get("available") === "on" });
+  refresh();
+  return { saved: true };
+}
+
+export async function savePresentation(id: string, _prev: FormState, form: FormData): Promise<FormState & { saved?: boolean }> {
+  await guard();
+  const raw = String(form.get("price") ?? "").trim();
+  let priceCents: number | null = null;
+  if (raw) {
+    const price = soles.safeParse(raw);
+    if (!price.success || price.data <= 0) return { error: "Precio no válido. Déjalo vacío si está por confirmar." };
+    priceCents = Math.round(price.data * 100);
+  }
+  const priceValidated = form.get("validated") === "on";
+  if (priceValidated && priceCents === null) return { error: "No se puede validar un precio vacío." };
+  await updatePresentation(id, { priceCents, priceValidated, available: form.get("available") === "on" });
   refresh();
   return { saved: true };
 }

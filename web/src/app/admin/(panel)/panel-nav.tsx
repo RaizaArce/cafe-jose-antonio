@@ -2,12 +2,14 @@
 
 import Link from "next/link";
 import { usePathname } from "next/navigation";
+import { features } from "@/lib/features";
+
 
 const links = [
-  { href: "/admin", label: "Pedidos" },
-  { href: "/admin/productos", label: "Productos" },
-  { href: "/admin/envios", label: "Envíos" },
-];
+  { href: "/admin", label: "Pedidos", show: features.shop },
+  { href: "/admin/productos", label: "Productos", show: true },
+  { href: "/admin/envios", label: "Envíos", show: features.shop },
+].filter((l) => l.show);
 
 export function PanelNav() {
   const path = usePathname();

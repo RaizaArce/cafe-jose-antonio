@@ -2,6 +2,7 @@
 
 import { headers } from "next/headers";
 import { redirect } from "next/navigation";
+import { features, SHOP_CLOSED } from "@/lib/features";
 import { lookupOrder } from "@/lib/orders";
 
 export type LookupState = { error?: string };
@@ -10,6 +11,7 @@ export type LookupState = { error?: string };
 const misses = new Map<string, { n: number; until: number }>();
 
 export async function findOrder(_prev: LookupState, form: FormData): Promise<LookupState> {
+  if (!features.shop) return { error: SHOP_CLOSED };
   const ip = (await headers()).get("x-forwarded-for")?.split(",")[0].trim() || "local";
   const m = misses.get(ip);
   if (m && m.n >= 10 && m.until > Date.now()) return { error: "Demasiados intentos. Espera unos minutos o escríbenos por WhatsApp." };

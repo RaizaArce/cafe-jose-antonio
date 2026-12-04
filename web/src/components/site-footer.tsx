@@ -1,4 +1,5 @@
 import Link from "next/link";
+import { features } from "@/lib/features";
 import { business } from "@/data/site";
 
 export function SiteFooter() {
@@ -22,11 +23,13 @@ export function SiteFooter() {
                   {business.phoneDisplay}
                 </a>
               </p>
-              <p className="mt-3">
-                <Link href="/pedido/consulta" className="text-paper underline">
-                  Consulta tu pedido
-                </Link>
-              </p>
+              {features.shop && (
+                <p className="mt-3">
+                  <Link href="/pedido/consulta" className="text-paper underline">
+                    Consulta tu pedido
+                  </Link>
+                </p>
+              )}
             </div>
             <div className="text-paper/85">
               <h2 className="font-display text-[0.95rem] uppercase tracking-[0.16em] text-paper">Síguenos</h2>

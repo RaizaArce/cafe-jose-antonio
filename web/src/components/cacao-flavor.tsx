@@ -27,7 +27,7 @@ export function CacaoPhoto() {
     <Image
       key={flavor.id}
       src={flavor.image}
-      alt={`Minitabletas de cacao orgánico 70 % con ${flavor.flavor.toLowerCase()}, endulzadas con panela, S/ 3.50`}
+      alt={`Minitabletas de chocolate 70 % cacao con ${flavor.flavor.toLowerCase()}, endulzadas con panela, S/ 3.50`}
       fill
       quality={90}
       sizes="(min-width: 1024px) 26rem, 100vw"

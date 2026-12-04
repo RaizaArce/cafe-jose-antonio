@@ -6,16 +6,16 @@
 - 04/12/2026: recibida maqueta del ingeniero (`docs/maqueta-ingeniero.jpg`); preguntas 22–27 añadidas.
 - 04/12/2026 · Fase 1 lista: BD con 14 productos, 27 presentaciones (11 con precio sin validar, 16 por confirmar), lotes ocultos hasta validar. Probado en copia, en BD vacía y en la real; pedidos intactos.
 
+- 04/12/2026 · Fase 2: sin Jaén, 85 ni perfiles inventados; carrito, pago, regalos, carta y León XIV ocultos (`web/src/lib/features.ts` + `web/src/proxy.ts`); botones "Comprar por WhatsApp"; panel con precio por presentación. Pendiente: probar el panel con sesión.
+
 ## Brechas con la spec
 - Faltan: Cultura del café y cacao, formulario de contacto, páginas propias de Historia y Tienda, compra por WhatsApp por producto con enlace.
 - Datos: la página aún no usa el catálogo nuevo (Fase 3). Falta descripción por producto (la da la empresa).
-- Corregir: "Jaén" → San Ignacio; "85" como dato de marca; perfiles de taza inventados.
 - Catálogo oficial recibido (14 productos, 27 presentaciones): la web cubre 7; faltan 7, sobran 8 (edición León XIV y 7 regalos).
-- Sobran en v1 (conservar para v2): carrito, checkout, pasarela simulada, panel de pedidos.
 - Técnico: SEO (sitemap/OG), analítica, antispam, respaldos ni publicación.
 
 ## Siguiente paso
-- Fase 2 de `PLAN.md` (correcciones y ocultamientos). Asistente IA: al final, lo hace un compañero.
+- Probar panel de productos con sesión; luego Fase 2b (diseño según maqueta). Asistente IA: al final, lo hace un compañero.
 
 ## Bloqueos
 - Precios de 16 presentaciones, lotes, orígenes, dominio/hosting, fotos familiares.

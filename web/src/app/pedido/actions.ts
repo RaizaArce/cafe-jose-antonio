@@ -1,6 +1,7 @@
 "use server";
 
 import { redirect } from "next/navigation";
+import { features, SHOP_CLOSED } from "@/lib/features";
 import { gateway } from "@/lib/payments/gateway";
 import {
   createOrder,
@@ -16,6 +17,7 @@ export type PlaceOrderResult =
   | { ok: false; errors: Partial<Record<string, string[]>> };
 
 export async function placeOrder(input: NewOrder): Promise<PlaceOrderResult> {
+  if (!features.shop) return { ok: false, errors: { form: [SHOP_CLOSED] } };
   // Orders from the website are always "web"; the agent has its own entry point.
   const result = await createOrder({ ...input, source: "web" });
   if (!result.ok) return result;
@@ -25,6 +27,7 @@ export async function placeOrder(input: NewOrder): Promise<PlaceOrderResult> {
 export type PayState = { error?: string };
 
 export async function payWithWallet(code: string, token: string, _prev: PayState, form: FormData): Promise<PayState> {
+  if (!features.shop) return { error: SHOP_CLOSED };
   const order = await getOrderForCustomer(code, token);
   if (!order) return { error: "No encontramos este pedido." };
   const method = form.get("method");
@@ -43,6 +46,7 @@ export async function payWithWallet(code: string, token: string, _prev: PayState
 }
 
 export async function payWithCard(code: string, token: string): Promise<PayState> {
+  if (!features.shop) return { error: SHOP_CLOSED };
   const order = await getOrderForCustomer(code, token);
   if (!order) return { error: "No encontramos este pedido." };
   const started = await startCardPayment(order);

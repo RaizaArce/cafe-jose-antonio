@@ -3,11 +3,13 @@
 import { randomBytes } from "node:crypto";
 import { redirect } from "next/navigation";
 import { gateway, signTestEvent } from "@/lib/payments/gateway";
+import { features } from "@/lib/features";
 import { applyGatewayEvent, getPaymentWithOrder } from "@/lib/orders";
 
 // Plays the gateway's part: it signs an event and hands it to the same
 // verification and handler the public webhook uses.
 export async function simulateGatewayResult(paymentId: string, status: "aprobado" | "rechazado") {
+  if (!features.shop) redirect("/");
   const row = await getPaymentWithOrder(paymentId);
   if (!row || row.payment.method !== "tarjeta") redirect("/");
 
