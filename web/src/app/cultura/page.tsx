@@ -6,6 +6,9 @@ import { PageShell } from "@/components/v1/page-shell";
 import { categoryLabels } from "@/data/cultura";
 import type { ArticleCategory } from "@/db/schema";
 import { listArticles } from "@/lib/articles";
+import { IconBook, IconCacao, IconCup, IconDripper, IconQuestion, IconShop } from "@/components/v1/icons";
+
+const icons: Record<ArticleCategory, typeof IconCup> = { cafe: IconCup, cacao: IconCacao, metodos: IconDripper, recetas: IconBook, mitos: IconQuestion };
 
 export const metadata: Metadata = {
   title: "Cultura del café y cacao · Café & Cacao José Antonio",
@@ -31,22 +34,53 @@ async function List({ searchParams }: { searchParams: PageProps<"/cultura">["sea
   const { categoria } = await searchParams;
   const active = cats.find(([id]) => id === categoria)?.[0];
   const items = await listArticles(active);
-  const chip = (on: boolean) =>
-    `rounded-full border px-4 py-2 text-[0.98rem] font-medium no-underline ${on ? "border-cafe bg-cafe text-crema" : "border-kraft text-cafe hover:bg-crema-2"}`;
+  const tile = (on: boolean) =>
+    `flex min-w-[5.5rem] flex-1 flex-col items-center gap-1.5 rounded-lg px-3 py-3 text-[0.98rem] font-semibold no-underline ${on ? "bg-cafe text-crema" : "text-cafe hover:bg-crema-2"}`;
+  const [featured, ...rest] = items;
   return (
     <>
-      <nav aria-label="Temas" className="flex flex-wrap gap-2">
-        <Link href="/cultura" className={chip(!active)} aria-current={!active ? "page" : undefined}>Todo</Link>
-        {cats.map(([id, c]) => (
-          <Link key={id} href={`/cultura?categoria=${id}`} className={chip(active === id)} aria-current={active === id ? "page" : undefined}>
-            {c.label}
-          </Link>
-        ))}
+      <nav aria-label="Temas" className="v1-card overflow-x-auto p-2">
+        <ul className="flex gap-1">
+          <li className="flex flex-1">
+            <Link href="/cultura" className={tile(!active)} aria-current={!active ? "page" : undefined}>
+              <IconShop className={`h-7 w-7 ${!active ? "text-dorado" : "text-dorado-2"}`} /> Todo
+            </Link>
+          </li>
+          {cats.map(([id, c]) => {
+            const Icon = icons[id];
+            return (
+              <li key={id} className="flex flex-1">
+                <Link href={`/cultura?categoria=${id}`} className={tile(active === id)} aria-current={active === id ? "page" : undefined}>
+                  <Icon className={`h-7 w-7 ${active === id ? "text-dorado" : "text-dorado-2"}`} /> {c.label}
+                </Link>
+              </li>
+            );
+          })}
+        </ul>
       </nav>
-      {active && <p className="mt-4 text-[1.05rem] text-cafe-3">{categoryLabels[active].blurb}</p>}
-      {items.length ? (
+      {active && <p className="mt-6 text-[1.05rem] text-cafe-3">{categoryLabels[active].blurb}</p>}
+
+      {featured && (
+        <Link href={`/cultura/${featured.id}`} className="v1-card mt-8 grid overflow-hidden text-cafe no-underline md:grid-cols-[minmax(0,1fr)_minmax(0,1.1fr)]">
+          <div className="flex flex-col justify-center p-6 sm:p-9">
+            <p className="v1-eyebrow">Destacado · {categoryLabels[featured.category].label}</p>
+            <h2 className="mt-2 text-[1.8rem] font-extrabold leading-tight sm:text-[2.1rem]">{featured.title}</h2>
+            <p className="mt-3 max-w-[48ch] text-[1.08rem] text-cafe-2">{featured.summary}</p>
+            <span className="v1-btn v1-btn-cafe mt-6 w-fit">Leer más <span aria-hidden>→</span></span>
+          </div>
+          <div className="relative min-h-[14rem] bg-cafe">
+            {featured.cover ? (
+              <Image src={featured.cover} alt="" fill sizes="(min-width: 768px) 45vw, 100vw" className="v1-grade object-cover" />
+            ) : (
+              <span aria-hidden className="grid h-full min-h-[14rem] place-items-center font-brush text-[2.4rem] text-dorado">{categoryLabels[featured.category].label}</span>
+            )}
+          </div>
+        </Link>
+      )}
+
+      {rest.length ? (
         <ul className="mt-8 grid grid-cols-1 gap-5 min-[30rem]:grid-cols-2 lg:grid-cols-3">
-          {items.map((a) => (
+          {rest.map((a) => (
             <li key={a.id} className="v1-card flex flex-col overflow-hidden">
               <Link href={`/cultura/${a.id}`} className="flex flex-1 flex-col text-cafe no-underline">
                 <div className="relative aspect-[16/10] overflow-hidden bg-crema-2">
@@ -67,7 +101,7 @@ async function List({ searchParams }: { searchParams: PageProps<"/cultura">["sea
             </li>
           ))}
         </ul>
-      ) : (
+      ) : featured ? null : (
         <p className="py-10 text-cafe-2">Muy pronto publicaremos artículos sobre este tema.</p>
       )}
     </>

@@ -18,6 +18,7 @@ export const business = {
   phoneDisplay: "949 854 948",
   instagram: "https://www.instagram.com/cafeycacaojoseantonio/",
   facebook: "https://www.facebook.com/CafeJoseAntonio",
+  tiktok: "https://www.tiktok.com/@cafeycacaojoseantonio",
   timeZone: "America/Lima",
 } as const;
 

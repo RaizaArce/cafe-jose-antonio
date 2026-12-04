@@ -56,7 +56,7 @@ async function Detail({ params }: { params: PageProps<"/tienda/[slug]">["params"
               {p.lot.score !== null && (<><dt className="font-bold">Puntaje del lote</dt><dd>{p.lot.score}</dd></>)}
             </dl>
           )}
-          <ProductBuy name={p.name} presentations={p.presentations} options={p.options} path={`/tienda/${p.id}`} />
+          <ProductBuy id={p.id} name={p.name} image={p.image} presentations={p.presentations} options={p.options} path={`/tienda/${p.id}`} />
           <p className="mt-6 text-[0.95rem] text-cafe-3">
             Pago con Yape o transferencia, verificado manualmente. Envío a todo el Perú, coordinado por WhatsApp.
           </p>

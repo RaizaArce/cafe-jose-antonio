@@ -3,7 +3,7 @@ import Image from "next/image";
 import { Suspense } from "react";
 import { V1Footer } from "@/components/v1/footer";
 import { V1Header } from "@/components/v1/header";
-import { IconChat, IconHat, IconMountain, IconShop, IconTruck, IconWallet, IconWhatsApp } from "@/components/v1/icons";
+import { IconCacao, IconDiamond, IconHandshake, IconHeadset, IconLeaf, IconShield, IconTruck } from "@/components/v1/icons";
 import { business } from "@/data/site";
 import { listPublicCatalog, type PublicProduct } from "@/lib/catalog";
 import { ProductCard } from "@/components/v1/product-card";
@@ -35,18 +35,24 @@ const jsonLd = {
 // faithful to the mock-up structure, with the shop's own photos (colour-graded, never AI).
 
 const facts = [
-  { Icon: IconMountain, title: "Café de San Ignacio", text: "Cajamarca, Perú" },
-  { Icon: IconHat, title: "Desde los años 60", text: "El legado del abuelo" },
-  { Icon: IconShop, title: "Tienda en Chiclayo", text: business.address.replace("Calle ", "") },
-  { Icon: IconChat, title: "Atención personal", text: "Te asesoramos por WhatsApp" },
+  { Icon: IconLeaf, title: "Café de especialidad", text: "De San Ignacio, Cajamarca" },
+  { Icon: IconCacao, title: "Cacao peruano", text: "Chocolates y derivados" },
+  { Icon: IconDiamond, title: "Calidad garantizada", text: "Seleccionamos cada producto" },
+  { Icon: IconHandshake, title: "Compromiso con el productor", text: "Un legado desde los años 60" },
+];
+
+const bags = [
+  { src: "/img/real/cafe-clasico.jpg", alt: "Bolsa de café José Antonio Clásico" },
+  { src: "/img/real/cafe-gourmet.jpg", alt: "Bolsa de café José Antonio Gourmet" },
+  { src: "/img/real/cafe-premium.jpg", alt: "Bolsa de café José Antonio Premium" },
 ];
 
 const featuredIds = ["clasico", "gourmet", "premium", "tableta-70"];
 
 const strip = [
-  { Icon: IconTruck, t: "Envíos a todo el Perú", d: "Coordinados contigo" },
-  { Icon: IconWallet, t: "Yape o transferencia", d: "Verificamos tu pago" },
-  { Icon: IconWhatsApp, t: "Compra por WhatsApp", d: "Te respondemos con el total" },
+  { Icon: IconTruck, t: "Envíos a todo el Perú", d: "Coordinados contigo por WhatsApp" },
+  { Icon: IconShield, t: "Compra segura", d: "Yape o transferencia, verificamos tu pago" },
+  { Icon: IconHeadset, t: "Atención personalizada", d: "Te asesoramos en tu elección" },
 ];
 
 export default function Home() {
@@ -78,7 +84,7 @@ export default function Home() {
               Café y Cacao José Antonio: café de San Ignacio, cacao y chocolates peruanos, en cada taza y en cada bocado.
             </p>
             <div className="mt-8 flex flex-wrap gap-3">
-              <a href="#historia" className="v1-btn v1-btn-dorado">Conoce nuestra historia <span aria-hidden>→</span></a>
+              <Link href="/historia" className="v1-btn v1-btn-dorado">Conoce nuestra historia <span aria-hidden>→</span></Link>
               <a href="#productos" className="v1-btn v1-btn-linea text-crema">Ver productos</a>
             </div>
           </div>
@@ -102,17 +108,26 @@ export default function Home() {
 
         {/* ── Nuestros productos ──────────────────────────────── */}
         <section id="productos" aria-labelledby="productos-titulo" className="mx-auto max-w-[84rem] scroll-mt-24 px-4 py-14 sm:px-8 sm:py-20">
-          <div className="flex flex-wrap items-end justify-between gap-4">
-            <div>
+          <div className="grid items-center gap-8 overflow-hidden rounded-xl bg-[linear-gradient(120deg,var(--crema-2)_0%,var(--crema-2)_40%,#3a2214_40%,#24140a_100%)] max-lg:bg-crema-2 lg:grid-cols-[minmax(0,0.8fr)_minmax(0,1.2fr)]">
+            <div className="px-6 pt-8 sm:px-10 lg:py-12">
               <h2 id="productos-titulo" className="text-[2.2rem] font-extrabold leading-tight text-dorado-2 sm:text-[2.6rem]">
                 Nuestros productos
               </h2>
-              <p className="mt-2 max-w-[46ch] text-[1.1rem] text-cafe-2">
-                Café, cacao y chocolates con el sabor y aroma de nuestra tierra.
+              <p className="mt-3 max-w-[34ch] text-[1.1rem] text-cafe-2">
+                Café, cacao y chocolates de alta calidad, con el sabor y aroma de nuestra tierra.
               </p>
+              <Link href="/tienda" className="v1-btn v1-btn-cafe mt-6">Ver tienda <span aria-hidden>→</span></Link>
             </div>
-            <Link href="/tienda" className="v1-btn v1-btn-cafe">Ver tienda <span aria-hidden>→</span></Link>
+            <ul className="grid grid-cols-3 gap-3 px-4 pb-6 sm:gap-4 sm:px-8 lg:py-8 lg:pl-0">
+              {bags.map((b, i) => (
+                <li key={b.src} className={`relative aspect-[3/4] overflow-hidden rounded-lg shadow-[0_14px_30px_-12px_rgb(0_0_0/0.55)] ${i === 1 ? "lg:-translate-y-3" : ""}`}>
+                  <Image src={b.src} alt={b.alt} fill sizes="(min-width: 1024px) 15rem, 30vw" className="v1-grade object-cover object-[62%_62%]" />
+                </li>
+              ))}
+            </ul>
           </div>
+
+          <h3 className="mt-12 text-[1.4rem] font-extrabold">Destacados</h3>
           <Suspense fallback={<p className="py-10 text-cafe-3">Cargando productos…</p>}>
             <Featured />
           </Suspense>
@@ -137,7 +152,7 @@ export default function Home() {
                   Un legado familiar que vive en cada producto. José Antonio compró, produjo y vendió café en Chota, Cajamarca,
                   desde los años 60.
                 </p>
-                <a href="/historia" className="v1-btn v1-btn-cafe mt-5 w-fit">Conoce más <span aria-hidden>→</span></a>
+                <Link href="/historia" className="v1-btn v1-btn-cafe mt-5 w-fit">Conoce más <span aria-hidden>→</span></Link>
               </div>
             </article>
 
@@ -181,7 +196,7 @@ async function Featured() {
   const catalog = await listPublicCatalog();
   const items = featuredIds.map((id) => catalog.find((p) => p.id === id)).filter((p): p is PublicProduct => !!p);
   return (
-    <ul className="mt-8 grid grid-cols-1 gap-5 min-[30rem]:grid-cols-2 lg:grid-cols-4">
+    <ul className="mt-5 grid grid-cols-1 gap-5 min-[30rem]:grid-cols-2 lg:grid-cols-4">
       {items.map((p) => (
         <ProductCard key={p.id} p={p} />
       ))}

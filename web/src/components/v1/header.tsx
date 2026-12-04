@@ -2,16 +2,11 @@ import Image from "next/image";
 import Link from "next/link";
 import { whatsappLink } from "@/lib/whatsapp";
 import { IconWhatsApp } from "./icons";
+import { CartButton } from "./cart-button";
+import { NavLinks, NavList } from "./nav-links";
+import { Suspense } from "react";
 
-// The six sections of the specification (4.1–4.6).
-export const sections = [
-  { href: "/", label: "Inicio" },
-  { href: "/historia", label: "Nuestra historia" },
-  { href: "/tienda", label: "Tienda" },
-  { href: "/cultura", label: "Cultura del café y cacao" },
-  { href: "/asistente", label: "Asistente" },
-  { href: "/contacto", label: "Contacto" },
-];
+export { sections } from "./sections";
 
 function Wordmark() {
   return (
@@ -37,15 +32,7 @@ export function V1Header() {
         <Wordmark />
 
         <nav aria-label="Secciones" className="ml-auto hidden xl:block">
-          <ul className="flex items-center gap-1">
-            {sections.map((s) => (
-              <li key={s.href}>
-                <a href={s.href} className="rounded-full px-3 py-2 text-[0.98rem] font-medium text-cafe-2 no-underline hover:bg-crema-2 hover:text-cafe">
-                  {s.label}
-                </a>
-              </li>
-            ))}
-          </ul>
+          <Suspense fallback={<NavList path="" />}><NavLinks /></Suspense>
         </nav>
 
         <a
@@ -59,6 +46,7 @@ export function V1Header() {
           <span aria-hidden className="hidden sm:inline">Comprar por WhatsApp</span>
           <span aria-hidden className="hidden min-[25rem]:inline sm:hidden">WhatsApp</span>
         </a>
+        <CartButton />
 
         {/* Small screens: a native disclosure, works without JavaScript. */}
         <details className="group relative xl:hidden">
@@ -70,15 +58,7 @@ export function V1Header() {
             </svg>
           </summary>
           <nav aria-label="Secciones" className="v1-card absolute right-0 mt-2 w-[min(18rem,calc(100vw-2rem))] p-2 shadow-[0_10px_30px_-12px_rgb(61_34_17/0.35)]">
-            <ul>
-              {sections.map((s) => (
-                <li key={s.href}>
-                  <a href={s.href} className="block rounded-md px-3 py-3 text-[1.05rem] font-medium text-cafe no-underline hover:bg-crema-2">
-                    {s.label}
-                  </a>
-                </li>
-              ))}
-            </ul>
+            <Suspense fallback={<NavList mobile path="" />}><NavLinks mobile /></Suspense>
           </nav>
         </details>
       </div>

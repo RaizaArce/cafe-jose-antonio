@@ -1,0 +1,101 @@
+"use client";
+
+import { useSyncExternalStore } from "react";
+import { formatCents } from "@/lib/money";
+
+// "Mi pedido": the cart icon of the mock-up. It only gathers products in the
+// browser (localStorage) and sends them in ONE WhatsApp message; no payment.
+
+export type CartItem = {
+  key: string; // product + presentation + grind
+  productId: string;
+  name: string;
+  presentation?: string;
+  option?: string;
+  priceCents: number | null;
+  image: string | null;
+  qty: number;
+};
+
+const KEY = "jose-pedido";
+const EMPTY: CartItem[] = [];
+let cache: CartItem[] | null = null;
+const listeners = new Set<() => void>();
+
+function read(): CartItem[] {
+  if (cache) return cache;
+  try {
+    cache = JSON.parse(localStorage.getItem(KEY) ?? "[]") as CartItem[];
+  } catch {
+    cache = [];
+  }
+  return cache;
+}
+
+function write(items: CartItem[]) {
+  cache = items;
+  localStorage.setItem(KEY, JSON.stringify(items));
+  listeners.forEach((l) => l());
+}
+
+function subscribe(l: () => void) {
+  listeners.add(l);
+  const onStorage = (e: StorageEvent) => {
+    if (e.key === KEY) {
+      cache = null;
+      l();
+    }
+  };
+  window.addEventListener("storage", onStorage);
+  return () => {
+    listeners.delete(l);
+    window.removeEventListener("storage", onStorage);
+  };
+}
+
+export function useCart() {
+  return useSyncExternalStore(subscribe, read, () => EMPTY);
+}
+
+export function addToCart(item: Omit<CartItem, "key" | "qty">, qty = 1) {
+  const key = [item.productId, item.presentation, item.option].filter(Boolean).join("|");
+  const items = read();
+  const found = items.find((i) => i.key === key);
+  write(
+    found
+      ? items.map((i) => (i.key === key ? { ...i, qty: Math.min(99, i.qty + qty) } : i))
+      : [...items, { ...item, key, qty }],
+  );
+}
+
+export function setQty(key: string, qty: number) {
+  write(read().map((i) => (i.key === key ? { ...i, qty: Math.min(99, Math.max(1, qty)) } : i)));
+}
+
+export function removeItem(key: string) {
+  write(read().filter((i) => i.key !== key));
+}
+
+export function clearCart() {
+  write([]);
+}
+
+export function cartTotal(items: CartItem[]) {
+  const known = items.filter((i) => i.priceCents !== null);
+  return { cents: known.reduce((s, i) => s + (i.priceCents ?? 0) * i.qty, 0), pending: known.length < items.length };
+}
+
+export function cartMessage(items: CartItem[], origin: string) {
+  const { cents, pending } = cartTotal(items);
+  const lines = items.map((i) => {
+    const name = [i.name, i.presentation].filter(Boolean).join(" · ") + (i.option ? ` (${i.option})` : "");
+    const price = i.priceCents === null ? "precio por confirmar" : `${formatCents(i.priceCents)} c/u`;
+    return `• ${i.qty} × ${name} — ${price}\n  ${origin}/tienda/${i.productId}`;
+  });
+  return [
+    "¡Hola! Quiero hacer este pedido:",
+    ...lines,
+    cents ? `Total referencial: ${formatCents(cents)}${pending ? " + productos por cotizar" : ""}` : "Total: por confirmar",
+    "¿Me confirman disponibilidad y costo de envío?",
+  ].join("\n");
+}

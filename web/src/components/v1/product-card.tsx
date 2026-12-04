@@ -1,6 +1,6 @@
 import Image from "next/image";
 import type { PublicProduct } from "@/lib/catalog";
-import { BuyButton } from "./buy-button";
+import { AddToOrder } from "./add-to-order";
 import { priceLine } from "./price";
 
 export function ProductCard({ p }: { p: PublicProduct }) {
@@ -27,11 +27,8 @@ export function ProductCard({ p }: { p: PublicProduct }) {
         </p>
         <div className="mt-auto pt-4">
           {p.available ? (
-            <BuyButton
-              product={p.name}
-              presentation={from?.label ?? p.presentations[0]?.label}
-              priceCents={from?.priceCents ?? null}
-              path={href}
+            <AddToOrder
+              item={{ productId: p.id, name: p.name, presentation: from?.label ?? p.presentations[0]?.label, priceCents: from?.priceCents ?? null, image: p.image }}
               className="v1-btn v1-btn-wa w-full justify-center px-3 text-[0.95rem]"
             />
           ) : (

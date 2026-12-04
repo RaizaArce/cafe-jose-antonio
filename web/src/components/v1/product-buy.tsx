@@ -5,12 +5,13 @@ import type { PublicPresentation } from "@/lib/catalog";
 import { formatCents } from "@/lib/money";
 import { buyMessage, whatsappLink } from "@/lib/whatsapp";
 import { IconWhatsApp } from "./icons";
+import { AddToOrder } from "./add-to-order";
 
 const optionNames: Record<string, string> = { grano: "En grano", molido: "Molido" };
 
 // Product page purchase box (spec 4.3): presentation, grind, quantity, then
 // a WhatsApp message with product, presentation, price, quantity and link.
-export function ProductBuy({ name, presentations, options, path }: { name: string; presentations: PublicPresentation[]; options: string[]; path: string }) {
+export function ProductBuy({ id, name, image, presentations, options, path }: { id: string; name: string; image: string | null; presentations: PublicPresentation[]; options: string[]; path: string }) {
   const first = presentations.find((s) => s.available) ?? presentations[0];
   const [sizeId, setSizeId] = useState(first?.id);
   const [option, setOption] = useState(options[0]);
@@ -65,10 +66,18 @@ export function ProductBuy({ name, presentations, options, path }: { name: strin
           {price !== null && !size.priceValidated && <span className="ml-2 align-middle text-[0.85rem] font-medium text-cafe-3">referencial</span>}
         </p>
       </div>
+      <div className="flex flex-wrap gap-3">
+      <AddToOrder
+        item={{ productId: id, name, presentation: size.label, option: option ? optionNames[option] ?? option : undefined, priceCents: price, image }}
+        qty={qty}
+        disabled={!size.available}
+        className="v1-btn v1-btn-cafe w-full justify-center sm:w-fit"
+      />
       <button type="submit" disabled={!size.available} className="v1-btn v1-btn-wa w-full justify-center sm:w-fit disabled:opacity-50">
         <IconWhatsApp className="h-5 w-5" />
         {!size.available ? "Agotado" : price === null ? "Consultar precio por WhatsApp" : "Comprar por WhatsApp"}
       </button>
+      </div>
     </form>
   );
 }
