@@ -21,6 +21,19 @@
   --night-deep: #1a0c04;
   --pen: #8a4a12;
 
+  /* v1 (maqueta del ingeniero): crema, café y dorado. Tonos sacados de las
+     bolsas y del logo, no colores genéricos; verde solo para WhatsApp. */
+  --crema: #fbf6ec;
+  --crema-2: #f3e7d1;
+  --kraft: #e6d2b0;
+  --cafe: #3d2211;
+  --cafe-2: #6b3e1f;
+  --cafe-3: #8c5a33;
+  --dorado: #f0b13a;
+  --dorado-2: #c98a17;
+  --wa: #17803f;
+  --wa-2: #12693a;
+
   --rule: color-mix(in oklab, var(--ink) 75%, transparent);
   --rule-faint: color-mix(in oklab, var(--ink) 22%, transparent);
 }
@@ -39,6 +52,18 @@
   --color-gourmet: var(--gourmet);
   --color-night: var(--night);
   --color-night-deep: var(--night-deep);
+
+  --color-crema: var(--crema);
+  --color-crema-2: var(--crema-2);
+  --color-kraft: var(--kraft);
+  --color-cafe: var(--cafe);
+  --color-cafe-2: var(--cafe-2);
+  --color-cafe-3: var(--cafe-3);
+  --color-dorado: var(--dorado);
+  --color-dorado-2: var(--dorado-2);
+  --color-wa: var(--wa);
+  --color-wa-2: var(--wa-2);
+  --font-brush: var(--font-kaushan);
 
   --font-display: var(--font-oswald);
   --font-script: var(--font-caveat);
@@ -277,3 +302,49 @@ dialog::backdrop {
   .prep-steam { display: none; }
   .prep-bar { width: 100%; animation: none; }
 }
+
+/* ── v1 · guía visual (maqueta del ingeniero, sin aspecto de plantilla) ──
+   Esquinas pequeñas y fijas, bordes finos en lugar de sombras grandes,
+   una sola letra de pincel (el lema) y fotos reales con su luz natural. */
+.v1 {
+  background: var(--crema);
+  color: var(--cafe);
+}
+.v1-kraft {
+  background-color: var(--crema-2);
+  background-image: radial-gradient(color-mix(in oklab, var(--cafe-3) 9%, transparent) 0.6px, transparent 0.7px);
+  background-size: 5px 5px;
+}
+.v1-card {
+  background: #fffdf8;
+  border: 1px solid color-mix(in oklab, var(--cafe-3) 28%, transparent);
+  border-radius: 0.5rem;
+}
+.v1-eyebrow {
+  font-family: var(--font-oswald);
+  font-weight: 500;
+  font-size: 0.8rem;
+  letter-spacing: 0.18em;
+  text-transform: uppercase;
+  color: var(--cafe-3);
+}
+.v1-btn {
+  display: inline-flex;
+  min-height: 2.875rem;
+  align-items: center;
+  gap: 0.6rem;
+  border-radius: 999px;
+  padding: 0 1.4rem;
+  font-weight: 700;
+  font-size: 1rem;
+  text-decoration: none;
+  transition: background-color 160ms, color 160ms, border-color 160ms;
+}
+.v1-btn-dorado { background: var(--dorado); color: var(--cafe); }
+.v1-btn-dorado:hover { background: var(--dorado-2); }
+.v1-btn-cafe { background: var(--cafe); color: var(--crema); }
+.v1-btn-cafe:hover { background: var(--cafe-2); }
+.v1-btn-linea { border: 1.5px solid currentColor; }
+.v1-btn-linea:hover { background: var(--cafe); border-color: var(--cafe); color: var(--crema); }
+.v1-btn-wa { background: var(--wa); color: #fff; }
+.v1-btn-wa:hover { background: var(--wa-2); }

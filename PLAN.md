@@ -21,8 +21,9 @@ Una fase a la vez: pruebas, commit, visto bueno y recién la siguiente. El asist
 - [x] Panel: dejar productos (precio por presentación, disponibilidad); ocultar pedidos y envíos. Al cotizar, se presenta como opcional.
 
 ## Fase 2b — Diseño según maqueta 🟡
-- [ ] Guía visual (colores, tipos, botones, tarjetas) tomada de la maqueta, sin rasgos de IA.
-- [ ] Inicio de muestra, comparado con la maqueta, para aprobación del ingeniero.
+- [x] Guía visual (colores, tipos, botones, tarjetas) tomada de la maqueta, sin rasgos de IA (`globals.css`, bloque v1).
+- [x] Inicio de muestra (`web/src/app/page.tsx`, componentes en `web/src/components/v1/`). Inicio anterior en `/anterior` como referencia.
+- [ ] Aprobación del ingeniero.
 
 ## Fase 3 — Estructura y Tienda 🟡
 - [ ] Menú: Inicio, Nuestra historia, Tienda, Cultura, Asistente, Contacto (menú móvil incluido). Rutas `/historia`, `/tienda`, `/tienda/[slug]`, `/cultura`, `/asistente`, `/contacto`. `/regalos` redirige a `/tienda`.

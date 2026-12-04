@@ -1,5 +1,5 @@
 import type { Metadata, Viewport } from "next";
-import { Alegreya_Sans, Caveat, Oswald } from "next/font/google";
+import { Alegreya_Sans, Caveat, Kaushan_Script, Oswald } from "next/font/google";
 import { AddedToast } from "@/components/cart/added-toast";
 import { CartProvider } from "@/components/cart/cart-context";
 import { CartDrawer } from "@/components/cart/cart-drawer";
@@ -19,10 +19,17 @@ const caveat = Caveat({
   weight: ["600", "700"],
 });
 
+// Brush lettering for the motto only, as in the engineer's mock-up.
+const kaushan = Kaushan_Script({
+  variable: "--font-kaushan",
+  subsets: ["latin"],
+  weight: "400",
+});
+
 const alegreya = Alegreya_Sans({
   variable: "--font-alegreya",
   subsets: ["latin"],
-  weight: ["400", "500", "700"],
+  weight: ["400", "500", "700", "800"],
 });
 
 export const metadata: Metadata = {
@@ -39,7 +46,7 @@ export default function RootLayout({ children }: LayoutProps<"/">) {
   return (
     <html
       lang="es-PE"
-      className={`${oswald.variable} ${caveat.variable} ${alegreya.variable} antialiased`}
+      className={`${oswald.variable} ${caveat.variable} ${kaushan.variable} ${alegreya.variable} antialiased`}
     >
       <body className="min-h-dvh">
         <LiveCatalogProvider>
