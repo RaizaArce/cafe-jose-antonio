@@ -31,3 +31,11 @@ Urgentes: 1, 5, 6, 11 y 19.
 19. ¿Qué dominio, hosting y correo tienen, y quién da los accesos?
 20. ¿Dónde llegan los mensajes del formulario?
 21. ¿Desde qué fecha corren los 14 días, y quién aprueba el diseño?
+
+## Sobre la maqueta (recibida 04/12/2026, `docs/maqueta-ingeniero.jpg`)
+22. ¿La maqueta es la guía visual obligatoria o una referencia de estructura? ¿Podemos mantener nuestro estilo si respeta paleta y logo?
+23. El logo de la maqueta dice "CAFÉ PERUANO"; el real dice "CAFÉ & CACAO". ¿Cuál usamos?
+24. Los precios S/ 23 / 41 / 79 de la tienda, ¿son del café Clásico? En la maqueta aparecen Chocolate 85 % y tabletas de 100 g, que no están en la lista oficial: ¿son de ejemplo?
+25. La dirección y el teléfono de la maqueta son de ejemplo, ¿confirmamos Torres Paz 792 y 949 854 948?
+26. La maqueta tiene un carrito en el menú: ¿es solo para armar el mensaje de WhatsApp con varios productos?
+27. ¿El lema del pie será "Tradición peruana que nos une"? ¿Usamos YouTube y TikTok? Necesitamos sus enlaces.

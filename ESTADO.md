@@ -3,6 +3,7 @@
 - Portada de una página, /regalos, carrito, /pedido, pago simulado, /admin.
 - Analizada la especificación v1.0 contra el código.
 - Fase 0: respaldo en `respaldos/2026-12-01-antes-especificacion` (verificado), Git iniciado, PLAN.md.
+- 04/12/2026: recibida maqueta del ingeniero (`docs/maqueta-ingeniero.jpg`); preguntas 22–27 añadidas.
 
 ## Brechas con la spec
 - Faltan: Cultura del café y cacao, formulario de contacto, páginas propias de Historia y Tienda, compra por WhatsApp por producto con enlace.
