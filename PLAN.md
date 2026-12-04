@@ -18,7 +18,7 @@ Una fase a la vez: pruebas, commit, visto bueno y recién la siguiente. El asist
 - [x] Quitar "Jaén" (→ San Ignacio) y el "85" como dato de marca: `layout.tsx`, `hero.tsx`, `page.tsx`. El bloque del 85 gigante pasa a mostrar origen y lema.
 - [x] Quitar notas y perfiles de taza inventados; "orgánico" solo en 01–07 y sujeto a certificado; no en minitabletas; quitar "Quillabamba" hasta confirmar.
 - [x] Interruptor `web/src/lib/features.ts`: `shop:false`, `gifts:false`, `menu:false`. Con `shop:false`: sin carrito, y `/pedido` (nuevo), `/pago-prueba` y su webhook dan 404 **en servidor**; las acciones de crear pedido también rechazan.
-- [ ] Panel (hecho; falta probarlo con sesión iniciada): dejar productos (precio por presentación, disponibilidad); ocultar pedidos y envíos. Al cotizar, se presenta como opcional.
+- [x] Panel: dejar productos (precio por presentación, disponibilidad); ocultar pedidos y envíos. Al cotizar, se presenta como opcional.
 
 ## Fase 2b — Diseño según maqueta 🟡
 - [ ] Guía visual (colores, tipos, botones, tarjetas) tomada de la maqueta, sin rasgos de IA.

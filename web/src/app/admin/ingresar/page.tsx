@@ -1,3 +1,4 @@
+import { features } from "@/lib/features";
 import type { Metadata } from "next";
 import Image from "next/image";
 import { LoginForm } from "./login-form";
@@ -15,7 +16,7 @@ export default function LoginPage() {
           <Image src="/img/logo-abuelo.svg" alt="" fill unoptimized className="object-cover" />
         </span>
         <h1 className="mt-5 font-display text-[2rem] font-bold leading-none">Panel de la tienda</h1>
-        <p className="mt-2 text-ink-soft">Pedidos, pagos y despachos.</p>
+        <p className="mt-2 text-ink-soft">{features.shop ? "Pedidos, pagos y despachos." : "Productos, precios y disponibilidad."}</p>
         <LoginForm />
       </div>
     </main>
