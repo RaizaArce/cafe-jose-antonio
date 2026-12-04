@@ -40,8 +40,8 @@ async function Article({ params }: { params: PageProps<"/cultura/[slug]">["param
       <article>
         <div className="mx-auto max-w-[42rem]">
         <nav aria-label="Ruta" className="text-[0.875rem] text-cafe-3">
-          <Link href="/cultura" className="text-cafe-3 no-underline hover:underline">Cultura</Link> <span aria-hidden>/</span>{" "}
-          <Link href={`/cultura?categoria=${a.category}`} className="text-cafe-3 no-underline hover:underline">{cat}</Link>
+          <Link href="/cultura" className="inline-block py-1 text-cafe-3 no-underline hover:underline">Cultura</Link> <span aria-hidden>/</span>{" "}
+          <Link href={`/cultura?categoria=${a.category}`} className="inline-block py-1 text-cafe-3 no-underline hover:underline">{cat}</Link>
         </nav>
         <p className="v1-eyebrow mt-10">{cat}</p>
         <h1 className="v1-h1 mt-3">{a.title}</h1>

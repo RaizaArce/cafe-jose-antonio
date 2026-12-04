@@ -10,3 +10,4 @@
 - 04/12/2026: el carrito de la maqueta es "Mi pedido": guarda en el navegador y envía todo en un mensaje de WhatsApp; sin pago (pregunta 26).
 - 04/12/2026: no se usa `portada-bolsas.jpg` ni las fotos de la maqueta: son IA con texto deformado. Solo fotos reales.
 - 04/12/2026: redes verificadas: Facebook, Instagram y TikTok existen; YouTube no tiene cuenta y se omite.
+- 04/12/2026: dirección visual "Etiqueta de origen" (referentes Onyx, Blue Bottle, Counter Culture). Kaushan solo en el lema; se quitaron Oswald, Caveat, Caslon y Alegreya.

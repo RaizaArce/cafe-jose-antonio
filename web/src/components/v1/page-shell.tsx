@@ -31,9 +31,9 @@ export function PageShell({
             <div className="min-w-0">
               {crumbs && (
                 <nav aria-label="Ruta" className="mb-6 text-[0.875rem] text-cafe-3">
-                  <Link href="/" className="text-cafe-3 no-underline hover:underline">Inicio</Link>
+                  <Link href="/" className="inline-block py-1 text-cafe-3 no-underline hover:underline">Inicio</Link>
                   {crumbs.map((c) => (
-                    <span key={c.href}> <span aria-hidden>/</span> <Link href={c.href} className="text-cafe-3 no-underline hover:underline">{c.label}</Link></span>
+                    <span key={c.href}> <span aria-hidden>/</span> <Link href={c.href} className="inline-block py-1 text-cafe-3 no-underline hover:underline">{c.label}</Link></span>
                   ))}
                 </nav>
               )}

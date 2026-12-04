@@ -18,7 +18,7 @@ const socials = [
 ];
 
 const heading = "text-[0.75rem] font-semibold uppercase tracking-[0.14em] text-crema/60";
-const link = "text-crema/85 no-underline hover:text-crema hover:underline";
+const link = "inline-block py-1 text-crema/85 no-underline hover:text-crema hover:underline";
 
 export function V1Footer() {
   return (
@@ -39,7 +39,7 @@ export function V1Footer() {
 
         <nav aria-label="Secciones del sitio">
           <p className={heading}>Secciones</p>
-          <ul className="mt-4 space-y-2.5 text-[0.9375rem]">
+          <ul className="mt-4 space-y-0.5 text-[0.9375rem]">
             {sections.map((s) => (
               <li key={s.href}><Link href={s.href} className={link}>{s.label}</Link></li>
             ))}

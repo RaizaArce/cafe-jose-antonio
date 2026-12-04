@@ -37,21 +37,21 @@ export function OrderList() {
               {i.image && <Image src={i.image} alt="" fill sizes="4rem" className="v1-grade object-cover" />}
             </span>
             <div className="min-w-0 flex-1 basis-40">
-              <Link href={`/tienda/${i.productId}`} className="font-serif text-[1.125rem] font-semibold text-cafe no-underline hover:underline">{i.name}</Link>
+              <Link href={`/tienda/${i.productId}`} className="block font-serif text-[1.125rem] leading-snug font-semibold text-cafe no-underline hover:underline">{i.name}</Link>
               <p className="text-[0.875rem] text-cafe-3">{[i.presentation, i.option].filter(Boolean).join(" · ")}</p>
               <p className="tnum text-[0.9375rem]">{i.priceCents === null ? "Precio por confirmar" : `${formatCents(i.priceCents)} c/u`}</p>
             </div>
             <div className="flex items-center gap-1" role="group" aria-label={`Cantidad de ${i.name}`}>
-              <button type="button" onClick={() => setQty(i.key, i.qty - 1)} className="grid h-9 w-9 place-items-center rounded-[4px] border border-kraft hover:border-cafe-3 disabled:opacity-40" disabled={i.qty <= 1} aria-label={`Quitar uno de ${i.name}`}>−</button>
+              <button type="button" onClick={() => setQty(i.key, i.qty - 1)} className="grid h-11 w-11 place-items-center rounded-[4px] border border-kraft hover:border-cafe-3 disabled:opacity-40" disabled={i.qty <= 1} aria-label={`Quitar uno de ${i.name}`}>−</button>
               <span className="tnum w-8 text-center font-semibold">{i.qty}</span>
-              <button type="button" onClick={() => setQty(i.key, i.qty + 1)} className="grid h-9 w-9 place-items-center rounded-[4px] border border-kraft hover:border-cafe-3" aria-label={`Agregar uno de ${i.name}`}>+</button>
+              <button type="button" onClick={() => setQty(i.key, i.qty + 1)} className="grid h-11 w-11 place-items-center rounded-[4px] border border-kraft hover:border-cafe-3" aria-label={`Agregar uno de ${i.name}`}>+</button>
             </div>
             <button type="button" onClick={() => removeItem(i.key)} aria-label={`Quitar ${i.name} del pedido`} className="min-h-11 text-[0.875rem] text-cafe-3 underline hover:text-cafe">Quitar</button>
           </li>
         ))}
       </ul>
 
-      <aside className="rounded-[8px] bg-crema-2 p-6 sm:p-8 lg:sticky lg:top-28">
+      <aside className="rounded-[4px] bg-crema-2 p-6 sm:p-8 lg:sticky lg:top-28">
         <h2 className="v1-eyebrow">Resumen</h2>
         <p className="mt-4 flex items-baseline justify-between gap-4 text-[1rem]">
           <span>Total referencial</span>

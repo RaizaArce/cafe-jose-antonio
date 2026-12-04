@@ -33,10 +33,10 @@ export function ProductCard({ p }: { p: PublicProduct }) {
       </a>
       <div className="flex flex-1 flex-col pt-4">
         <p className="v1-eyebrow">{p.category ? categoryNames[p.category] : "Producto"}</p>
-        <h3 className="mt-1.5 line-clamp-2 font-serif text-[1.125rem] font-semibold leading-snug sm:text-[1.25rem]">
+        <h3 className="mt-1.5 text-pretty hyphens-auto font-serif text-[1.125rem] font-semibold leading-snug sm:text-[1.25rem]">
           <a href={href} className="text-cafe no-underline hover:underline">{p.name}</a>
         </h3>
-        <p className="mt-1 line-clamp-1 text-[0.875rem] text-cafe-3">{p.presentations.map((s) => s.label).join(" · ")}</p>
+        <p className="mt-1 text-[0.875rem] text-cafe-3">{p.presentations.map((s) => s.label).join(" · ")}</p>
         <div className="mt-auto flex flex-wrap items-baseline justify-between gap-x-3 gap-y-1 pt-3">
           <p className="tnum text-[1rem] font-semibold">
             {text}

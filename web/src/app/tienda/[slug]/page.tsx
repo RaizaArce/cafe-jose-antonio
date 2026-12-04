@@ -35,7 +35,7 @@ async function Detail({ params }: { params: PageProps<"/tienda/[slug]">["params"
   return (
     <>
       <nav aria-label="Ruta" className="text-[0.875rem] text-cafe-3">
-        <Link href="/tienda" className="text-cafe-3 no-underline hover:underline">Tienda</Link> <span aria-hidden>/</span> <span aria-current="page">{p.name}</span>
+        <Link href="/tienda" className="inline-block py-1 text-cafe-3 no-underline hover:underline">Tienda</Link> <span aria-hidden>/</span> <span aria-current="page">{p.name}</span>
       </nav>
       <div className="mt-6 grid gap-10 lg:grid-cols-[minmax(0,7fr)_minmax(0,5fr)] lg:gap-16">
         <div className="relative aspect-[4/5] overflow-hidden bg-crema-2">
