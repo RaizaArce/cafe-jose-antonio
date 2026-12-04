@@ -9,6 +9,7 @@ const links = [
   { href: "/admin", label: "Pedidos", show: features.shop },
   { href: "/admin/productos", label: "Productos", show: true },
   { href: "/admin/envios", label: "Envíos", show: features.shop },
+  { href: "/admin/mensajes", label: "Mensajes", show: true },
 ].filter((l) => l.show);
 
 export function PanelNav() {

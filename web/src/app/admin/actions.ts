@@ -4,6 +4,7 @@ import { headers } from "next/headers";
 import { redirect } from "next/navigation";
 import { refresh } from "next/cache";
 import { z } from "zod";
+import { markRead } from "@/lib/messages";
 import { orderStatus } from "@/db/schema";
 import {
   clearLoginFailures,
@@ -138,4 +139,10 @@ export async function saveFreeShipping(_prev: FormState, form: FormData): Promis
   await setSetting("free_shipping_from_cents", String(Math.round(price.data * 100)));
   refresh();
   return { saved: true };
+}
+
+export async function toggleMessageRead(id: string, read: boolean) {
+  await guard();
+  await markRead(id, read);
+  refresh();
 }

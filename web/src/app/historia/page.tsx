@@ -1,13 +1,21 @@
 import type { Metadata } from "next";
 import Image from "next/image";
+import { StoryVideo } from "@/components/story-video";
 import { PageShell } from "@/components/v1/page-shell";
 
 export const metadata: Metadata = {
   title: "Nuestra historia · Café & Cacao José Antonio",
-  description: "José Sánchez Delgado, José Antonio, y el café de Chota, Cajamarca.",
+  description: "José Sánchez Delgado, José Antonio, compró, produjo y vendió café en Chota, Cajamarca, desde los años 60.",
 };
 
-// Base for spec 4.2; phase 4 adds the timeline, family photos and the video.
+// Spec 4.2. Only facts the family has confirmed; family photos are added as they arrive.
+const timeline = [
+  { when: "Años 60", what: "En Chota, Cajamarca, José Sánchez Delgado, conocido como José Antonio, empieza a comprar y vender café." },
+  { when: "Años 70", what: "Sigue comprando, produciendo y vendiendo café en Chota." },
+  { when: "Comienzos de los 80", what: "Continúa con el café hasta inicios de la década." },
+  { when: "Hoy", what: "Su familia retoma el camino desde Chiclayo, con su rostro en la marca: café de San Ignacio, cacao y chocolates peruanos." },
+];
+
 export default function HistoriaPage() {
   return (
     <PageShell title="Nuestra historia" subtitle="Un legado familiar que sigue vivo.">
@@ -18,19 +26,32 @@ export default function HistoriaPage() {
           </div>
           <figcaption className="v1-caption mt-2">José Sánchez Delgado. Fotografía familiar original.</figcaption>
         </figure>
-        <div className="max-w-[62ch] text-[1.1rem] leading-relaxed text-cafe-2">
-          <h2 className="text-[1.8rem] font-extrabold leading-tight text-cafe">El origen de nuestra marca</h2>
-          <p className="mt-4">
-            José Sánchez Delgado, conocido como José Antonio, compró, produjo y vendió café en Chota, Cajamarca, durante los
-            años 60, 70 y comienzos de los 80.
-          </p>
-          <p className="mt-4">
-            Su rostro es el del logo de la marca. Hoy su familia retoma ese camino desde Chiclayo, con café de San Ignacio,
-            cacao y chocolates peruanos.
-          </p>
-          <blockquote className="mt-8 border-l-4 border-dorado pl-4 font-brush text-[1.5rem] leading-snug text-cafe">
-            Tradición que inspira, calidad que se disfruta.
-          </blockquote>
+        <div className="max-w-[62ch]">
+          <h2 className="text-[1.8rem] font-extrabold leading-tight">El origen de nuestra marca</h2>
+          <ol className="mt-6 border-l-2 border-dorado">
+            {timeline.map((t) => (
+              <li key={t.when} className="relative pb-7 pl-6 last:pb-0">
+                <span aria-hidden className="absolute -left-[0.45rem] top-1.5 h-3 w-3 rounded-full bg-dorado-2" />
+                <h3 className="text-[1.15rem] font-extrabold text-cafe">{t.when}</h3>
+                <p className="mt-1 text-[1.08rem] leading-relaxed text-cafe-2">{t.what}</p>
+              </li>
+            ))}
+          </ol>
+        </div>
+      </section>
+
+      <section aria-labelledby="video-titulo" className="bg-cafe text-crema">
+        <div className="mx-auto grid max-w-[72rem] items-center gap-10 px-4 py-14 sm:px-8 lg:grid-cols-[minmax(0,1fr)_minmax(0,22rem)]">
+          <div>
+            <h2 id="video-titulo" className="text-[1.8rem] font-extrabold leading-tight">Un homenaje que perdura</h2>
+            <p className="mt-3 max-w-[46ch] text-[1.08rem] text-crema/85">
+              Un montaje con fotos de la familia. El video solo empieza cuando tú lo reproduces.
+            </p>
+            <blockquote className="mt-6 border-l-4 border-dorado pl-4 font-brush text-[1.5rem] leading-snug text-dorado">
+              Tradición que inspira, calidad que se disfruta.
+            </blockquote>
+          </div>
+          <StoryVideo className="lg:h-[36rem]" />
         </div>
       </section>
     </PageShell>

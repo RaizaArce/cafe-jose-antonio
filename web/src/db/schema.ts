@@ -191,3 +191,17 @@ export type Presentation = typeof productPresentations.$inferSelect;
 export type Lot = typeof lots.$inferSelect;
 export type ProductCategory = (typeof productCategory.enumValues)[number];
 export type ShippingZone = typeof shippingZones.$inferSelect;
+
+// Contact form messages (spec 4.6), read in the admin panel.
+export const messages = pgTable("messages", {
+  id: uuid().primaryKey().defaultRandom(),
+  name: text().notNull(),
+  contact: text().notNull(), // e-mail or phone, as the visitor wrote it
+  subject: text(),
+  body: text().notNull(),
+  ipHash: text("ip_hash"),
+  read: boolean().notNull().default(false),
+  createdAt: timestamp("created_at", { withTimezone: true }).notNull().defaultNow(),
+});
+
+export type Message = typeof messages.$inferSelect;

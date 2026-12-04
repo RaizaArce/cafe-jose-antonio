@@ -34,8 +34,8 @@ Una fase a la vez: pruebas, commit, visto bueno y recién la siguiente. El asist
 - [x] Inicio: resumen con accesos a todas las secciones y productos destacados.
 
 ## Fase 4 — Historia y Contacto 🟡
-- [ ] `/historia`: José Sánchez Delgado, Chota, décadas 1960–1980; línea narrativa; reutiliza `story-video.tsx` (sin reproducción automática). Fotos familiares cuando lleguen. Etiqueta reutilizable "Recreación histórica".
-- [ ] `/contacto`: reutiliza mapa, `HoursTable`, `OpenStatus`, redes. Formulario con zod, honeypot, tiempo mínimo y límite por IP; se guarda en tabla `messages`, visible en el panel. Aviso de privacidad (Ley 29733). 🔴 correo de destino.
+- [x] `/historia`: José Sánchez Delgado, Chota, décadas 1960–1980; línea narrativa; reutiliza `story-video.tsx` (sin reproducción automática). Fotos familiares cuando lleguen. Etiqueta reutilizable "Recreación histórica".
+- [x] `/contacto`: reutiliza mapa, `HoursTable`, `OpenStatus`, redes. Formulario con zod, honeypot, tiempo mínimo y límite por IP; se guarda en tabla `messages`, visible en el panel. Aviso de privacidad (Ley 29733). 🔴 correo de destino.
 
 ## Fase 5 — Cultura 🟡
 - [ ] Tablas `articles` y `article_categories` (cuerpo, portada, video, productos relacionados, fuentes, borrador/publicado). Cinco líneas: café, cacao, métodos, recetas, mitos.

@@ -1,4 +1,5 @@
 import type { Metadata } from "next";
+import { ContactForm } from "@/components/v1/contact-form";
 import { PageShell } from "@/components/v1/page-shell";
 import { business, dayNames, openingHours } from "@/data/site";
 import { whatsappLink } from "@/lib/whatsapp";
@@ -8,7 +9,7 @@ export const metadata: Metadata = {
   description: `Visítanos en ${business.address} o escríbenos por WhatsApp.`,
 };
 
-// Base for spec 4.6; phase 4 adds the contact form.
+// Spec 4.6: shop details, map and a contact form stored for the admin panel.
 export default function ContactoPage() {
   const days = [1, 2, 3, 4, 5, 6, 7];
   return (
@@ -38,8 +39,16 @@ export default function ContactoPage() {
             <a href={business.facebook} target="_blank" rel="noopener" className="v1-btn v1-btn-linea text-cafe">Facebook</a>
           </div>
         </div>
-        <div className="v1-card min-h-[20rem] overflow-hidden">
-          <iframe title={`Mapa: ${business.address}`} src={business.mapsEmbed} loading="lazy" className="h-full min-h-[20rem] w-full border-0" referrerPolicy="no-referrer-when-downgrade" />
+        <div>
+          <h2 className="text-[1.6rem] font-extrabold">Déjanos un mensaje</h2>
+          <div className="relative mt-4">
+            <ContactForm />
+          </div>
+        </div>
+      </section>
+      <section className="mx-auto max-w-[84rem] px-4 pb-14 sm:px-8">
+        <div className="v1-card h-[22rem] overflow-hidden">
+          <iframe title={`Mapa: ${business.address}`} src={business.mapsEmbed} loading="lazy" className="h-full w-full border-0" referrerPolicy="no-referrer-when-downgrade" />
         </div>
       </section>
     </PageShell>
