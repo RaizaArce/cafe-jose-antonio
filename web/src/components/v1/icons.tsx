@@ -1,7 +1,7 @@
 // Line icons drawn for this site (stroke only, slightly uneven like a pen),
 // instead of a generic icon set.
 type P = { className?: string };
-const base = { fill: "none", stroke: "currentColor", strokeWidth: 1.6, strokeLinecap: "round", strokeLinejoin: "round" } as const;
+const base = { fill: "none", stroke: "currentColor", strokeWidth: 1.5, strokeLinecap: "round", strokeLinejoin: "round" } as const;
 
 export const IconMountain = ({ className }: P) => (
   <svg viewBox="0 0 32 32" className={className} aria-hidden {...base}>
@@ -66,7 +66,7 @@ export const IconFacebook = ({ className }: P) => (
 );
 
 export const IconInstagram = ({ className }: P) => (
-  <svg viewBox="0 0 24 24" className={className} aria-hidden fill="none" stroke="currentColor" strokeWidth={1.8}>
+  <svg viewBox="0 0 24 24" className={className} aria-hidden fill="none" stroke="currentColor" strokeWidth={1.5}>
     <rect x="3.5" y="3.5" width="17" height="17" rx="4.5" />
     <circle cx="12" cy="12" r="4" />
     <circle cx="17.3" cy="6.7" r="0.9" fill="currentColor" stroke="none" />

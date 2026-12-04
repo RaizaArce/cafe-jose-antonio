@@ -16,11 +16,8 @@ export async function generateMetadata({ params }: PageProps<"/tienda/[slug]">):
 export default function ProductPage({ params }: PageProps<"/tienda/[slug]">) {
   return (
     <div className="v1 min-h-dvh">
-      <p className="bg-cafe px-4 py-1.5 text-center text-[0.85rem] text-crema/85">
-        Prototipo para revisión · precios referenciales por confirmar
-      </p>
       <V1Header />
-      <main className="mx-auto max-w-[84rem] px-4 py-8 sm:px-8 sm:py-12">
+      <main className="v1-wrap pb-[clamp(4rem,3rem+5vw,8rem)] pt-8 sm:pt-10">
         <Suspense fallback={<p className="py-10 text-cafe-3">Cargando…</p>}>
           <Detail params={params} />
         </Suspense>
@@ -34,30 +31,40 @@ async function Detail({ params }: { params: PageProps<"/tienda/[slug]">["params"
   const { slug } = await params;
   const p = await getPublicProduct(slug);
   if (!p) notFound();
+  const categoryName = p.category ? ({ cafe: "Café", cacao: "Cacao", chocolate: "Chocolate", otros: "Otros" } as const)[p.category] : null;
   return (
     <>
-      <nav aria-label="Ruta" className="text-[0.95rem] text-cafe-3">
-        <Link href="/tienda" className="text-cafe-2">Tienda</Link> <span aria-hidden>›</span> {p.name}
+      <nav aria-label="Ruta" className="text-[0.875rem] text-cafe-3">
+        <Link href="/tienda" className="text-cafe-3 no-underline hover:underline">Tienda</Link> <span aria-hidden>/</span> <span aria-current="page">{p.name}</span>
       </nav>
-      <div className="mt-6 grid gap-8 md:grid-cols-2 md:gap-12">
-        <div className="v1-card relative aspect-[4/5] overflow-hidden bg-crema-2">
-          {p.image && <Image src={p.image} alt={p.name} fill priority sizes="(min-width: 768px) 45vw, 100vw" className="v1-grade object-cover" />}
-        </div>
-        <div>
-          {p.code && <p className="v1-eyebrow">{p.code}</p>}
-          <h1 className="mt-1 text-[2rem] font-extrabold leading-tight sm:text-[2.4rem]">{p.name}</h1>
-          {p.description && <p className="mt-3 text-[1.1rem] leading-relaxed text-cafe-2">{p.description}</p>}
-          {p.features && <p className="mt-3 text-[1rem] text-cafe-3">{p.features}</p>}
-          {p.lot && (
-            <dl className="mt-4 grid grid-cols-[auto_1fr] gap-x-4 gap-y-1 text-[0.98rem]">
-              <dt className="font-bold">Lote</dt><dd>{p.lot.code}</dd>
-              {p.lot.origin && (<><dt className="font-bold">Origen</dt><dd>{p.lot.origin}</dd></>)}
-              {p.lot.variety && (<><dt className="font-bold">Variedad</dt><dd>{p.lot.variety}</dd></>)}
-              {p.lot.score !== null && (<><dt className="font-bold">Puntaje del lote</dt><dd>{p.lot.score}</dd></>)}
-            </dl>
+      <div className="mt-6 grid gap-10 lg:grid-cols-[minmax(0,7fr)_minmax(0,5fr)] lg:gap-16">
+        <div className="relative aspect-[4/5] overflow-hidden bg-crema-2">
+          {p.image ? (
+            <Image src={p.image} alt={p.name} fill priority sizes="(min-width: 1024px) 44rem, 100vw" className="v1-grade object-cover" />
+          ) : (
+            <Image src="/img/logo-abuelo.svg" alt="" fill unoptimized className="object-contain p-[25%] opacity-15 grayscale" />
           )}
+        </div>
+        <div className="min-w-0 lg:sticky lg:top-28 lg:self-start">
+          <p className="v1-eyebrow">{[categoryName, p.code].filter(Boolean).join(" · ")}</p>
+          <h1 className="v1-h1 mt-3">{p.name}</h1>
           <ProductBuy id={p.id} name={p.name} image={p.image} presentations={p.presentations} options={p.options} path={`/tienda/${p.id}`} />
-          <p className="mt-6 text-[0.95rem] text-cafe-3">
+          {p.description && <p className="v1-prose mt-10 border-t border-kraft pt-6 text-cafe-2">{p.description}</p>}
+          {(p.features || p.lot) && (
+            <div className="mt-6">
+              <h2 className="v1-eyebrow">Características</h2>
+              {p.features && <p className="mt-2 text-[0.9375rem] text-cafe-2">{p.features}</p>}
+              {p.lot && (
+                <dl className="mt-3 grid grid-cols-[auto_1fr] gap-x-6 gap-y-1.5 text-[0.9375rem]">
+                  <dt className="text-cafe-3">Lote</dt><dd>{p.lot.code}</dd>
+                  {p.lot.origin && (<><dt className="text-cafe-3">Origen</dt><dd>{p.lot.origin}</dd></>)}
+                  {p.lot.variety && (<><dt className="text-cafe-3">Variedad</dt><dd>{p.lot.variety}</dd></>)}
+                  {p.lot.score !== null && (<><dt className="text-cafe-3">Puntaje del lote</dt><dd className="tnum">{p.lot.score}</dd></>)}
+                </dl>
+              )}
+            </div>
+          )}
+          <p className="mt-6 text-[0.875rem] text-cafe-3">
             Pago con Yape o transferencia, verificado manualmente. Envío a todo el Perú, coordinado por WhatsApp.
           </p>
         </div>

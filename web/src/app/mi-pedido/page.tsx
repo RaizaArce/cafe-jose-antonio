@@ -6,8 +6,8 @@ export const metadata: Metadata = { title: "Mi pedido · Café & Cacao José Ant
 
 export default function MiPedidoPage() {
   return (
-    <PageShell title="Mi pedido" subtitle="Revisa tus productos y envíalos en un solo mensaje de WhatsApp.">
-      <section className="mx-auto max-w-[84rem] px-4 py-12 sm:px-8">
+    <PageShell title="Mi pedido" eyebrow="Tu pedido" subtitle="Revisa tus productos y envíalos en un solo mensaje de WhatsApp.">
+      <section className="v1-wrap pb-[clamp(4rem,3rem+5vw,8rem)] pt-10">
         <OrderList />
       </section>
     </PageShell>

@@ -22,7 +22,7 @@ export function ProductBuy({ id, name, image, presentations, options, path }: { 
 
   return (
     <form
-      className="mt-6 grid gap-5"
+      className="mt-8 grid gap-6"
       onSubmit={(e) => {
         e.preventDefault();
         const text = buyMessage({ product: name, presentation: size.label, option: option ? optionNames[option] ?? option : undefined, priceCents: price, quantity: qty, url: `${window.location.origin}${path}` });
@@ -31,10 +31,10 @@ export function ProductBuy({ id, name, image, presentations, options, path }: { 
     >
       {presentations.length > 1 && (
         <fieldset>
-          <legend className="font-bold">Presentación</legend>
+          <legend className="v1-eyebrow">Presentación</legend>
           <div className="mt-2 flex flex-wrap gap-2">
             {presentations.map((s) => (
-              <label key={s.id} className={`cursor-pointer rounded-md border px-4 py-2 has-[:checked]:border-cafe has-[:checked]:bg-cafe has-[:checked]:text-crema ${s.available ? "border-kraft" : "border-kraft opacity-50"}`}>
+              <label key={s.id} className={`cursor-pointer rounded-[4px] border px-4 py-2.5 text-[0.9375rem] has-[:focus-visible]:outline-2 has-[:focus-visible]:outline-dorado-2 has-[:checked]:border-cafe has-[:checked]:bg-cafe has-[:checked]:text-crema ${s.available ? "border-kraft" : "border-kraft opacity-50"}`}>
                 <input type="radio" name="size" value={s.id} checked={s.id === size.id} disabled={!s.available} onChange={() => setSizeId(s.id)} className="sr-only" />
                 {s.label}
                 {!s.available && " · agotado"}
@@ -45,10 +45,10 @@ export function ProductBuy({ id, name, image, presentations, options, path }: { 
       )}
       {options.length > 1 && (
         <fieldset>
-          <legend className="font-bold">Molienda</legend>
+          <legend className="v1-eyebrow">Molienda</legend>
           <div className="mt-2 flex flex-wrap gap-2">
             {options.map((o) => (
-              <label key={o} className="cursor-pointer rounded-md border border-kraft px-4 py-2 has-[:checked]:border-cafe has-[:checked]:bg-cafe has-[:checked]:text-crema">
+              <label key={o} className="cursor-pointer rounded-[4px] border px-4 py-2.5 text-[0.9375rem] has-[:focus-visible]:outline-2 has-[:focus-visible]:outline-dorado-2 has-[:checked]:border-cafe has-[:checked]:bg-cafe has-[:checked]:text-crema border-kraft">
                 <input type="radio" name="option" value={o} checked={o === option} onChange={() => setOption(o)} className="sr-only" />
                 {optionNames[o] ?? o}
               </label>
@@ -57,23 +57,23 @@ export function ProductBuy({ id, name, image, presentations, options, path }: { 
         </fieldset>
       )}
       <div className="flex flex-wrap items-end gap-6">
-        <label className="font-bold">
+        <label className="v1-eyebrow">
           Cantidad
-          <input type="number" min={1} max={99} value={qty} onChange={(e) => setQty(Math.min(99, Math.max(1, Number(e.target.value) || 1)))} className="mt-2 block w-24 rounded-md border border-kraft bg-white px-3 py-2 font-normal" />
+          <input type="number" min={1} max={99} value={qty} onChange={(e) => setQty(Math.min(99, Math.max(1, Number(e.target.value) || 1)))} className="v1-field w-24 text-[1rem] normal-case tracking-normal text-cafe" />
         </label>
-        <p className="text-[1.6rem] font-extrabold tabular">
+        <p className="tnum font-serif text-[1.75rem] font-semibold leading-none">
           {price === null ? "Precio por confirmar" : formatCents(price * qty)}
-          {price !== null && !size.priceValidated && <span className="ml-2 align-middle text-[0.85rem] font-medium text-cafe-3">referencial</span>}
+          {price !== null && !size.priceValidated && <span className="ml-2 align-middle font-sans text-[0.8125rem] font-normal text-cafe-3">referencial</span>}
         </p>
       </div>
-      <div className="flex flex-wrap gap-3">
+      <div className="grid max-w-[28rem] gap-3">
       <AddToOrder
         item={{ productId: id, name, presentation: size.label, option: option ? optionNames[option] ?? option : undefined, priceCents: price, image }}
         qty={qty}
         disabled={!size.available}
-        className="v1-btn v1-btn-cafe w-full justify-center sm:w-fit"
+        className="v1-btn v1-btn-cafe w-full"
       />
-      <button type="submit" disabled={!size.available} className="v1-btn v1-btn-wa w-full justify-center sm:w-fit disabled:opacity-50">
+      <button type="submit" disabled={!size.available} className="v1-btn v1-btn-wa w-full disabled:opacity-50 order-first">
         <IconWhatsApp className="h-5 w-5" />
         {!size.available ? "Agotado" : price === null ? "Consultar precio por WhatsApp" : "Comprar por WhatsApp"}
       </button>

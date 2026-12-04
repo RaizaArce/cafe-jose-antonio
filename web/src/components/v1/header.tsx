@@ -8,18 +8,15 @@ import { Suspense } from "react";
 
 export { sections } from "./sections";
 
-function Wordmark() {
+export function Wordmark({ light }: { light?: boolean }) {
   return (
-    <Link href="/" className="flex items-center gap-3 text-cafe no-underline" aria-label="Café & Cacao José Antonio, inicio">
-      <span className="relative block h-[3.25rem] w-[3.25rem] shrink-0 overflow-hidden rounded-md bg-dorado sm:h-16 sm:w-16">
+    <Link href="/" className={`flex items-center gap-3 no-underline ${light ? "text-crema" : "text-cafe"}`} aria-label="Café & Cacao José Antonio, inicio">
+      <span className="relative block h-11 w-11 shrink-0 overflow-hidden rounded-[4px] bg-logo">
         <Image src="/img/logo-abuelo.svg" alt="" fill unoptimized priority className="object-cover" />
       </span>
-      <span className="hidden leading-none min-[25rem]:block">
-        <span className="block font-display text-[0.68rem] font-bold tracking-[0.22em] text-cafe-2">CAFÉ &amp; CACAO</span>
-        <span className="mt-1 flex items-baseline gap-1.5">
-          <span className="font-display text-[1.55rem] font-bold leading-none text-dorado-2">JOSÉ</span>
-          <span className="font-script text-[1.5rem] font-bold leading-none">Antonio</span>
-        </span>
+      <span className={`whitespace-nowrap leading-none ${light ? "" : "max-[22.5rem]:sr-only"}`}>
+        <span className="block font-serif text-[1.125rem] sm:text-[1.25rem] font-semibold tracking-[-0.01em]">José Antonio</span>
+        <span className={`mt-1 block text-[0.6875rem] font-semibold uppercase tracking-[0.14em] ${light ? "text-crema/70" : "text-cafe-3"}`}>Café &amp; Cacao</span>
       </span>
     </Link>
   );
@@ -27,39 +24,41 @@ function Wordmark() {
 
 export function V1Header() {
   return (
-    <header className="sticky top-0 z-30 border-b border-kraft bg-crema/95 backdrop-blur-[3px]">
-      <div className="mx-auto flex max-w-[84rem] items-center gap-4 px-4 py-2.5 sm:px-8">
+    <header className="sticky top-0 z-30 border-b border-kraft bg-crema">
+      <div className="v1-wrap flex min-h-[4.5rem] items-center gap-3">
         <Wordmark />
 
         <nav aria-label="Secciones" className="ml-auto hidden xl:block">
           <Suspense fallback={<NavList path="" />}><NavLinks /></Suspense>
         </nav>
 
-        <a
-          href={whatsappLink("¡Hola! Quiero hacer una consulta.")}
-          target="_blank"
-          rel="noopener"
-          aria-label="Comprar por WhatsApp"
-          className="v1-btn v1-btn-wa ml-auto h-11 w-11 min-h-0 px-0 text-sm sm:h-10 sm:w-auto sm:px-4 xl:ml-2"
-        >
-          <IconWhatsApp className="h-5 w-5 shrink-0" />
-          <span aria-hidden className="hidden sm:inline">Comprar por WhatsApp</span>
-                  </a>
-        <CartButton />
+        <div className="ml-auto flex items-center gap-2 xl:ml-4">
+          <CartButton />
+          <a
+            href={whatsappLink("¡Hola! Quiero hacer una consulta.")}
+            target="_blank"
+            rel="noopener"
+            aria-label="Escríbenos por WhatsApp (se abre en otra pestaña)"
+            className="v1-btn v1-btn-wa h-11 min-h-0 w-11 px-0 lg:w-auto lg:px-4"
+          >
+            <IconWhatsApp className="h-5 w-5 shrink-0" />
+            <span aria-hidden className="hidden lg:inline">WhatsApp</span>
+          </a>
 
-        {/* Small screens: a native disclosure, works without JavaScript. */}
-        <details className="group relative xl:hidden">
-          <summary className="grid h-11 w-11 cursor-pointer list-none place-items-center rounded-md border border-kraft text-cafe [&::-webkit-details-marker]:hidden">
-            <span className="sr-only">Menú</span>
-            <svg viewBox="0 0 24 24" className="h-5 w-5" aria-hidden fill="none" stroke="currentColor" strokeWidth={2} strokeLinecap="round">
-              <path d="M4 7h16M4 12h16M4 17h16" className="group-open:hidden" />
-              <path d="M6 6l12 12M18 6 6 18" className="hidden group-open:block" />
-            </svg>
-          </summary>
-          <nav aria-label="Secciones (menú)" className="v1-card absolute right-0 mt-2 w-[min(18rem,calc(100vw-2rem))] p-2 shadow-[0_10px_30px_-12px_rgb(61_34_17/0.35)]">
-            <Suspense fallback={<NavList mobile path="" />}><NavLinks mobile /></Suspense>
-          </nav>
-        </details>
+          {/* Small screens: a native disclosure, works without JavaScript. */}
+          <details className="group relative xl:hidden">
+            <summary className="grid h-11 w-11 cursor-pointer list-none place-items-center rounded-[4px] text-cafe hover:bg-crema-2 [&::-webkit-details-marker]:hidden">
+              <span className="sr-only">Menú</span>
+              <svg viewBox="0 0 24 24" className="h-6 w-6" aria-hidden fill="none" stroke="currentColor" strokeWidth={1.5} strokeLinecap="round">
+                <path d="M4 7h16M4 12h16M4 17h16" className="group-open:hidden" />
+                <path d="M6 6l12 12M18 6 6 18" className="hidden group-open:block" />
+              </svg>
+            </summary>
+            <nav aria-label="Secciones (menú)" className="absolute right-0 mt-3 w-[min(18rem,calc(100vw-2.5rem))] rounded-[4px] border border-kraft bg-crema p-2 shadow-[0_12px_32px_-16px_rgb(42_26_16/0.35)]">
+              <Suspense fallback={<NavList mobile path="" />}><NavLinks mobile /></Suspense>
+            </nav>
+          </details>
+        </div>
       </div>
     </header>
   );

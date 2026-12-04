@@ -21,18 +21,34 @@
   --night-deep: #1a0c04;
   --pen: #8a4a12;
 
-  /* v1 (maqueta del ingeniero): crema, café y dorado. Tonos sacados de las
-     bolsas y del logo, no colores genéricos; verde solo para WhatsApp. */
-  --crema: #fbf6ec;
-  --crema-2: #f3e7d1;
-  --kraft: #e6d2b0;
-  --cafe: #3d2211;
-  --cafe-2: #6b3e1f;
-  --cafe-3: #8c5a33;
-  --dorado: #f0b13a;
-  --dorado-2: #c98a17;
-  --wa: #17803f;
-  --wa-2: #12693a;
+  /* v1 · "Etiqueta de origen": papel y tinta. Los nombres antiguos se
+     conservan como alias para no romper clases existentes. */
+  --hueso: #faf7f2;      /* fondo */
+  --superficie: #f1ece4; /* fondo de fotos */
+  --linea: #e2d9cc;
+  --tinta: #2a1a10;
+  --tinta-2: #6b5646;
+  --marca: #3b2416;
+  --acento: #c8862a;
+  --acento-2: #a96e1e;
+  --agotado: #9b2c1f;
+  --logo: #f0b13a;
+  --crema: var(--hueso);
+  --crema-2: var(--superficie);
+  --kraft: var(--linea);
+  --cafe: var(--tinta);
+  --cafe-2: #4e3a2c;
+  --cafe-3: var(--tinta-2);
+  --dorado: var(--acento);
+  --dorado-2: var(--acento-2);
+  --wa: #1e7b47;
+  --wa-2: #17633a;
+
+  /* Fuentes antiguas (admin, /anterior): apuntan a las nuevas. */
+  --font-oswald: var(--font-inter);
+  --font-caveat: var(--font-fraunces);
+  --font-caslon: var(--font-fraunces);
+  --font-alegreya: var(--font-inter);
 
   --rule: color-mix(in oklab, var(--ink) 75%, transparent);
   --rule-faint: color-mix(in oklab, var(--ink) 22%, transparent);
@@ -63,16 +79,18 @@
   --color-dorado-2: var(--dorado-2);
   --color-wa: var(--wa);
   --color-wa-2: var(--wa-2);
+  --color-marca: var(--marca);
+  --color-agotado: var(--agotado);
+  --color-logo: var(--logo);
   --font-brush: var(--font-kaushan);
-  --font-serif: var(--font-caslon);
-
-  --font-display: var(--font-oswald);
-  --font-script: var(--font-caveat);
-  --font-sans: var(--font-alegreya);
+  --font-serif: var(--font-fraunces), ui-serif, Georgia, serif;
+  --font-display: var(--font-inter);
+  --font-script: var(--font-fraunces);
+  --font-sans: var(--font-inter), ui-sans-serif, system-ui, sans-serif;
 }
 
 html {
-  background: var(--paper);
+  background: var(--hueso);
   color: var(--ink);
   scroll-behavior: smooth;
   scroll-padding-top: 5rem;
@@ -83,9 +101,9 @@ html {
 }
 
 body {
-  background: var(--paper);
+  background: var(--hueso);
   color: var(--ink);
-  font-family: var(--font-alegreya), ui-sans-serif, sans-serif;
+  font-family: var(--font-inter), ui-sans-serif, system-ui, sans-serif;
   font-size: 1.0625rem;
   line-height: 1.55;
   font-variant-numeric: lining-nums;
@@ -97,7 +115,7 @@ body {
 }
 
 :focus-visible {
-  outline: 3px solid var(--orange);
+  outline: 2px solid var(--acento-2);
   outline-offset: 3px;
   border-radius: 2px;
 }
@@ -304,70 +322,113 @@ dialog::backdrop {
   .prep-bar { width: 100%; animation: none; }
 }
 
-/* ── v1 · guía visual (maqueta del ingeniero, sin aspecto de plantilla) ──
-   Esquinas pequeñas y fijas, bordes finos en lugar de sombras grandes,
-   una sola letra de pincel (el lema) y fotos reales con su luz natural. */
+/* ── v1 · "Etiqueta de origen" ─────────────────────────────────────
+   1 serif + 1 sans, un radio pequeño, sin sombras ni degradados, el acento
+   solo en acciones, todas las fotos con la misma regla. */
+@layer components {
 .v1 {
-  background: var(--crema);
-  color: var(--cafe);
+  background: var(--hueso);
+  color: var(--tinta);
+  font-size: 1.0625rem;
+  line-height: 1.65;
 }
-.v1-kraft {
-  background-color: var(--crema-2);
-}
-/* Same warm, slightly muted grade on every real photo so they read as one set. */
-.v1-grade {
-  filter: saturate(0.88) contrast(1.04) sepia(0.12);
-}
-/* Photo with its caption, like a printed page: no rounded card, no shadow. */
-.v1-photo {
-  background: var(--crema-2);
-  outline: 1px solid color-mix(in oklab, var(--cafe-3) 22%, transparent);
-  outline-offset: -1px;
-}
-.v1-caption {
-  font-size: 0.9rem;
-  line-height: 1.35;
-  color: var(--cafe-3);
-}
-.v1-card {
-  background: #fffdf8;
-  border: 1px solid color-mix(in oklab, var(--cafe-3) 28%, transparent);
-  border-radius: 0.5rem;
-}
+.v1-wrap { margin-inline: auto; width: 100%; max-width: 80rem; padding-inline: 1.25rem; }
+@media (min-width: 40rem) { .v1-wrap { padding-inline: 2rem; } }
+@media (min-width: 64rem) { .v1-wrap { padding-inline: 3rem; } }
+.v1-section { padding-block: clamp(4rem, 3rem + 5vw, 8rem); }
+.v1-kraft { background-color: var(--superficie); }
+.v1-grade { filter: saturate(0.92) contrast(1.03); }
+.v1-bw { filter: grayscale(1) contrast(1.05); }
+.v1-photo { background: var(--superficie); }
+.v1-caption { font-size: 0.875rem; line-height: 1.4; color: var(--tinta-2); }
+/* Compatibilidad: ya no es una caja, solo un bloque sin adornos. */
+.v1-card { background: transparent; }
 .v1-eyebrow {
-  font-family: var(--font-oswald);
-  font-weight: 500;
-  font-size: 0.8rem;
-  letter-spacing: 0.18em;
+  font-family: var(--font-sans);
+  font-weight: 600;
+  font-size: 0.75rem;
+  line-height: 1.3;
+  letter-spacing: 0.14em;
   text-transform: uppercase;
-  color: var(--cafe-3);
+  color: var(--tinta-2);
 }
+.v1-display { font-size: clamp(2.5rem, 1.6rem + 4vw, 5rem); line-height: 1.05; }
+.v1-h1 {
+  font-family: var(--font-serif);
+  font-weight: 600;
+  font-size: clamp(2.25rem, 1.7rem + 2.4vw, 3.75rem);
+  line-height: 1.05;
+  letter-spacing: -0.02em;
+  font-variation-settings: "opsz" 144;
+}
+.v1-h2 {
+  font-family: var(--font-serif);
+  font-weight: 600;
+  font-size: clamp(1.75rem, 1.4rem + 1.5vw, 2.75rem);
+  line-height: 1.1;
+  letter-spacing: -0.015em;
+  color: inherit;
+}
+.v1-h3 { font-family: var(--font-serif); font-weight: 600; font-size: 1.375rem; line-height: 1.25; }
+.v1-lead { font-size: 1.25rem; line-height: 1.55; color: var(--tinta-2); }
+.v1-prose { max-width: 65ch; }
+.tnum { font-variant-numeric: tabular-nums lining-nums; }
 .v1-btn {
   display: inline-flex;
-  min-height: 2.75rem;
+  min-height: 3rem;
   align-items: center;
   justify-content: center;
-  gap: 0.55rem;
-  border-radius: 0.375rem;
-  padding: 0 1.25rem;
+  gap: 0.5rem;
+  border-radius: 4px;
+  padding: 0 1.5rem;
+  font-family: var(--font-sans);
   font-weight: 600;
-  font-size: 1rem;
+  font-size: 0.9375rem;
+  line-height: 1.2;
   text-decoration: none;
+  border: 1px solid transparent;
   transition: background-color 160ms, color 160ms, border-color 160ms;
 }
-/* Section titles: one size and weight across the site. */
-.v1-h2 {
-  font-size: clamp(1.75rem, 1.2rem + 1.8vw, 2.5rem);
-  font-weight: 700;
-  line-height: 1.12;
-  letter-spacing: -0.015em;
-  color: var(--cafe);
-}
-.v1-btn-dorado { background: var(--dorado); color: var(--cafe); }
-.v1-btn-dorado:hover { background: var(--dorado-2); }
-.v1-btn-cafe { background: var(--cafe); color: var(--crema); }
-.v1-btn-cafe:hover { background: var(--cafe-2); }
-.v1-btn-linea { border: 1.5px solid currentColor; }
-.v1-btn-linea:hover { background: var(--cafe); border-color: var(--cafe); color: var(--crema); }
+.v1-btn-cafe, .v1-btn-dorado { background: var(--tinta); color: var(--hueso); }
+.v1-btn-cafe:hover, .v1-btn-dorado:hover { background: var(--marca); }
+.v1-btn-linea { border-color: currentColor; background: transparent; }
+.v1-btn-linea:hover { background: var(--tinta); border-color: var(--tinta); color: var(--hueso); }
 .v1-btn-wa { background: var(--wa); color: #fff; }
 .v1-btn-wa:hover { background: var(--wa-2); }
+/* Enlace de texto con flecha: la flecha avanza 2px al pasar el ratón. */
+.v1-link {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.4rem;
+  font-weight: 600;
+  font-size: 0.9375rem;
+  color: var(--tinta);
+  text-decoration: underline;
+  text-decoration-color: var(--acento);
+  text-decoration-thickness: 1.5px;
+  text-underline-offset: 0.3em;
+}
+.v1-link .arr, .v1-link > [aria-hidden] { transition: transform 160ms; }
+.v1-link:hover { color: var(--acento-2); }
+.v1-link:hover .arr, .v1-link:hover > [aria-hidden] { transform: translateX(2px); }
+.v1-field {
+  display: block;
+  width: 100%;
+  min-height: 3rem;
+  margin-top: 0.375rem;
+  border: 1px solid var(--linea);
+  border-radius: 4px;
+  background: #fff;
+  padding: 0.625rem 0.875rem;
+  font: inherit;
+  font-weight: 400;
+  color: var(--tinta);
+}
+.v1-field:hover { border-color: var(--tinta-2); }
+.v1-scroll-x { overflow-x: auto; scrollbar-width: none; }
+.v1-scroll-x::-webkit-scrollbar { display: none; }
+}
+
+@layer base {
+  .v1 :where(h1, h2, h3) { font-family: var(--font-serif); font-weight: 600; letter-spacing: -0.01em; }
+}

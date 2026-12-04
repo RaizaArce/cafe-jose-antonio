@@ -20,8 +20,8 @@ const cats = Object.entries(categoryLabels) as [ArticleCategory, { label: string
 // Spec 4.4: five lines of content, filtered by ?categoria=.
 export default function CulturaPage({ searchParams }: PageProps<"/cultura">) {
   return (
-    <PageShell title="Cultura del café y cacao" subtitle="Aprende, descubre y disfruta." image="/img/real/v60.jpg">
-      <div className="mx-auto max-w-[84rem] px-4 py-10 sm:px-8 sm:py-14">
+    <PageShell title="Cultura del café y cacao" eyebrow="Artículos" subtitle="Aprende, descubre y disfruta: métodos, recetas y lo que dice la evidencia.">
+      <div className="v1-wrap pb-[clamp(4rem,3rem+5vw,8rem)] pt-8">
         <Suspense fallback={<p className="py-10 text-cafe-3">Cargando…</p>}>
           <List searchParams={searchParams} />
         </Suspense>
@@ -35,68 +35,63 @@ async function List({ searchParams }: { searchParams: PageProps<"/cultura">["sea
   const active = cats.find(([id]) => id === categoria)?.[0];
   const items = await listArticles(active);
   const tile = (on: boolean) =>
-    `flex min-w-[5.5rem] flex-1 flex-col items-center gap-1.5 -mb-px border-b-2 px-3 py-3 text-[0.98rem] font-semibold no-underline ${on ? "border-cafe text-cafe" : "border-transparent text-cafe-2 hover:border-kraft hover:text-cafe"}`;
+    `-mb-px flex min-h-12 items-center gap-2 whitespace-nowrap border-b-2 px-1 text-[0.9375rem] no-underline ${on ? "border-dorado font-semibold text-cafe" : "border-transparent font-medium text-cafe-3 hover:text-cafe"}`;
   const [featured, ...rest] = items;
+  const cover = (src: string | null, label: string, sizes: string) =>
+    src ? (
+      <Image src={src} alt="" fill sizes={sizes} className="v1-grade object-cover transition-transform duration-500 group-hover:scale-[1.02]" />
+    ) : (
+      <span aria-hidden className="grid h-full place-items-center font-serif text-[1.75rem] italic text-cafe-3">{label}</span>
+    );
   return (
     <>
-      <nav aria-label="Temas" className="overflow-x-auto border-b border-kraft">
-        <ul className="flex gap-1">
-          <li className="flex flex-1">
+      <nav aria-label="Temas" className="v1-scroll-x -mx-5 border-b border-kraft px-5 sm:mx-0 sm:px-0">
+        <ul className="flex gap-6 sm:gap-8">
+          <li className="shrink-0">
             <Link href="/cultura" className={tile(!active)} aria-current={!active ? "page" : undefined}>
-              <IconShop className="h-7 w-7 text-cafe" /> Todo
+              <IconShop className="h-5 w-5 text-cafe-3" /> Todo
             </Link>
           </li>
           {cats.map(([id, c]) => {
             const Icon = icons[id];
             return (
-              <li key={id} className="flex flex-1">
+              <li key={id} className="shrink-0">
                 <Link href={`/cultura?categoria=${id}`} className={tile(active === id)} aria-current={active === id ? "page" : undefined}>
-                  <Icon className="h-7 w-7 text-cafe" /> {c.label}
+                  <Icon className="h-5 w-5 text-cafe-3" /> {c.label}
                 </Link>
               </li>
             );
           })}
         </ul>
       </nav>
-      {active && <p className="mt-6 text-[1.05rem] text-cafe-3">{categoryLabels[active].blurb}</p>}
+      {active && <p className="v1-prose mt-6 text-cafe-3">{categoryLabels[active].blurb}</p>}
 
       {featured && (
-        <Link href={`/cultura/${featured.id}`} className="v1-card mt-8 grid overflow-hidden text-cafe no-underline md:grid-cols-[minmax(0,1fr)_minmax(0,1.1fr)]">
-          <div className="flex flex-col justify-center p-6 sm:p-9">
-            <p className="text-[0.95rem] font-semibold text-cafe-3">{categoryLabels[featured.category].label}</p>
-            <h2 className="v1-h2 mt-2">{featured.title}</h2>
-            <p className="mt-3 max-w-[48ch] text-[1.08rem] text-cafe-2">{featured.summary}</p>
-            <span className="mt-6 w-fit font-semibold text-cafe underline decoration-dorado-2 decoration-2 underline-offset-4">Leer más <span aria-hidden>→</span></span>
+        <Link href={`/cultura/${featured.id}`} className="group mt-12 grid items-center gap-8 text-cafe no-underline md:grid-cols-2 lg:gap-16">
+          <div className="relative aspect-[3/2] overflow-hidden bg-crema-2">
+            {cover(featured.cover, categoryLabels[featured.category].label, "(min-width: 768px) 38rem, 100vw")}
           </div>
-          <div className="relative min-h-[14rem] bg-cafe">
-            {featured.cover ? (
-              <Image src={featured.cover} alt="" fill sizes="(min-width: 768px) 45vw, 100vw" className="v1-grade object-cover" />
-            ) : (
-              <span aria-hidden className="grid h-full min-h-[14rem] place-items-center font-brush text-[2.4rem] text-dorado">{categoryLabels[featured.category].label}</span>
-            )}
+          <div className="min-w-0">
+            <p className="v1-eyebrow">{categoryLabels[featured.category].label}</p>
+            <h2 className="v1-h2 mt-3 group-hover:underline group-hover:decoration-1 group-hover:underline-offset-4">{featured.title}</h2>
+            <p className="v1-prose mt-4 text-cafe-2">{featured.summary}</p>
+            <span className="v1-link mt-6">Leer <span aria-hidden>→</span></span>
           </div>
         </Link>
       )}
 
       {rest.length ? (
-        <ul className="mt-8 grid grid-cols-1 gap-5 min-[30rem]:grid-cols-2 lg:grid-cols-3">
+        <ul className="mt-16 grid grid-cols-1 gap-x-8 gap-y-14 border-t border-kraft pt-14 sm:grid-cols-2 lg:grid-cols-3">
           {rest.map((a) => (
-            <li key={a.id} className="v1-card flex flex-col overflow-hidden">
-              <Link href={`/cultura/${a.id}`} className="flex flex-1 flex-col text-cafe no-underline">
-                <div className="relative aspect-[16/10] overflow-hidden bg-crema-2">
-                  {a.cover ? (
-                    <Image src={a.cover} alt="" fill sizes="(min-width: 1024px) 26rem, (min-width: 480px) 45vw, 100vw" className="v1-grade object-cover" />
-                  ) : (
-                    <span aria-hidden className="grid h-full place-items-center bg-cafe font-brush text-[2rem] text-dorado">
-                      {categoryLabels[a.category].label}
-                    </span>
-                  )}
+            <li key={a.id} className="min-w-0">
+              <Link href={`/cultura/${a.id}`} className="group flex h-full flex-col text-cafe no-underline">
+                <div className="relative aspect-[3/2] overflow-hidden bg-crema-2">
+                  {cover(a.cover, categoryLabels[a.category].label, "(min-width: 1024px) 24rem, (min-width: 640px) 45vw, 100vw")}
                 </div>
-                <div className="flex flex-1 flex-col p-5">
-                  <p className="v1-eyebrow">{categoryLabels[a.category].label}</p>
-                  <h2 className="mt-1 text-[1.25rem] font-bold leading-snug tracking-tight">{a.title}</h2>
-                  <p className="mt-1 text-cafe-3">{a.summary}</p>
-                </div>
+                <p className="v1-eyebrow mt-4">{categoryLabels[a.category].label}</p>
+                <h2 className="v1-h3 mt-2 group-hover:underline group-hover:decoration-1 group-hover:underline-offset-4">{a.title}</h2>
+                <p className="mt-2 line-clamp-3 text-[0.9375rem] text-cafe-3">{a.summary}</p>
+                <span className="v1-link mt-auto pt-4">Leer <span aria-hidden>→</span></span>
               </Link>
             </li>
           ))}

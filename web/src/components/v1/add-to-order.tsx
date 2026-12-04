@@ -10,7 +10,11 @@ export function AddToOrder({
   qty = 1,
   disabled,
   className = "v1-btn v1-btn-cafe",
+  label = "Agregar al pedido",
+  icon = true,
 }: {
+  label?: string;
+  icon?: boolean;
   item: Omit<CartItem, "key" | "qty">;
   qty?: number;
   disabled?: boolean;
@@ -26,14 +30,15 @@ export function AddToOrder({
     <button
       type="button"
       disabled={disabled}
+      aria-label={label === "Agregar al pedido" ? undefined : `Agregar ${item.name} al pedido`}
       className={`${className} disabled:opacity-50`}
       onClick={() => {
         addToCart(item, qty);
         setDone(true);
       }}
     >
-      <IconCart className="h-5 w-5 shrink-0" />
-      <span>{done ? "¡Agregado!" : "Agregar al pedido"}</span>
+      {icon && <IconCart className="h-5 w-5 shrink-0" />}
+      <span>{done ? "¡Agregado!" : label}</span>
       <span className="sr-only" aria-live="polite">{done ? `${item.name} agregado al pedido` : ""}</span>
     </button>
   );

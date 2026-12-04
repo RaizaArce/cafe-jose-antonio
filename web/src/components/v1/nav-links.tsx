@@ -13,7 +13,7 @@ export function NavLinks({ mobile }: { mobile?: boolean }) {
 export function NavList({ mobile, path }: { mobile?: boolean; path: string }) {
   const active = (href: string) => (href === "/" ? path === "/" : path.startsWith(href));
   return (
-    <ul className={mobile ? "" : "flex items-center gap-1"}>
+    <ul className={mobile ? "" : "flex items-center gap-0.5"}>
       {sections.map((s) => (
         <li key={s.href}>
           <Link
@@ -22,8 +22,8 @@ export function NavList({ mobile, path }: { mobile?: boolean; path: string }) {
             onClick={(e) => e.currentTarget.closest("details")?.removeAttribute("open")}
             className={
               mobile
-                ? "block rounded-md px-3 py-3 text-[1.05rem] font-medium text-cafe no-underline hover:bg-crema-2 aria-[current=page]:border-l-2 aria-[current=page]:border-dorado-2 aria-[current=page]:bg-crema-2 aria-[current=page]:font-bold"
-                : "border-b-2 border-transparent px-3 py-2 text-[0.98rem] font-medium text-cafe-2 no-underline hover:border-kraft hover:text-cafe aria-[current=page]:border-dorado-2 aria-[current=page]:font-semibold aria-[current=page]:text-cafe"
+                ? "block border-l-2 border-transparent px-3 py-3 text-[1rem] font-medium text-cafe no-underline hover:bg-crema-2 aria-[current=page]:border-dorado aria-[current=page]:font-semibold"
+                : "block border-b-2 border-transparent px-2.5 py-2 text-[0.9375rem] font-medium text-cafe-3 no-underline hover:text-cafe aria-[current=page]:border-dorado aria-[current=page]:text-cafe"
             }
           >
             {s.label}

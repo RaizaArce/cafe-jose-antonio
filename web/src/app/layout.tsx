@@ -1,6 +1,6 @@
 import { siteUrl } from "@/lib/site-url";
 import type { Metadata, Viewport } from "next";
-import { Alegreya_Sans, Caveat, Kaushan_Script, Libre_Caslon_Text, Oswald } from "next/font/google";
+import { Fraunces, Inter_Tight, Kaushan_Script } from "next/font/google";
 import { AddedToast } from "@/components/cart/added-toast";
 import { CartProvider } from "@/components/cart/cart-context";
 import { CartDrawer } from "@/components/cart/cart-drawer";
@@ -8,37 +8,24 @@ import { LiveCatalogProvider } from "@/components/live-catalog";
 import { features } from "@/lib/features";
 import "./globals.css";
 
-const oswald = Oswald({
-  variable: "--font-oswald",
+// Serif for headings, sans for text and UI; brush lettering only for the home motto.
+const fraunces = Fraunces({
+  variable: "--font-fraunces",
   subsets: ["latin"],
-  weight: ["500", "700"],
+  axes: ["opsz"],
+  style: ["normal", "italic"],
 });
 
-const caveat = Caveat({
-  variable: "--font-caveat",
+const inter = Inter_Tight({
+  variable: "--font-inter",
   subsets: ["latin"],
-  weight: ["600", "700"],
+  weight: ["400", "500", "600"],
 });
 
-// Brush lettering for the motto only, as in the engineer's mock-up.
 const kaushan = Kaushan_Script({
   variable: "--font-kaushan",
   subsets: ["latin"],
   weight: "400",
-});
-
-// Classic serif for headings, like the titles of the brand's own posts.
-const caslon = Libre_Caslon_Text({
-  variable: "--font-caslon",
-  subsets: ["latin"],
-  weight: ["400", "700"],
-  style: ["normal", "italic"],
-});
-
-const alegreya = Alegreya_Sans({
-  variable: "--font-alegreya",
-  subsets: ["latin"],
-  weight: ["400", "500", "700", "800"],
 });
 
 export const metadata: Metadata = {
@@ -57,14 +44,14 @@ export const metadata: Metadata = {
 };
 
 export const viewport: Viewport = {
-  themeColor: "#2d1508",
+  themeColor: "#faf7f2",
 };
 
 export default function RootLayout({ children }: LayoutProps<"/">) {
   return (
     <html
       lang="es-PE"
-      className={`${oswald.variable} ${caveat.variable} ${kaushan.variable} ${caslon.variable} ${alegreya.variable} antialiased`}
+      className={`${fraunces.variable} ${inter.variable} ${kaushan.variable} antialiased`}
     >
       <body className="min-h-dvh">
         <LiveCatalogProvider>

@@ -21,52 +21,54 @@ export default function HistoriaPage() {
   return (
     <PageShell
       title="Nuestra historia"
-      subtitle="Un legado familiar que sigue vivo."
-      image="/img/real/local-interior.jpg"
+      eyebrow="Desde los años 60"
+      subtitle="Un legado familiar que sigue vivo: del café de Chota, Cajamarca, a nuestra tienda en Chiclayo."
       aside={
-        <figure className="hidden w-[10rem] border border-crema/40 bg-crema p-1.5 sm:block lg:w-[12rem]">
-          <div className="relative aspect-[460/520] overflow-hidden">
-            <Image src="/img/abuelo-foto-real.jpg" alt="" fill sizes="(min-width: 1024px) 12rem, 10rem" className="object-cover sepia-[.2]" />
+        <figure className="mx-auto w-full max-w-[26rem] lg:mx-0 lg:justify-self-end">
+          <div className="relative aspect-[4/5] overflow-hidden bg-crema-2">
+            <Image
+              src="/img/abuelo-foto-real.jpg"
+              alt="Fotografía familiar en blanco y negro de José Sánchez Delgado, José Antonio"
+              fill
+              priority
+              sizes="(min-width: 1024px) 26rem, 100vw"
+              className="v1-bw object-cover object-[50%_30%]"
+            />
           </div>
-          <figcaption className="mt-1.5 text-center text-[0.85rem] font-semibold text-cafe">José Antonio</figcaption>
+          <figcaption className="v1-caption mt-3">José Sánchez Delgado. Fotografía familiar original.</figcaption>
         </figure>
       }
     >
-      <section className="mx-auto grid max-w-[72rem] items-start gap-10 px-4 py-16 sm:px-8 lg:py-24 md:grid-cols-[minmax(0,18rem)_minmax(0,1fr)]">
-        <figure className="mx-auto w-full max-w-[18rem]">
-          <div className="v1-card relative aspect-[4/5] overflow-hidden bg-[#2a2420]">
-            <Image src="/img/abuelo-foto-real.jpg" alt="Fotografía familiar en blanco y negro de José Sánchez Delgado" fill sizes="(min-width: 768px) 18rem, min(18rem, 100vw)" className="object-cover object-[50%_30%] sepia-[.2]" />
-          </div>
-          <figcaption className="v1-caption mt-2">José Sánchez Delgado. Fotografía familiar original.</figcaption>
-        </figure>
-        <div className="max-w-[62ch]">
-          <h2 className="v1-h2">El origen de nuestra marca</h2>
-          <ol className="mt-6 border-l-2 border-kraft">
-            {timeline.map((t) => (
-              <li key={t.when} className="relative pb-7 pl-6 last:pb-0">
-                <span aria-hidden className="absolute -left-[0.45rem] top-1.5 h-3 w-3 rounded-full bg-cafe" />
-                <h3 className="text-[1.15rem] font-bold text-cafe">{t.when}</h3>
-                <p className="mt-1 text-[1.08rem] leading-relaxed text-cafe-2">{t.what}</p>
-              </li>
-            ))}
-          </ol>
-          <Link href="/tienda" className="v1-btn v1-btn-cafe mt-8">Conoce nuestros productos <span aria-hidden>→</span></Link>
-        </div>
+      <section aria-labelledby="origen" className="v1-section v1-wrap">
+        <h2 id="origen" className="v1-h2">El origen de nuestra marca</h2>
+        <ol className="mt-12 border-t border-kraft">
+          {timeline.map((t) => (
+            <li key={t.when} className="grid gap-2 border-b border-kraft py-8 md:grid-cols-[16rem_minmax(0,1fr)] md:gap-10">
+              <h3 className="font-serif text-[2rem] font-semibold leading-tight text-dorado-2">{t.when}</h3>
+              <p className="v1-prose text-[1.125rem] leading-relaxed text-cafe-2 md:pt-2">{t.what}</p>
+            </li>
+          ))}
+        </ol>
+        <Link href="/tienda" className="v1-btn v1-btn-cafe mt-12">Conoce nuestros productos</Link>
       </section>
 
-      <section aria-labelledby="video-titulo" className="bg-cafe text-crema">
-        <div className="mx-auto grid max-w-[72rem] items-center gap-10 px-4 py-14 sm:px-8 lg:grid-cols-[minmax(0,1fr)_minmax(0,22rem)]">
-          <div>
-            <h2 id="video-titulo" className="v1-h2 text-crema">Un homenaje que perdura</h2>
-            <p className="mt-3 max-w-[46ch] text-[1.08rem] text-crema/85">
+      <section aria-labelledby="video-titulo" className="bg-marca text-crema">
+        <div className="v1-wrap v1-section grid items-center gap-12 lg:grid-cols-[minmax(0,1fr)_minmax(0,22rem)]">
+          <div className="min-w-0">
+            <p className="v1-eyebrow text-crema/70">Video</p>
+            <h2 id="video-titulo" className="v1-h2 mt-3">Un homenaje que perdura</h2>
+            <p className="v1-prose mt-4 text-crema/80">
               Un montaje con fotos de la familia. El video solo empieza cuando tú lo reproduces.
             </p>
-            <blockquote className="mt-6 border-l-4 border-dorado pl-4 font-brush text-[1.5rem] leading-snug text-dorado">
-              “El café y el cacao son más que un producto, son parte de nuestra identidad.”
-            </blockquote>
           </div>
           <StoryVideo className="lg:h-[36rem]" />
         </div>
+      </section>
+
+      <section aria-label="Cita" className="v1-section v1-wrap">
+        <blockquote className="mx-auto max-w-[40rem] border-y border-kraft py-10 text-center font-serif text-[clamp(1.5rem,1.2rem+1.2vw,2.25rem)] italic leading-snug text-cafe">
+          “El café y el cacao son más que un producto, son parte de nuestra identidad.”
+        </blockquote>
       </section>
     </PageShell>
   );
