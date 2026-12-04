@@ -47,9 +47,9 @@ const strip = [
 ];
 
 const bags = [
-  { src: "/img/recorte/cafe-clasico.webp", alt: "Bolsa de Café José Antonio Clásico", w: "w-[30%]" },
-  { src: "/img/recorte/cafe-gourmet.webp", alt: "Bolsa de Café José Antonio Gourmet", w: "w-[40%]" },
-  { src: "/img/recorte/cafe-premium.webp", alt: "Bolsa de Café José Antonio Premium", w: "w-[26%]" },
+  { src: "/img/recorte/cafe-clasico-v2.webp", alt: "Bolsa de Café José Antonio Clásico", w: "w-[27%]" },
+  { src: "/img/recorte/cafe-gourmet-v2.webp", alt: "Bolsa de Café José Antonio Gourmet", w: "w-[33%]" },
+  { src: "/img/recorte/cafe-premium-v2.webp", alt: "Bolsa de Café José Antonio Premium", w: "w-[26%]" },
 ];
 
 export default function Home() {

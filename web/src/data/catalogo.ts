@@ -33,22 +33,22 @@ const coffeeSizes = (p250: number): SeedPresentation[] => [
 export const catalogo: SeedProduct[] = [
   {
     id: "clasico", code: "CAF-001", name: "Café de especialidad Clásico orgánico", category: "cafe",
-    image: "/img/recorte/cafe-clasico.webp", presentations: coffeeSizes(23), options: ["grano", "molido"],
+    image: "/img/recorte/cafe-clasico-v2.webp", presentations: coffeeSizes(23), options: ["grano", "molido"],
     lots: [{ code: "LOTE-CAF-001", score: 80 }],
   },
   {
     id: "gourmet", code: "CAF-002", name: "Café de especialidad Gourmet orgánico", category: "cafe",
-    image: "/img/recorte/cafe-gourmet.webp", presentations: coffeeSizes(27), options: ["grano", "molido"],
+    image: "/img/recorte/cafe-gourmet-v2.webp", presentations: coffeeSizes(27), options: ["grano", "molido"],
     lots: [{ code: "LOTE-CAF-002", origin: "San Ignacio, Cajamarca", score: 83 }],
   },
   {
     id: "premium", code: "CAF-003", name: "Café de especialidad Premium orgánico", category: "cafe",
-    image: "/img/recorte/cafe-premium.webp", presentations: coffeeSizes(33), options: ["grano", "molido"],
+    image: "/img/recorte/cafe-premium-v2.webp", presentations: coffeeSizes(33), options: ["grano", "molido"],
     lots: [{ code: "LOTE-CAF-003", score: 85 }],
   },
   {
     id: "polvo-cacao", code: "CAC-001", name: "Polvo de cacao orgánico", category: "cacao",
-    image: "/img/recorte/polvo-cacao.webp", presentations: [{ label: "250 g", price: 26 }],
+    image: "/img/recorte/polvo-cacao-v2.webp", presentations: [{ label: "250 g", price: 26 }],
   },
   {
     id: "tableta-100", code: "CHO-001", name: "Tableta de chocolate 100 % cacao orgánico", category: "chocolate",
@@ -56,7 +56,7 @@ export const catalogo: SeedProduct[] = [
   },
   {
     id: "tableta-70", code: "CHO-002", name: "Tableta de chocolate 70 % cacao orgánico", category: "chocolate",
-    image: "/img/recorte/tableta-70.webp", presentations: [{ label: "90 g", price: 20 }],
+    image: "/img/recorte/tableta-70-v2.webp", presentations: [{ label: "90 g", price: 20 }],
   },
   {
     id: "tableta-55", code: "CHO-003", name: "Tableta de chocolate 55 % cacao orgánico", category: "chocolate",

@@ -94,7 +94,7 @@ export async function seedIfEmpty(db: PgliteDatabase<typeof schema>) {
 }
 
 // Bump when src/data/catalogo.ts changes in a way existing databases need.
-const CATALOG_VERSION = "3"; // 3: background-removed product cutouts
+const CATALOG_VERSION = "4"; // 4: cleaned, colour-matched cutouts (-v2)
 
 /**
  * Brings the official catalogue (spec v1.0) into the database once per

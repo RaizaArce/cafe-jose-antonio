@@ -28,8 +28,12 @@ export function ProductCard({ p }: { p: PublicProduct }) {
             alt=""
             fill
             sizes="(min-width: 1024px) 18rem, 50vw"
-            className="v1-grade object-cover transition-transform duration-500 group-hover:scale-[1.03]"
-            style={{ objectPosition: focus[p.id] ?? "50% 50%" }}
+            className={
+              cut
+                ? "object-contain p-[5%] drop-shadow-[0_10px_12px_rgb(46_26_13/0.22)] transition-transform duration-500 group-hover:scale-[1.04]"
+                : "v1-grade object-cover transition-transform duration-500 group-hover:scale-[1.03]"
+            }
+            style={cut ? undefined : { objectPosition: focus[p.id] ?? "50% 50%" }}
           />
         ) : (
           <Image src="/img/logo-abuelo.svg" alt="" fill unoptimized className="object-contain p-[22%] opacity-15 grayscale" />
