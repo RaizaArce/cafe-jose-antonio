@@ -77,7 +77,7 @@ export default function Home() {
           />
           <div aria-hidden className="v1-banner-shade absolute inset-0 -z-10" />
           <div className="v1-wrap flex min-h-[30rem] flex-col justify-center py-16 sm:min-h-[34rem] lg:min-h-[38rem] lg:py-20">
-            <h1 id="lema" className="hero-rise max-w-[13ch] font-brush text-[clamp(2.75rem,1.6rem+4.6vw,5.5rem)] leading-[1.08] text-white [text-shadow:0_2px_18px_rgb(0_0_0/0.45)]">
+            <h1 id="lema" className="hero-rise max-w-[13ch] text-balance font-brush text-[clamp(2.75rem,1.6rem+4.6vw,5.5rem)] leading-[1.08] text-white [text-shadow:0_2px_18px_rgb(0_0_0/0.45)]">
               Tradición que inspira, calidad que se disfruta
             </h1>
             <p className="mt-6 max-w-[34ch] text-[1.125rem] font-medium leading-snug text-white/95 [text-shadow:0_1px_10px_rgb(0_0_0/0.5)] sm:text-[1.3125rem]">

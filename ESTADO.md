@@ -26,6 +26,7 @@
 - 04/12/2026: ajuste visual según maqueta para presentar el lunes 07/12/2026: pie (lema, redes FB/IG/TikTok, WhatsApp, Términos y Privacidad), encabezado con menú activo y carrito "Mi pedido" (un solo mensaje de WhatsApp), inicio, tienda con columna de categorías, cultura con íconos y destacado, historia con foto del abuelo, asistente (solo diseño; botón de chat desactivado).
 - 04/12/2026: revisión con 4 subagentes (diseño, pruebas, código, arreglos): botones sobrios, portada más clara, carrito robusto, Términos/Privacidad bien formateados, accesibilidad. Pendiente: confirmar en build que slugs inexistentes den 404 real.
 - 04/12/2026: rediseño "Etiqueta de origen" (Fraunces + Inter Tight, fondo claro, sin cajas ni degradados) y pulido con impeccable, design-critique y accessibility-review: contraste AA, táctil 44 px, sin desbordes.
+- 04/12/2026: controles del video visibles (tocar el video pausa), página 404 propia, verde WhatsApp y mostaza con contraste AA, horario de contacto sin cortes en móvil.
 - Asistente IA: al final, lo hace un compañero.
 
 ## Bloqueos

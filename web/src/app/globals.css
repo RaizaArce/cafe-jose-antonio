@@ -30,7 +30,7 @@
   --tinta-2: #6a4a33;
   --marca: #4a2612;      /* bandas café oscuro */
   --acento: #e8a320;     /* mostaza */
-  --acento-2: #9a5b10;   /* mostaza oscura para texto (AA) */
+  --acento-2: #8f540e;   /* mostaza oscura para texto (AA) */
   --agotado: #9b2c1f;
   --logo: #f0b13a;
   --crema: var(--hueso);
@@ -41,8 +41,8 @@
   --cafe-3: var(--tinta-2);
   --dorado: var(--acento);
   --dorado-2: var(--acento-2);
-  --wa: #1f8a4c;
-  --wa-2: #176b3a;
+  --wa: #187a41;
+  --wa-2: #125f32;
 
   /* Fuentes antiguas (admin, /anterior): apuntan a las nuevas. */
   --font-oswald: var(--font-inter);

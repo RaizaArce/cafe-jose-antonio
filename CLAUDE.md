@@ -18,6 +18,7 @@ Web del negocio (Chiclayo). App en `web/`: Next.js 16, Tailwind, Drizzle + PGlit
 | Estado y siguiente paso | `ESTADO.md` |
 | Fases y casillas | `PLAN.md` |
 | Decisiones | `DECISIONES.md` |
+| Errores resueltos | `ERRORES.md` |
 | Qué está encendido o apagado (carrito, regalos, carta) | `web/src/lib/features.ts` |
 | Preguntas pendientes | `docs/preguntas-ingeniero.md` |
 | Alcance oficial | `docs/Especificacion_*.docx` |

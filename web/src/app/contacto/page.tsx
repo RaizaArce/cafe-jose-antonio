@@ -28,7 +28,13 @@ export default function ContactoPage() {
               {days.map((d) => (
                 <div key={d} className="contents">
                   <dt>{dayNames[d]}</dt>
-                  <dd className="tnum text-cafe-3">{openingHours[d].length ? openingHours[d].map(([a, b]) => `${a}–${b}`).join(" y ") : "Cerrado"}</dd>
+                  <dd className="tnum flex flex-wrap gap-x-2 text-cafe-3">
+                    {openingHours[d].length
+                      ? openingHours[d].map(([a, b], i) => (
+                          <span key={a} className="whitespace-nowrap">{i > 0 && "y "}{a}–{b}</span>
+                        ))
+                      : "Cerrado"}
+                  </dd>
                 </div>
               ))}
             </dl>
