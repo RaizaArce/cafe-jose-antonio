@@ -47,9 +47,9 @@ const strip = [
 ];
 
 const bags = [
-  { src: "/img/recorte/cafe-clasico-v2.webp", alt: "Bolsa de Café José Antonio Clásico", w: "w-[27%]" },
-  { src: "/img/recorte/cafe-gourmet-v2.webp", alt: "Bolsa de Café José Antonio Gourmet", w: "w-[33%]" },
-  { src: "/img/recorte/cafe-premium-v2.webp", alt: "Bolsa de Café José Antonio Premium", w: "w-[26%]" },
+  { src: "/img/recorte/cafe-clasico-v2.webp", alt: "Bolsa de Café José Antonio Clásico", name: "Café Clásico" },
+  { src: "/img/recorte/cafe-gourmet-v2.webp", alt: "Bolsa de Café José Antonio Gourmet", name: "Café Gourmet" },
+  { src: "/img/recorte/cafe-premium-v2.webp", alt: "Bolsa de Café José Antonio Premium", name: "Café Premium" },
 ];
 
 export default function Home() {
@@ -112,23 +112,18 @@ export default function Home() {
                   Ver Tienda <span aria-hidden className="arr">→</span>
                 </Link>
               </div>
-              <div className="relative isolate mx-auto h-[clamp(20rem,12rem+28vw,32rem)] w-full max-w-[44rem] overflow-hidden rounded-[1.75rem] shadow-[0_24px_48px_-24px_rgb(46_26_13/0.55)]">
-                {/* fondo: cafetal desenfocado, como en la maqueta */}
-                <Image src="/img/stock/cafetal-ladera.jpg" alt="" fill sizes="(min-width: 1024px) 44rem, 100vw" className="-z-30 scale-110 object-cover blur-[6px] brightness-[0.8] saturate-[1.15]" />
-                <div aria-hidden className="absolute inset-0 -z-20 bg-[radial-gradient(80%_70%_at_50%_40%,transparent_0%,rgb(30_18_8/0.45)_100%)]" />
-                {/* suelo: cama de granos */}
-                <div className="absolute inset-x-0 bottom-0 -z-10 h-[30%] [mask-image:linear-gradient(180deg,transparent_0%,#000_35%)]">
-                  <Image src="/img/stock/saco-granos-cafe.jpg" alt="" fill sizes="(min-width: 1024px) 44rem, 100vw" className="object-cover object-[50%_85%]" />
-                </div>
-                <ul className="absolute inset-x-[5%] bottom-[9%] top-[8%] flex items-end justify-center">
-                  {bags.map((b, i) => (
-                    <li key={b.src} className={`relative h-full w-[34%] ${i === 1 ? "z-10 -mx-[3%] h-[104%]" : "h-[92%]"}`}>
-                      <span aria-hidden className="absolute inset-x-[6%] -bottom-[2%] h-[7%] rounded-[50%] bg-black/55 blur-md" />
-                      <Image src={b.src} alt={b.alt} fill sizes="(min-width: 1024px) 15rem, 34vw" className="object-contain object-bottom drop-shadow-[0_10px_18px_rgb(0_0_0/0.45)]" />
-                    </li>
-                  ))}
-                </ul>
-              </div>
+              <ul className="grid w-full grid-cols-3 gap-3 sm:gap-5">
+                {bags.map((b) => (
+                  <li key={b.src} className="min-w-0">
+                    <Link href="/tienda?categoria=cafe" className="v1-card group block overflow-hidden text-center text-cafe no-underline">
+                      <span className="relative block aspect-[3/4] bg-white">
+                        <Image src={b.src} alt={b.alt} fill sizes="(min-width: 1024px) 14rem, 30vw" className="object-contain p-[10%] transition-transform duration-500 group-hover:scale-[1.04]" />
+                      </span>
+                      <span className="block border-t border-kraft px-2 py-3 font-serif text-[0.875rem] font-bold sm:text-[1rem]">{b.name}</span>
+                    </Link>
+                  </li>
+                ))}
+              </ul>
             </div>
           </div>
         </section>
