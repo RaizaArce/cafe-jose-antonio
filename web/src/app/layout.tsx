@@ -1,3 +1,4 @@
+import { siteUrl } from "@/lib/site-url";
 import type { Metadata, Viewport } from "next";
 import { Alegreya_Sans, Caveat, Kaushan_Script, Libre_Caslon_Text, Oswald } from "next/font/google";
 import { AddedToast } from "@/components/cart/added-toast";
@@ -41,9 +42,18 @@ const alegreya = Alegreya_Sans({
 });
 
 export const metadata: Metadata = {
+  metadataBase: new URL(siteUrl),
   title: "Café & Cacao José Antonio · Café de especialidad en Chiclayo",
   description:
     "Café de especialidad de San Ignacio, Cajamarca, cacao y chocolates peruanos. Tienda en Torres Paz 792, Chiclayo; compra por WhatsApp con envíos a todo el Perú.",
+  alternates: { canonical: "/" },
+  openGraph: {
+    type: "website",
+    locale: "es_PE",
+    siteName: "Café & Cacao José Antonio",
+    images: [{ url: "/img/real/local-interior.jpg", alt: "Interior de la tienda José Antonio en Chiclayo" }],
+  },
+  twitter: { card: "summary_large_image" },
 };
 
 export const viewport: Viewport = {

@@ -7,6 +7,29 @@ import { IconChat, IconHat, IconMountain, IconShop, IconTruck, IconWallet, IconW
 import { business } from "@/data/site";
 import { listPublicCatalog, type PublicProduct } from "@/lib/catalog";
 import { ProductCard } from "@/components/v1/product-card";
+import { siteUrl } from "@/lib/site-url";
+
+// Structured data (schema.org) for search engines. No prices: they are not validated yet.
+const jsonLd = {
+  "@context": "https://schema.org",
+  "@type": "Store",
+  name: business.name,
+  url: siteUrl,
+  image: `${siteUrl}/img/real/local-interior.jpg`,
+  telephone: `+${business.whatsapp}`,
+  address: {
+    "@type": "PostalAddress",
+    streetAddress: "Calle Torres Paz 792",
+    addressLocality: business.city,
+    addressRegion: business.region,
+    addressCountry: "PE",
+  },
+  openingHoursSpecification: [
+    { "@type": "OpeningHoursSpecification", dayOfWeek: ["Monday", "Tuesday", "Wednesday", "Thursday", "Friday", "Saturday"], opens: "08:00", closes: "13:00" },
+    { "@type": "OpeningHoursSpecification", dayOfWeek: ["Monday", "Tuesday", "Wednesday", "Thursday", "Friday", "Saturday"], opens: "15:00", closes: "20:00" },
+  ],
+  sameAs: [business.instagram, business.facebook],
+};
 
 // Home page (spec 4.1), after the engineer's mock-up. Editorial layout:
 // faithful to the mock-up structure, with the shop's own photos (colour-graded, never AI).
@@ -35,6 +58,7 @@ export default function Home() {
       <V1Header />
 
       <main>
+        <script type="application/ld+json" dangerouslySetInnerHTML={{ __html: JSON.stringify(jsonLd) }} />
         {/* ── Portada (maqueta: foto a todo el ancho, lema en letra pincel) ── */}
         <section aria-labelledby="lema" className="relative isolate overflow-hidden bg-cafe">
           <Image

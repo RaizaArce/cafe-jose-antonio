@@ -43,7 +43,8 @@ Una fase a la vez: pruebas, commit, visto bueno y recién la siguiente. El asist
 - [x] Contenido inicial: 8 métodos, 4 recetas, 2 artículos de café, 2 de cacao, 2 mitos. Los de salud citan evidencia y quedan en borrador hasta que la empresa los valide.
 
 ## Fase 6 — Técnica y publicación 🔴
-- [ ] SEO: metadatos, OpenGraph, sitemap, robots, datos estructurados. Cabeceras de seguridad. Imágenes optimizadas. Analítica sin cookies.
+- [x] SEO: metadatos, OpenGraph, sitemap, robots, datos estructurados (Store). Cabeceras de seguridad. Imágenes optimizadas (AVIF/WebP). (04/12/2026)
+- [ ] Analítica sin cookies (depende del hosting).
 - [ ] Cambiar PGlite por Postgres alojado (esquema ya portable). Respaldo y restauración probados.
 - [ ] Revisar dominio y hosting existentes antes de contratar; cuentas a nombre de la empresa.
 - [ ] Pruebas (móvil, tablet, escritorio, zoom 200 %), retirar el aviso de prototipo, publicar.

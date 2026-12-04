@@ -20,7 +20,8 @@
 - Técnico: SEO (sitemap/OG), analítica, antispam, respaldos ni publicación.
 
 ## Siguiente paso
-- Visto bueno de la Fase 5; luego Fase 6 (SEO, seguridad, hosting y publicación). Asistente IA: al final, lo hace un compañero. Asistente IA: al final, lo hace un compañero.
+- 04/12/2026: Fase 6a hecha (SEO y cabeceras). Falta: dominio y hosting (pregunta 19), Postgres alojado, analítica, pruebas finales, quitar aviso de prototipo, manual. Al publicar, definir NEXT_PUBLIC_SITE_URL.
+- Asistente IA: al final, lo hace un compañero.
 
 ## Bloqueos
 - Precios de 16 presentaciones, lotes, orígenes, dominio/hosting, fotos familiares.
