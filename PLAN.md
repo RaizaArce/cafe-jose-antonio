@@ -19,6 +19,10 @@ Una fase a la vez: pruebas, commit, visto bueno y recién la siguiente. El asist
 - [ ] Interruptor `web/src/lib/features.ts`: `shop:false`, `gifts:false`, `menu:false`. Con `shop:false`: sin carrito, y `/pedido` (nuevo), `/pago-prueba` y su webhook dan 404 **en servidor**; las acciones de crear pedido también rechazan.
 - [ ] Panel: dejar productos (precio por presentación, disponibilidad); ocultar pedidos y envíos. Al cotizar, se presenta como opcional.
 
+## Fase 2b — Diseño según maqueta 🟡
+- [ ] Guía visual (colores, tipos, botones, tarjetas) tomada de la maqueta, sin rasgos de IA.
+- [ ] Inicio de muestra, comparado con la maqueta, para aprobación del ingeniero.
+
 ## Fase 3 — Estructura y Tienda 🟡
 - [ ] Menú: Inicio, Nuestra historia, Tienda, Cultura, Asistente, Contacto (menú móvil incluido). Rutas `/historia`, `/tienda`, `/tienda/[slug]`, `/cultura`, `/asistente`, `/contacto`. `/regalos` redirige a `/tienda`.
 - [ ] `/tienda`: filtro por categoría, precio "desde", disponibilidad.
