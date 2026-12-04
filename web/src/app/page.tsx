@@ -47,9 +47,9 @@ const strip = [
 ];
 
 const bags = [
-  { src: "/img/recorte/cafe-clasico-v2.webp", alt: "Bolsa de Café José Antonio Clásico", name: "Café Clásico" },
-  { src: "/img/recorte/cafe-gourmet-v2.webp", alt: "Bolsa de Café José Antonio Gourmet", name: "Café Gourmet" },
-  { src: "/img/recorte/cafe-premium-v2.webp", alt: "Bolsa de Café José Antonio Premium", name: "Café Premium" },
+  { src: "/img/recorte/cafe-clasico-v2.webp", alt: "Bolsa de Café José Antonio Clásico", name: "Clásico", note: "Café de especialidad · 250 g", tone: "#2a2420" },
+  { src: "/img/recorte/cafe-gourmet-v2.webp", alt: "Bolsa de Café José Antonio Gourmet", name: "Gourmet", note: "Café de especialidad · 250 g", tone: "#7c2117" },
+  { src: "/img/recorte/cafe-premium-v2.webp", alt: "Bolsa de Café José Antonio Premium", name: "Premium", note: "Café de especialidad · 250 g", tone: "#8a6420" },
 ];
 
 export default function Home() {
@@ -103,28 +103,40 @@ export default function Home() {
 
         {/* ── Nuestros productos: banda con fotos reales de las bolsas ── */}
         <section id="productos" aria-labelledby="productos-titulo" className="scroll-mt-24">
-          <div className="bg-hueso">
-            <div className="v1-wrap grid items-center gap-10 py-12 lg:grid-cols-[minmax(0,5fr)_minmax(0,7fr)] lg:py-16">
+          <div className="v1-wrap py-[clamp(3.5rem,2.5rem+4vw,6.5rem)]">
+            <div className="flex flex-wrap items-end justify-between gap-x-8 gap-y-5">
               <div className="min-w-0">
-                <h2 id="productos-titulo" className="v1-h2 text-dorado-2">Nuestros Productos</h2>
-                <p className="mt-4 max-w-[34ch] text-[1.125rem] leading-relaxed text-cafe-2">Café, cacao y chocolates de alta calidad, con el sabor y aroma de nuestra tierra.</p>
-                <Link href="/tienda" className="v1-btn v1-btn-cafe mt-8">
-                  Ver Tienda <span aria-hidden className="arr">→</span>
-                </Link>
+                <p className="v1-eyebrow">Hecho en el Perú</p>
+                <h2 id="productos-titulo" className="v1-h2 mt-2 text-dorado-2">Nuestros Productos</h2>
+                <p className="mt-3 max-w-[44ch] text-[1.0625rem] leading-relaxed text-cafe-2">Café, cacao y chocolates de alta calidad, con el sabor y aroma de nuestra tierra.</p>
               </div>
-              <ul className="grid w-full grid-cols-3 gap-3 sm:gap-5">
-                {bags.map((b) => (
-                  <li key={b.src} className="min-w-0">
-                    <Link href="/tienda?categoria=cafe" className="v1-card group block overflow-hidden text-center text-cafe no-underline">
-                      <span className="relative block aspect-[3/4] bg-white">
-                        <Image src={b.src} alt={b.alt} fill sizes="(min-width: 1024px) 14rem, 30vw" className="object-contain p-[10%] transition-transform duration-500 group-hover:scale-[1.04]" />
-                      </span>
-                      <span className="block border-t border-kraft px-2 py-3 font-serif text-[0.875rem] font-bold sm:text-[1rem]">{b.name}</span>
-                    </Link>
-                  </li>
-                ))}
-              </ul>
+              <Link href="/tienda" className="v1-btn v1-btn-cafe">
+                Ver Tienda <span aria-hidden className="arr">→</span>
+              </Link>
             </div>
+            <ul className="mt-10 grid gap-4 sm:grid-cols-3 lg:gap-6">
+              {bags.map((b) => (
+                <li key={b.src} className="min-w-0">
+                  <Link
+                    href="/tienda?categoria=cafe"
+                    style={{ backgroundColor: b.tone }}
+                    className="group relative isolate flex aspect-[4/5] flex-col overflow-hidden rounded-[1.25rem] text-white no-underline shadow-[0_18px_36px_-22px_rgb(46_26_13/0.6)] max-sm:aspect-[5/4]"
+                  >
+                    <span aria-hidden className="absolute inset-0 -z-10 bg-[radial-gradient(60%_50%_at_50%_42%,rgb(255_255_255/0.22)_0%,transparent_70%),linear-gradient(180deg,transparent_55%,rgb(0_0_0/0.35)_100%)]" />
+                    <span className="relative flex-1">
+                      <Image src={b.src} alt={b.alt} fill sizes="(min-width: 1024px) 22rem, (min-width: 640px) 30vw, 60vw" className="object-contain px-[18%] pb-[2%] pt-[10%] drop-shadow-[0_18px_22px_rgb(0_0_0/0.45)] transition-transform duration-500 group-hover:-translate-y-1 group-hover:scale-[1.03]" />
+                    </span>
+                    <span className="flex items-end justify-between gap-3 px-5 pb-5">
+                      <span>
+                        <span className="block font-serif text-[1.375rem] font-bold leading-tight">{b.name}</span>
+                        <span className="block text-[0.875rem] text-white/80">{b.note}</span>
+                      </span>
+                      <span aria-hidden className="grid h-10 w-10 shrink-0 place-items-center rounded-full bg-white/15 transition-colors group-hover:bg-dorado group-hover:text-cafe">→</span>
+                    </span>
+                  </Link>
+                </li>
+              ))}
+            </ul>
           </div>
         </section>
 
