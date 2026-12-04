@@ -19,4 +19,4 @@
 
 ## Bloqueos
 - Precios de 16 presentaciones, lotes, orígenes, dominio/hosting, fotos familiares.
-- Next.js 16.4.2 con avisos de seguridad: el build se detiene la 1.ª vez. Actualizar a 16.4.6 antes de publicar.
+- Dependencias: Next 16.4.6 (04/12/2026). Quedan 4 avisos moderados de esbuild en drizzle-kit (solo herramienta local de migraciones).

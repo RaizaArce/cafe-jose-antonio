@@ -3,6 +3,7 @@ Una fase a la vez: pruebas, commit, visto bueno y recién la siguiente. El asist
 
 ## Fase 0 — Preparación 🟢
 - [x] Respaldar `web/.data` en `respaldos/` e iniciar Git con un primer commit (`.gitignore` ya excluye `.env*` y `.data`).
+- [x] Next.js 16.4.2 → 16.4.6 y `npm audit fix` (04/12/2026).
 - [x] Crear `PLAN.md` con estas fases en casillas y `docs/preguntas-ingeniero.md` con las 21 preguntas.
 
 ## Fase 1 — Datos del catálogo 🟡
