@@ -1,0 +1,74 @@
+"use client";
+
+import { useState } from "react";
+import type { PublicPresentation } from "@/lib/catalog";
+import { formatCents } from "@/lib/money";
+import { buyMessage, whatsappLink } from "@/lib/whatsapp";
+import { IconWhatsApp } from "./icons";
+
+const optionNames: Record<string, string> = { grano: "En grano", molido: "Molido" };
+
+// Product page purchase box (spec 4.3): presentation, grind, quantity, then
+// a WhatsApp message with product, presentation, price, quantity and link.
+export function ProductBuy({ name, presentations, options, path }: { name: string; presentations: PublicPresentation[]; options: string[]; path: string }) {
+  const first = presentations.find((s) => s.available) ?? presentations[0];
+  const [sizeId, setSizeId] = useState(first?.id);
+  const [option, setOption] = useState(options[0]);
+  const [qty, setQty] = useState(1);
+  const size = presentations.find((s) => s.id === sizeId) ?? first;
+  if (!size) return null;
+  const price = size.priceCents;
+
+  return (
+    <form
+      className="mt-6 grid gap-5"
+      onSubmit={(e) => {
+        e.preventDefault();
+        const text = buyMessage({ product: name, presentation: size.label, option: option ? optionNames[option] ?? option : undefined, priceCents: price, quantity: qty, url: `${window.location.origin}${path}` });
+        window.open(whatsappLink(text), "_blank", "noopener");
+      }}
+    >
+      {presentations.length > 1 && (
+        <fieldset>
+          <legend className="font-bold">Presentación</legend>
+          <div className="mt-2 flex flex-wrap gap-2">
+            {presentations.map((s) => (
+              <label key={s.id} className={`cursor-pointer rounded-full border px-4 py-2 has-[:checked]:border-cafe has-[:checked]:bg-cafe has-[:checked]:text-crema ${s.available ? "border-kraft" : "border-kraft opacity-50"}`}>
+                <input type="radio" name="size" value={s.id} checked={s.id === size.id} disabled={!s.available} onChange={() => setSizeId(s.id)} className="sr-only" />
+                {s.label}
+                {!s.available && " · agotado"}
+              </label>
+            ))}
+          </div>
+        </fieldset>
+      )}
+      {options.length > 1 && (
+        <fieldset>
+          <legend className="font-bold">Molienda</legend>
+          <div className="mt-2 flex flex-wrap gap-2">
+            {options.map((o) => (
+              <label key={o} className="cursor-pointer rounded-full border border-kraft px-4 py-2 has-[:checked]:border-cafe has-[:checked]:bg-cafe has-[:checked]:text-crema">
+                <input type="radio" name="option" value={o} checked={o === option} onChange={() => setOption(o)} className="sr-only" />
+                {optionNames[o] ?? o}
+              </label>
+            ))}
+          </div>
+        </fieldset>
+      )}
+      <div className="flex flex-wrap items-end gap-6">
+        <label className="font-bold">
+          Cantidad
+          <input type="number" min={1} max={99} value={qty} onChange={(e) => setQty(Math.min(99, Math.max(1, Number(e.target.value) || 1)))} className="mt-2 block w-24 rounded-md border border-kraft bg-white px-3 py-2 font-normal" />
+        </label>
+        <p className="text-[1.6rem] font-extrabold tabular">
+          {price === null ? "Precio por confirmar" : formatCents(price * qty)}
+          {price !== null && !size.priceValidated && <span className="ml-2 align-middle text-[0.85rem] font-medium text-cafe-3">referencial</span>}
+        </p>
+      </div>
+      <button type="submit" disabled={!size.available} className="v1-btn v1-btn-wa w-full justify-center sm:w-fit disabled:opacity-50">
+        <IconWhatsApp className="h-5 w-5" />
+        {!size.available ? "Agotado" : price === null ? "Consultar precio por WhatsApp" : "Comprar por WhatsApp"}
+      </button>
+    </form>
+  );
+}

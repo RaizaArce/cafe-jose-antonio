@@ -14,7 +14,7 @@ export function proxy(request: NextRequest) {
       return NextResponse.redirect(new URL("/admin/productos", request.url));
     }
   }
-  if (!features.gifts && /^\/regalos(\/|$)/.test(path)) return notFound();
+  if (!features.gifts && /^\/regalos(\/|$)/.test(path)) return NextResponse.redirect(new URL("/tienda", request.url));
   return NextResponse.next();
 }
 

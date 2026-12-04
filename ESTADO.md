@@ -9,15 +9,16 @@
 - 04/12/2026 · Fase 2: sin Jaén, 85 ni perfiles inventados; carrito, pago, regalos, carta y León XIV ocultos (`web/src/lib/features.ts` + `web/src/proxy.ts`); botones "Comprar por WhatsApp"; panel con precio por presentación. Panel probado con sesión (guardar, errores, persistencia, celular).
 - 04/12/2026 · Fase 2b: Inicio nuevo con el estilo de la maqueta y fotos reales (tienda, foto original del abuelo, bolsas). Falta aprobación del ingeniero.
 - 04/12/2026 · Fase 2b (rev.): Inicio fiel a la maqueta; fotos originales sin reescalar ni IA (`web/public/img/real/`), mismo filtro cálido `.v1-grade`. Catálogo v2. Pendiente: visto bueno del usuario.
+- 04/12/2026 · Fase 3: menú con rutas propias; `/tienda` con filtros (categoría, solo disponibles), ficha `/tienda/[slug]` con presentación, molienda, cantidad y WhatsApp; bases de historia, cultura, asistente (solo aviso) y contacto; `/regalos` → `/tienda`. Probado: rutas, mensajes, 375/1440 px, lint, tsc, build.
 
 ## Brechas con la spec
 - Faltan: Cultura del café y cacao, formulario de contacto, páginas propias de Historia y Tienda, compra por WhatsApp por producto con enlace.
-- Datos: la página aún no usa el catálogo nuevo (Fase 3). Falta descripción por producto (la da la empresa).
+- Falta descripción por producto (la da la empresa).
 - Catálogo oficial recibido (14 productos, 27 presentaciones): la web cubre 7; faltan 7, sobran 8 (edición León XIV y 7 regalos).
 - Técnico: SEO (sitemap/OG), analítica, antispam, respaldos ni publicación.
 
 ## Siguiente paso
-- Mostrar el Inicio al ingeniero; con su visto bueno, Fase 3 (tienda y páginas propias). Asistente IA: al final, lo hace un compañero.
+- Visto bueno de la Fase 3; luego Fase 4 (historia completa con video y formulario de contacto). Asistente IA: al final, lo hace un compañero.
 
 ## Bloqueos
 - Precios de 16 presentaciones, lotes, orígenes, dominio/hosting, fotos familiares.

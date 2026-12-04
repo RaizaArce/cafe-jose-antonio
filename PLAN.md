@@ -26,12 +26,12 @@ Una fase a la vez: pruebas, commit, visto bueno y recién la siguiente. El asist
 - [ ] Aprobación del ingeniero.
 
 ## Fase 3 — Estructura y Tienda 🟡
-- [ ] Menú: Inicio, Nuestra historia, Tienda, Cultura, Asistente, Contacto (menú móvil incluido). Rutas `/historia`, `/tienda`, `/tienda/[slug]`, `/cultura`, `/asistente`, `/contacto`. `/regalos` redirige a `/tienda`.
-- [ ] `/tienda`: filtro por categoría, precio "desde", disponibilidad.
-- [ ] Ficha: foto, descripción, presentación, molienda si se confirma, cantidad, lote solo si está validado.
-- [ ] Botón "Comprar por WhatsApp" (`web/src/lib/whatsapp.ts`): producto, presentación, precio, cantidad y enlace. Sin precio: "Consultar precio". Reutiliza `business.whatsapp`.
-- [ ] Nota de pago: transferencia o Yape con verificación manual; envío por coordinar.
-- [ ] Inicio: resumen con accesos a todas las secciones y productos destacados.
+- [x] Menú: Inicio, Nuestra historia, Tienda, Cultura, Asistente, Contacto (menú móvil incluido). Rutas `/historia`, `/tienda`, `/tienda/[slug]`, `/cultura`, `/asistente`, `/contacto`. `/regalos` redirige a `/tienda`.
+- [x] `/tienda`: filtro por categoría, precio "desde", disponibilidad.
+- [x] Ficha: foto, descripción, presentación, molienda si se confirma, cantidad, lote solo si está validado.
+- [x] Botón "Comprar por WhatsApp" (`web/src/lib/whatsapp.ts`): producto, presentación, precio, cantidad y enlace. Sin precio: "Consultar precio". Reutiliza `business.whatsapp`.
+- [x] Nota de pago: transferencia o Yape con verificación manual; envío por coordinar.
+- [x] Inicio: resumen con accesos a todas las secciones y productos destacados.
 
 ## Fase 4 — Historia y Contacto 🟡
 - [ ] `/historia`: José Sánchez Delgado, Chota, décadas 1960–1980; línea narrativa; reutiliza `story-video.tsx` (sin reproducción automática). Fotos familiares cuando lleguen. Etiqueta reutilizable "Recreación histórica".

@@ -1,12 +1,12 @@
+import Link from "next/link";
 import Image from "next/image";
 import { Suspense } from "react";
-import { BuyButton } from "@/components/v1/buy-button";
 import { V1Footer } from "@/components/v1/footer";
 import { V1Header } from "@/components/v1/header";
 import { IconChat, IconHat, IconMountain, IconShop, IconTruck, IconWallet, IconWhatsApp } from "@/components/v1/icons";
 import { business } from "@/data/site";
 import { listPublicCatalog, type PublicProduct } from "@/lib/catalog";
-import { formatCents } from "@/lib/money";
+import { ProductCard } from "@/components/v1/product-card";
 
 // Home page (spec 4.1), after the engineer's mock-up. Editorial layout:
 // faithful to the mock-up structure, with the shop's own photos (colour-graded, never AI).
@@ -87,7 +87,7 @@ export default function Home() {
                 Café, cacao y chocolates con el sabor y aroma de nuestra tierra.
               </p>
             </div>
-            <a href="/anterior#cafes" className="v1-btn v1-btn-cafe">Ver tienda <span aria-hidden>→</span></a>
+            <Link href="/tienda" className="v1-btn v1-btn-cafe">Ver tienda <span aria-hidden>→</span></Link>
           </div>
           <Suspense fallback={<p className="py-10 text-cafe-3">Cargando productos…</p>}>
             <Featured />
@@ -113,7 +113,7 @@ export default function Home() {
                   Un legado familiar que vive en cada producto. José Antonio compró, produjo y vendió café en Chota, Cajamarca,
                   desde los años 60.
                 </p>
-                <a href="/anterior#historia" className="v1-btn v1-btn-cafe mt-5 w-fit">Conoce más <span aria-hidden>→</span></a>
+                <a href="/historia" className="v1-btn v1-btn-cafe mt-5 w-fit">Conoce más <span aria-hidden>→</span></a>
               </div>
             </article>
 
@@ -126,7 +126,7 @@ export default function Home() {
                 <p className="mt-2 text-[1.05rem] leading-relaxed text-cafe-2">
                   Aprende, descubre y disfruta: métodos de preparación, recetas con cacao y mitos sobre el café.
                 </p>
-                <a href="/anterior#preparaciones" className="v1-btn v1-btn-cafe mt-5 w-fit">Explorar <span aria-hidden>→</span></a>
+                <a href="/cultura" className="v1-btn v1-btn-cafe mt-5 w-fit">Explorar <span aria-hidden>→</span></a>
               </div>
             </article>
           </div>
@@ -153,49 +153,14 @@ export default function Home() {
   );
 }
 
-function priceLine(p: PublicProduct) {
-  const priced = p.presentations.filter((s) => s.priceCents !== null);
-  if (!priced.length) return { text: "Precio por confirmar", from: null as null | (typeof priced)[number] };
-  const cheapest = priced.reduce((a, b) => ((a.priceCents ?? 0) <= (b.priceCents ?? 0) ? a : b));
-  const prefix = p.presentations.length > 1 ? "Desde " : "";
-  return { text: `${prefix}${formatCents(cheapest.priceCents!)}`, from: cheapest };
-}
-
 async function Featured() {
   const catalog = await listPublicCatalog();
   const items = featuredIds.map((id) => catalog.find((p) => p.id === id)).filter((p): p is PublicProduct => !!p);
   return (
-    <ul className="mt-8 grid grid-cols-1 gap-x-6 gap-y-10 min-[30rem]:grid-cols-2 lg:grid-cols-4">
-      {items.map((p) => {
-        const { text, from } = priceLine(p);
-        const sizes = p.presentations.map((s) => s.label).join(" · ");
-        return (
-          <li key={p.id} className="v1-card flex flex-col overflow-hidden">
-            <div className="relative aspect-[4/5] overflow-hidden bg-crema-2">
-              {p.image && (
-                <Image src={p.image} alt={p.name} fill sizes="(min-width: 1024px) 20rem, (min-width: 480px) 45vw, 100vw" className="v1-grade object-cover" />
-              )}
-            </div>
-            <div className="flex flex-1 flex-col p-4">
-            <h3 className="text-[1.15rem] font-bold leading-snug">{p.name}</h3>
-            <p className="mt-1 text-[0.95rem] text-cafe-3">{sizes}</p>
-            <p className="mt-2 text-[1.15rem] font-bold tabular">
-              {text}
-              {from && !from.priceValidated && <span className="ml-2 align-middle text-[0.8rem] font-medium text-cafe-3">referencial</span>}
-            </p>
-            <div className="mt-auto pt-4">
-              <BuyButton
-                product={p.name}
-                presentation={from?.label ?? p.presentations[0]?.label}
-                priceCents={from?.priceCents ?? null}
-                path="/#productos"
-                className="v1-btn v1-btn-wa w-full justify-center px-3 text-[0.95rem]"
-              />
-            </div>
-            </div>
-          </li>
-        );
-      })}
+    <ul className="mt-8 grid grid-cols-1 gap-5 min-[30rem]:grid-cols-2 lg:grid-cols-4">
+      {items.map((p) => (
+        <ProductCard key={p.id} p={p} />
+      ))}
     </ul>
   );
 }

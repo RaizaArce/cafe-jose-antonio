@@ -3,15 +3,14 @@ import Link from "next/link";
 import { whatsappLink } from "@/lib/whatsapp";
 import { IconWhatsApp } from "./icons";
 
-// The six sections of the specification. Until each one has its own page
-// (phases 3 to 5) the links land on the matching block of the home page.
+// The six sections of the specification (4.1–4.6).
 export const sections = [
   { href: "/", label: "Inicio" },
-  { href: "/#historia", label: "Nuestra historia" },
-  { href: "/#productos", label: "Tienda" },
-  { href: "/#cultura", label: "Cultura del café y cacao" },
-  { href: "/#asistente", label: "Asistente" },
-  { href: "/#contacto", label: "Contacto" },
+  { href: "/historia", label: "Nuestra historia" },
+  { href: "/tienda", label: "Tienda" },
+  { href: "/cultura", label: "Cultura del café y cacao" },
+  { href: "/asistente", label: "Asistente" },
+  { href: "/contacto", label: "Contacto" },
 ];
 
 function Wordmark() {
