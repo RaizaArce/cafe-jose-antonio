@@ -7,3 +7,6 @@
 - 04/12/2026 · Fotos: portada con la foto real de la tienda; historia con la foto original del abuelo (recortada, sin retocar); productos con sus fotos de WhatsApp. Lema en letra de pincel (Kaushan Script) solo en el titular.
 - 04/12/2026 · Categorías de Cultura como enum fijo, sin tabla `article_categories`: son las 5 de la spec y no cambian.
 - 04/12/2026 · Los reels de preparación (imágenes IA en `/img/prep`) no pasan a Cultura; se usan fotos propias.
+- 04/12/2026: el carrito de la maqueta es "Mi pedido": guarda en el navegador y envía todo en un mensaje de WhatsApp; sin pago (pregunta 26).
+- 04/12/2026: no se usa `portada-bolsas.jpg` ni las fotos de la maqueta: son IA con texto deformado. Solo fotos reales.
+- 04/12/2026: redes verificadas: Facebook, Instagram y TikTok existen; YouTube no tiene cuenta y se omite.
