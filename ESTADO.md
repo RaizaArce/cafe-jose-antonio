@@ -11,6 +11,7 @@
 - 04/12/2026 · Fase 2b (rev.): Inicio fiel a la maqueta; fotos originales sin reescalar ni IA (`web/public/img/real/`), mismo filtro cálido `.v1-grade`. Catálogo v2. Pendiente: visto bueno del usuario.
 - 04/12/2026 · Fase 3: menú con rutas propias; `/tienda` con filtros (categoría, solo disponibles), ficha `/tienda/[slug]` con presentación, molienda, cantidad y WhatsApp; bases de historia, cultura, asistente (solo aviso) y contacto; `/regalos` → `/tienda`. Probado: rutas, mensajes, 375/1440 px, lint, tsc, build.
 - 04/12/2026 · Fase 4: `/historia` con línea de tiempo (solo datos confirmados) y video sin autoplay; `/contacto` con formulario (zod, honeypot, 4 s mínimo, 3 por hora por IP con hash) guardado en tabla `messages` y visible en Panel → Mensajes; aviso Ley 29733. Componente `RecreationLabel`. Pendiente: correo de destino (🔴) y confirmar si el video tiene imágenes hechas con IA.
+- 04/12/2026 · Fase 5: tabla `articles` (5 categorías, borrador/publicado, fuentes IEEE, productos relacionados); 18 artículos en `web/src/data/cultura.ts` (16 publicados; 2 mitos de salud en borrador hasta validación). `/cultura?categoria=` y `/cultura/[slug]`. Reels con imágenes IA no se migraron.
 
 ## Brechas con la spec
 - Faltan: Cultura del café y cacao, formulario de contacto, páginas propias de Historia y Tienda, compra por WhatsApp por producto con enlace.
@@ -19,7 +20,7 @@
 - Técnico: SEO (sitemap/OG), analítica, antispam, respaldos ni publicación.
 
 ## Siguiente paso
-- Visto bueno de la Fase 4; luego Fase 5 (Cultura: artículos). Asistente IA: al final, lo hace un compañero.
+- Visto bueno de la Fase 5; luego Fase 6 (SEO, seguridad, hosting y publicación). Asistente IA: al final, lo hace un compañero. Asistente IA: al final, lo hace un compañero.
 
 ## Bloqueos
 - Precios de 16 presentaciones, lotes, orígenes, dominio/hosting, fotos familiares.

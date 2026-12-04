@@ -3,6 +3,7 @@ import "server-only";
 import { count, eq, inArray, sql } from "drizzle-orm";
 import type { PgliteDatabase } from "drizzle-orm/pglite";
 import { catalogo, unpublishedIds } from "@/data/catalogo";
+import { articulos } from "@/data/cultura";
 import { coffees, minitabletas, regalos } from "@/data/site";
 import * as schema from "./schema";
 
@@ -89,6 +90,7 @@ export async function seedIfEmpty(db: PgliteDatabase<typeof schema>) {
     .onConflictDoNothing();
 
   await syncCatalog(db);
+  await syncCultura(db);
 }
 
 // Bump when src/data/catalogo.ts changes in a way existing databases need.
@@ -159,5 +161,40 @@ async function syncCatalog(db: PgliteDatabase<typeof schema>) {
       .insert(settings)
       .values({ key: "catalog_version", value: CATALOG_VERSION })
       .onConflictDoUpdate({ target: settings.key, set: { value: CATALOG_VERSION } });
+  });
+}
+
+// Bump when src/data/cultura.ts changes. Inserts new articles only, so edits
+// made later (and the company's approval of drafts) are never overwritten.
+const CULTURA_VERSION = "1";
+
+async function syncCultura(db: PgliteDatabase<typeof schema>) {
+  const { settings, articles } = schema;
+  const [current] = await db.select().from(settings).where(eq(settings.key, "cultura_version"));
+  if (current?.value === CULTURA_VERSION) return;
+  await db.transaction(async (tx) => {
+    await tx
+      .insert(articles)
+      .values(
+        articulos.map((a, i) => ({
+          id: a.id,
+          category: a.category,
+          title: a.title,
+          summary: a.summary,
+          cover: a.cover ?? null,
+          coverIsAi: a.coverIsAi ?? false,
+          body: a.body,
+          relatedProducts: a.relatedProducts ?? [],
+          sources: a.sources ?? [],
+          status: a.status,
+          needsReview: a.needsReview ?? false,
+          sortOrder: i,
+        })),
+      )
+      .onConflictDoNothing();
+    await tx
+      .insert(settings)
+      .values({ key: "cultura_version", value: CULTURA_VERSION })
+      .onConflictDoUpdate({ target: settings.key, set: { value: CULTURA_VERSION } });
   });
 }

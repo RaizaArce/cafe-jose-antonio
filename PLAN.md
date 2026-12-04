@@ -38,9 +38,9 @@ Una fase a la vez: pruebas, commit, visto bueno y recién la siguiente. El asist
 - [x] `/contacto`: reutiliza mapa, `HoursTable`, `OpenStatus`, redes. Formulario con zod, honeypot, tiempo mínimo y límite por IP; se guarda en tabla `messages`, visible en el panel. Aviso de privacidad (Ley 29733). 🔴 correo de destino.
 
 ## Fase 5 — Cultura 🟡
-- [ ] Tablas `articles` y `article_categories` (cuerpo, portada, video, productos relacionados, fuentes, borrador/publicado). Cinco líneas: café, cacao, métodos, recetas, mitos.
-- [ ] `/cultura`, por categoría y por artículo. Migrar recetas y reels actuales (`recipes.tsx`, `prep-reel.tsx`); rotular las imágenes hechas con IA.
-- [ ] Contenido inicial: 8 métodos, 4 recetas, 2 artículos de café, 2 de cacao, 2 mitos. Los de salud citan evidencia y quedan en borrador hasta que la empresa los valide.
+- [x] Tablas `articles` y `article_categories` (cuerpo, portada, video, productos relacionados, fuentes, borrador/publicado). Cinco líneas: café, cacao, métodos, recetas, mitos.
+- [x] `/cultura`, por categoría y por artículo. Migrar recetas y reels actuales (`recipes.tsx`, `prep-reel.tsx`); rotular las imágenes hechas con IA.
+- [x] Contenido inicial: 8 métodos, 4 recetas, 2 artículos de café, 2 de cacao, 2 mitos. Los de salud citan evidencia y quedan en borrador hasta que la empresa los valide.
 
 ## Fase 6 — Técnica y publicación 🔴
 - [ ] SEO: metadatos, OpenGraph, sitemap, robots, datos estructurados. Cabeceras de seguridad. Imágenes optimizadas. Analítica sin cookies.

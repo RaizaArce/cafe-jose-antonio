@@ -1,45 +1,75 @@
 import type { Metadata } from "next";
 import Image from "next/image";
+import Link from "next/link";
+import { Suspense } from "react";
 import { PageShell } from "@/components/v1/page-shell";
+import { categoryLabels } from "@/data/cultura";
+import type { ArticleCategory } from "@/db/schema";
+import { listArticles } from "@/lib/articles";
 
 export const metadata: Metadata = {
   title: "Cultura del café y cacao · Café & Cacao José Antonio",
-  description: "Métodos de preparación, recetas con cacao y mitos sobre el café.",
+  description: "Métodos de preparación, recetas con café y cacao, y lo que dice la evidencia.",
 };
 
-const lines = [
-  { t: "Café", d: "Del grano a la taza." },
-  { t: "Cacao", d: "Del fruto al chocolate." },
-  { t: "Métodos", d: "V60, prensa francesa, moka y más." },
-  { t: "Recetas", d: "Bebidas y postres con café y cacao." },
-  { t: "Mitos", d: "Lo que dice la evidencia." },
-];
+const cats = Object.entries(categoryLabels) as [ArticleCategory, { label: string; blurb: string }][];
 
-// Base for spec 4.4; phase 5 adds the articles.
-export default function CulturaPage() {
+// Spec 4.4: five lines of content, filtered by ?categoria=.
+export default function CulturaPage({ searchParams }: PageProps<"/cultura">) {
   return (
     <PageShell title="Cultura del café y cacao" subtitle="Aprende, descubre y disfruta." image="/img/real/v60.jpg">
-      <section className="mx-auto max-w-[84rem] px-4 py-12 sm:px-8 sm:py-16">
-        <ul className="grid grid-cols-2 gap-4 sm:grid-cols-3 lg:grid-cols-5">
-          {lines.map((l) => (
-            <li key={l.t} className="v1-card p-5">
-              <h2 className="text-[1.25rem] font-extrabold">{l.t}</h2>
-              <p className="mt-1 text-cafe-3">{l.d}</p>
+      <div className="mx-auto max-w-[84rem] px-4 py-10 sm:px-8 sm:py-14">
+        <Suspense fallback={<p className="py-10 text-cafe-3">Cargando…</p>}>
+          <List searchParams={searchParams} />
+        </Suspense>
+      </div>
+    </PageShell>
+  );
+}
+
+async function List({ searchParams }: { searchParams: PageProps<"/cultura">["searchParams"] }) {
+  const { categoria } = await searchParams;
+  const active = cats.find(([id]) => id === categoria)?.[0];
+  const items = await listArticles(active);
+  const chip = (on: boolean) =>
+    `rounded-full border px-4 py-2 text-[0.98rem] font-medium no-underline ${on ? "border-cafe bg-cafe text-crema" : "border-kraft text-cafe hover:bg-crema-2"}`;
+  return (
+    <>
+      <nav aria-label="Temas" className="flex flex-wrap gap-2">
+        <Link href="/cultura" className={chip(!active)} aria-current={!active ? "page" : undefined}>Todo</Link>
+        {cats.map(([id, c]) => (
+          <Link key={id} href={`/cultura?categoria=${id}`} className={chip(active === id)} aria-current={active === id ? "page" : undefined}>
+            {c.label}
+          </Link>
+        ))}
+      </nav>
+      {active && <p className="mt-4 text-[1.05rem] text-cafe-3">{categoryLabels[active].blurb}</p>}
+      {items.length ? (
+        <ul className="mt-8 grid grid-cols-1 gap-5 min-[30rem]:grid-cols-2 lg:grid-cols-3">
+          {items.map((a) => (
+            <li key={a.id} className="v1-card flex flex-col overflow-hidden">
+              <Link href={`/cultura/${a.id}`} className="flex flex-1 flex-col text-cafe no-underline">
+                <div className="relative aspect-[16/10] overflow-hidden bg-crema-2">
+                  {a.cover ? (
+                    <Image src={a.cover} alt="" fill sizes="(min-width: 1024px) 26rem, (min-width: 480px) 45vw, 100vw" className="v1-grade object-cover" />
+                  ) : (
+                    <span aria-hidden className="grid h-full place-items-center bg-cafe font-brush text-[2rem] text-dorado">
+                      {categoryLabels[a.category].label}
+                    </span>
+                  )}
+                </div>
+                <div className="flex flex-1 flex-col p-5">
+                  <p className="v1-eyebrow">{categoryLabels[a.category].label}</p>
+                  <h2 className="mt-1 text-[1.25rem] font-extrabold leading-snug">{a.title}</h2>
+                  <p className="mt-1 text-cafe-3">{a.summary}</p>
+                </div>
+              </Link>
             </li>
           ))}
         </ul>
-        <div className="mt-12 grid items-center gap-8 md:grid-cols-2">
-          <div className="v1-card relative aspect-[4/3] overflow-hidden">
-            <Image src="/img/real/prensa.jpg" alt="Preparación con prensa francesa" fill sizes="(min-width: 768px) 45vw, 100vw" className="v1-grade object-cover" />
-          </div>
-          <div>
-            <h2 className="text-[1.8rem] font-extrabold leading-tight">Muy pronto: artículos y guías</h2>
-            <p className="mt-3 max-w-[48ch] text-[1.1rem] text-cafe-2">
-              Estamos preparando guías de preparación, recetas y artículos revisados. Mientras tanto, pregúntanos por WhatsApp.
-            </p>
-          </div>
-        </div>
-      </section>
-    </PageShell>
+      ) : (
+        <p className="py-10 text-cafe-2">Muy pronto publicaremos artículos sobre este tema.</p>
+      )}
+    </>
   );
 }

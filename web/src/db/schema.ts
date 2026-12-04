@@ -3,6 +3,7 @@
 // Money is stored in céntimos (integer) to avoid rounding errors.
 
 import { boolean, index, integer, pgEnum, pgTable, text, timestamp, uniqueIndex, uuid } from "drizzle-orm/pg-core";
+import { sql } from "drizzle-orm";
 
 export const orderStatus = pgEnum("order_status", [
   "pendiente_pago", // created, waiting for the customer to pay
@@ -205,3 +206,28 @@ export const messages = pgTable("messages", {
 });
 
 export type Message = typeof messages.$inferSelect;
+
+// Culture section (spec 4.4): the five lines of content.
+export const articleCategory = pgEnum("article_category", ["cafe", "cacao", "metodos", "recetas", "mitos"]);
+export const articleStatus = pgEnum("article_status", ["borrador", "publicado"]);
+
+export const articles = pgTable("articles", {
+  id: text().primaryKey(), // slug
+  category: articleCategory().notNull(),
+  title: text().notNull(),
+  summary: text().notNull(),
+  cover: text(),
+  coverIsAi: boolean("cover_is_ai").notNull().default(false),
+  video: text(),
+  // Plain text: blank line between paragraphs, "## " heading, "- " list, "1. " step.
+  body: text().notNull(),
+  relatedProducts: text("related_products").array().notNull().default(sql`'{}'::text[]`),
+  sources: text().array().notNull().default(sql`'{}'::text[]`), // IEEE style
+  status: articleStatus().notNull().default("borrador"),
+  needsReview: boolean("needs_review").notNull().default(false), // health claims: company must validate
+  sortOrder: integer("sort_order").notNull().default(0),
+  updatedAt: timestamp("updated_at", { withTimezone: true }).notNull().defaultNow(),
+});
+
+export type Article = typeof articles.$inferSelect;
+export type ArticleCategory = (typeof articleCategory.enumValues)[number];

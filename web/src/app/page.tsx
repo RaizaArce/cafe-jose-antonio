@@ -126,7 +126,7 @@ export default function Home() {
                 <p className="mt-2 text-[1.05rem] leading-relaxed text-cafe-2">
                   Aprende, descubre y disfruta: métodos de preparación, recetas con cacao y mitos sobre el café.
                 </p>
-                <a href="/cultura" className="v1-btn v1-btn-cafe mt-5 w-fit">Explorar <span aria-hidden>→</span></a>
+                <Link href="/cultura" className="v1-btn v1-btn-cafe mt-5 w-fit">Explorar <span aria-hidden>→</span></Link>
               </div>
             </article>
           </div>
