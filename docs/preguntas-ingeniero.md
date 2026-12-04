@@ -39,3 +39,5 @@ Urgentes: 1, 5, 6, 11 y 19.
 25. La dirección y el teléfono de la maqueta son de ejemplo, ¿confirmamos Torres Paz 792 y 949 854 948?
 26. La maqueta tiene un carrito en el menú: ¿es solo para armar el mensaje de WhatsApp con varios productos?
 27. ¿El lema del pie será "Tradición peruana que nos une"? ¿Usamos YouTube y TikTok? Necesitamos sus enlaces.
+28. ¿A qué correo deben llegar los mensajes del formulario de contacto? Por ahora se guardan en el panel (Mensajes).
+29. El video de la historia, ¿tiene imágenes hechas con IA? Si las tiene, lo rotulamos "Recreación histórica".
