@@ -2,7 +2,7 @@
 // schema runs on PGlite now and on Supabase Postgres when the demo is published.
 // Money is stored in céntimos (integer) to avoid rounding errors.
 
-import { boolean, index, integer, pgEnum, pgTable, text, timestamp, uuid } from "drizzle-orm/pg-core";
+import { boolean, index, integer, pgEnum, pgTable, text, timestamp, uniqueIndex, uuid } from "drizzle-orm/pg-core";
 
 export const orderStatus = pgEnum("order_status", [
   "pendiente_pago", // created, waiting for the customer to pay
@@ -29,6 +29,9 @@ export const docType = pgEnum("doc_type", ["boleta", "factura"]);
 
 export const productKind = pgEnum("product_kind", ["cafe", "cacao", "regalo"]);
 
+// Shop categories from the specification (section 4.3).
+export const productCategory = pgEnum("product_category", ["cafe", "cacao", "chocolate", "otros"]);
+
 // What can be sold online. Seeded from src/data/site.ts on first start; after
 // that the admin panel owns price and availability.
 export const products = pgTable("products", {
@@ -41,6 +44,48 @@ export const products = pgTable("products", {
   available: boolean().notNull().default(true),
   sortOrder: integer("sort_order").notNull().default(0),
   updatedAt: timestamp("updated_at", { withTimezone: true }).notNull().defaultNow(),
+
+  // Specification fields (section 5). `priceCents` above is kept only for the
+  // v2 checkout; the shop prices each presentation instead.
+  code: text().unique(), // e.g. "CAF-001"
+  category: productCategory(),
+  description: text(),
+  features: text(), // technical characteristics, only once confirmed
+  origin: text(), // only the confirmed origin for this product
+  published: boolean().notNull().default(true),
+});
+
+// Sizes a product is sold in, each with its own price. A null price means
+// "por confirmar": the site never invents one.
+export const productPresentations = pgTable(
+  "product_presentations",
+  {
+    id: uuid().primaryKey().defaultRandom(),
+    productId: text("product_id")
+      .notNull()
+      .references(() => products.id, { onDelete: "cascade" }),
+    label: text().notNull(), // "250 g", "x 6 und."
+    priceCents: integer("price_cents"),
+    priceValidated: boolean("price_validated").notNull().default(false),
+    available: boolean().notNull().default(true),
+    sortOrder: integer("sort_order").notNull().default(0),
+  },
+  (t) => [uniqueIndex("presentation_product_label_idx").on(t.productId, t.label)],
+);
+
+// Coffee lots. A cupping score belongs to one lot, never to the brand, and
+// nothing here is shown until `validated` is true.
+export const lots = pgTable("lots", {
+  id: uuid().primaryKey().defaultRandom(),
+  productId: text("product_id")
+    .notNull()
+    .references(() => products.id, { onDelete: "cascade" }),
+  code: text().notNull().unique(), // "LOTE-001"
+  origin: text(),
+  variety: text(),
+  score: integer(), // cupping score, coffee only
+  validated: boolean().notNull().default(false),
+  active: boolean().notNull().default(true),
 });
 
 // Delivery price per district (Chiclayo) or department (provincia).
@@ -142,4 +187,7 @@ export type OrderStatus = (typeof orderStatus.enumValues)[number];
 export type DeliveryMethod = (typeof deliveryMethod.enumValues)[number];
 export type PaymentMethod = (typeof paymentMethod.enumValues)[number];
 export type Product = typeof products.$inferSelect;
+export type Presentation = typeof productPresentations.$inferSelect;
+export type Lot = typeof lots.$inferSelect;
+export type ProductCategory = (typeof productCategory.enumValues)[number];
 export type ShippingZone = typeof shippingZones.$inferSelect;

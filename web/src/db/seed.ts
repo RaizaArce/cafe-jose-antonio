@@ -1,7 +1,8 @@
 import "server-only";
 
-import { count } from "drizzle-orm";
+import { count, eq, inArray, sql } from "drizzle-orm";
 import type { PgliteDatabase } from "drizzle-orm/pglite";
+import { catalogo, unpublishedIds } from "@/data/catalogo";
 import { coffees, minitabletas, regalos } from "@/data/site";
 import * as schema from "./schema";
 
@@ -86,4 +87,77 @@ export async function seedIfEmpty(db: PgliteDatabase<typeof schema>) {
     .insert(settings)
     .values(Object.entries(defaultSettings).map(([key, value]) => ({ key, value })))
     .onConflictDoNothing();
+
+  await syncCatalog(db);
+}
+
+// Bump when src/data/catalogo.ts changes in a way existing databases need.
+const CATALOG_VERSION = "1";
+
+/**
+ * Brings the official catalogue (spec v1.0) into the database once per
+ * CATALOG_VERSION. Product facts are refreshed; presentations and lots are
+ * only added, so prices and availability set in the admin panel survive.
+ */
+async function syncCatalog(db: PgliteDatabase<typeof schema>) {
+  const { products, productPresentations, lots, settings } = schema;
+  const [current] = await db.select().from(settings).where(eq(settings.key, "catalog_version"));
+  if (current?.value === CATALOG_VERSION) return;
+
+  await db.transaction(async (tx) => {
+    for (const [i, p] of catalogo.entries()) {
+      const firstPrice = p.presentations.find((x) => x.price !== null)?.price ?? null;
+      const facts = {
+        code: p.code,
+        name: p.name,
+        category: p.category,
+        image: p.image,
+        description: p.description ?? null,
+        features: p.features ?? null,
+        published: true,
+        sortOrder: i,
+        updatedAt: new Date(),
+      };
+      await tx
+        .insert(products)
+        .values({
+          id: p.id,
+          kind: p.category === "cafe" ? "cafe" : "cacao", // legacy column, v2 checkout
+          priceCents: firstPrice === null ? 0 : toCents(firstPrice),
+          available: firstPrice !== null,
+          options: p.options ?? null,
+          ...facts,
+        })
+        .onConflictDoUpdate({ target: products.id, set: facts });
+
+      await tx
+        .insert(productPresentations)
+        .values(
+          p.presentations.map((x, j) => ({
+            productId: p.id,
+            label: x.label,
+            priceCents: x.price === null ? null : toCents(x.price),
+            sortOrder: j,
+          })),
+        )
+        .onConflictDoNothing();
+
+      if (p.lots?.length) {
+        await tx
+          .insert(lots)
+          .values(p.lots.map((l) => ({ productId: p.id, code: l.code, origin: l.origin ?? null, score: l.score ?? null })))
+          .onConflictDoNothing();
+      }
+    }
+
+    await tx
+      .update(products)
+      .set({ published: false, sortOrder: sql`${products.sortOrder} + 1000` })
+      .where(inArray(products.id, unpublishedIds));
+
+    await tx
+      .insert(settings)
+      .values({ key: "catalog_version", value: CATALOG_VERSION })
+      .onConflictDoUpdate({ target: settings.key, set: { value: CATALOG_VERSION } });
+  });
 }

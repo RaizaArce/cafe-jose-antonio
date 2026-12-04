@@ -6,12 +6,12 @@ Una fase a la vez: pruebas, commit, visto bueno y recién la siguiente. El asist
 - [x] Crear `PLAN.md` con estas fases en casillas y `docs/preguntas-ingeniero.md` con las 21 preguntas.
 
 ## Fase 1 — Datos del catálogo 🟡
-- [ ] `web/src/db/schema.ts`: ampliar `products` (código `CAF-001`, categoría cafe/cacao/chocolate/otros, slug, descripción, características, `published`) y crear `product_presentations` (etiqueta, `priceCents` **nullable**, `validated`, disponible) y `lots` (código, producto, origen, variedad, puntaje, `validated`).
+- [x] `web/src/db/schema.ts`: ampliar `products` (código `CAF-001`, categoría cafe/cacao/chocolate/otros, slug, descripción, características, `published`) y crear `product_presentations` (etiqueta, `priceCents` **nullable**, `validated`, disponible) y `lots` (código, producto, origen, variedad, puntaje, `validated`).
    - `priceCents` de `products` pasa a legado para v2; los pedidos antiguos no se tocan.
-- [ ] Migración con `npm run db:generate` (aditiva). Nueva semilla con upsert: la actual solo corre si la tabla está vacía, y la BD ya tiene datos.
-- [ ] Cargar `docs/catalogo-oficial.md`: 11 precios conocidos sin validar, 16 sin precio. León XIV y regalos con `published=false`.
-- [ ] `web/src/lib/catalog.ts`: consultas públicas únicas para tienda, portada y asistente. Precio nulo → "Precio por confirmar"; nunca se inventa. Lote o puntaje sin validar no se muestra.
-- [ ] `/api/catalogo` y `live-catalog.tsx`: servir solo lo publicado.
+- [x] Migración con `npm run db:generate` (aditiva). Nueva semilla con upsert: la actual solo corre si la tabla está vacía, y la BD ya tiene datos.
+- [x] Cargar `docs/catalogo-oficial.md`: 11 precios conocidos sin validar, 16 sin precio. León XIV y regalos con `published=false`.
+- [x] `web/src/lib/catalog.ts`: consultas públicas únicas para tienda, portada y asistente. Precio nulo → "Precio por confirmar"; nunca se inventa. Lote o puntaje sin validar no se muestra.
+- [x] `/api/catalogo` y `live-catalog.tsx`: servir solo lo publicado.
 
 ## Fase 2 — Correcciones y ocultamientos 🟢
 - [ ] Quitar "Jaén" (→ San Ignacio) y el "85" como dato de marca: `layout.tsx`, `hero.tsx`, `page.tsx`. El bloque del 85 gigante pasa a mostrar origen y lema.

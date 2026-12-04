@@ -15,6 +15,13 @@
       "when": 1792629025934,
       "tag": "0001_catalogo_envios",
       "breakpoints": true
+    },
+    {
+      "idx": 2,
+      "version": "7",
+      "when": 1796401695915,
+      "tag": "0002_especificacion_catalogo",
+      "breakpoints": true
     }
   ]
 }

@@ -17,7 +17,8 @@ type Db = ReturnType<typeof drizzle<typeof schema>>;
 
 const globalForDb = globalThis as unknown as { __jaDb?: Promise<Db> };
 
-const DATA_DIR = path.join(process.cwd(), ".data", "pglite");
+// PGLITE_DIR lets tests run against a copy of the database.
+const DATA_DIR = process.env.PGLITE_DIR ?? path.join(process.cwd(), ".data", "pglite");
 const MIGRATIONS_DIR = path.join(process.cwd(), "drizzle");
 
 async function open(): Promise<Db> {
