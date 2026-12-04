@@ -103,9 +103,7 @@ export default function Home() {
 
         {/* ── Nuestros productos: banda con fotos reales de las bolsas ── */}
         <section id="productos" aria-labelledby="productos-titulo" className="scroll-mt-24">
-          <div className="relative isolate overflow-hidden bg-cafe">
-            <Image src="/img/stock/saco-granos-cafe.jpg" alt="" fill sizes="100vw" className="-z-20 object-cover object-[70%_50%] opacity-90" />
-            <div aria-hidden className="absolute inset-0 -z-10 bg-[linear-gradient(90deg,var(--hueso)_0%,var(--hueso)_34%,rgb(251_244_232/0.55)_48%,transparent_66%)] max-lg:bg-[linear-gradient(180deg,var(--hueso)_0%,var(--hueso)_46%,rgb(251_244_232/0.2)_70%,transparent_100%)]" />
+          <div className="bg-hueso">
             <div className="v1-wrap grid items-center gap-10 py-12 lg:grid-cols-[minmax(0,5fr)_minmax(0,7fr)] lg:py-16">
               <div className="min-w-0">
                 <h2 id="productos-titulo" className="v1-h2 text-dorado-2">Nuestros Productos</h2>
@@ -114,20 +112,13 @@ export default function Home() {
                   Ver Tienda <span aria-hidden className="arr">→</span>
                 </Link>
               </div>
-              <div className="relative mx-auto h-[clamp(16rem,10rem+24vw,26rem)] w-full max-w-[36rem]">
-                <Image
-                  src="/img/stock/mazorca-cacao.jpg"
-                  alt=""
-                  width={320}
-                  height={320}
-                  sizes="10rem"
-                  className="absolute bottom-[4%] right-0 hidden aspect-square w-[24%] rounded-full object-cover object-[75%_50%] shadow-[0_14px_24px_-10px_rgb(0_0_0/0.55)] sm:block"
-                />
-                <div aria-hidden className="absolute inset-x-[6%] bottom-[2%] h-[10%] rounded-[50%] bg-black/45 blur-xl" />
-                <ul className="absolute inset-0 flex items-end justify-center">
-                  {bags.map((b, i) => (
-                    <li key={b.src} className={`relative h-full ${b.w} ${i === 1 ? "z-10 -mx-[4%]" : "z-0 pb-[1%]"}`}>
-                      <Image src={b.src} alt={b.alt} fill sizes="(min-width: 1024px) 14rem, 33vw" className="object-contain object-bottom drop-shadow-[0_14px_14px_rgb(0_0_0/0.45)]" />
+              <div className="relative mx-auto w-full max-w-[38rem] overflow-hidden rounded-[2rem] bg-[radial-gradient(120%_90%_at_50%_15%,#fff8ec_0%,#f1e2c9_55%,#e2cba6_100%)] px-[6%] pt-[8%] shadow-[0_20px_40px_-24px_rgb(46_26_13/0.45)]">
+                <div aria-hidden className="absolute inset-x-0 bottom-0 h-[22%] bg-[linear-gradient(180deg,#d9bf95_0%,#c9a97a_100%)]" />
+                <ul className="relative flex h-[clamp(15rem,9rem+22vw,24rem)] items-end justify-center gap-[3%] pb-[9%]">
+                  {bags.map((b) => (
+                    <li key={b.src} className="relative h-[86%] w-[29%]">
+                      <span aria-hidden className="absolute inset-x-[8%] -bottom-[3%] h-[6%] rounded-[50%] bg-[rgb(46_26_13/0.35)] blur-md" />
+                      <Image src={b.src} alt={b.alt} fill sizes="(min-width: 1024px) 12rem, 30vw" className="object-contain object-bottom" />
                     </li>
                   ))}
                 </ul>
