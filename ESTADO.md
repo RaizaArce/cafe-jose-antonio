@@ -1,9 +1,10 @@
-# Estado — 01/12/2026
+# Estado — 07/12/2026
 ## Hecho (prototipo previo a la spec)
 - Portada de una página, /regalos, carrito, /pedido, pago simulado, /admin.
 - Analizada la especificación v1.0 contra el código.
 - Fase 0: respaldo en `respaldos/2026-12-01-antes-especificacion` (verificado), Git iniciado, PLAN.md.
 - 04/12/2026: recibida maqueta del ingeniero (`docs/maqueta-ingeniero.jpg`); preguntas 22–27 añadidas.
+- 07/12/2026: repositorio público en GitHub: https://github.com/RaizaArce/cafe-jose-antonio (rama main). Productos del inicio: 5 diseños rechazados; falta foto nueva de las bolsas o decidir otra vía.
 - 04/12/2026 · Fase 1 lista: BD con 14 productos, 27 presentaciones (11 con precio sin validar, 16 por confirmar), lotes ocultos hasta validar. Probado en copia, en BD vacía y en la real; pedidos intactos.
 
 - 04/12/2026 · Fase 2: sin Jaén, 85 ni perfiles inventados; carrito, pago, regalos, carta y León XIV ocultos (`web/src/lib/features.ts` + `web/src/proxy.ts`); botones "Comprar por WhatsApp"; panel con precio por presentación. Panel probado con sesión (guardar, errores, persistencia, celular).
