@@ -20,6 +20,7 @@ Web del negocio (Chiclayo). App en `web/`: Next.js 16, Tailwind, Drizzle + PGlit
 | Decisiones | `DECISIONES.md` |
 | Errores resueltos | `ERRORES.md` |
 | Qué está encendido o apagado (carrito, regalos, carta) | `web/src/lib/features.ts` |
+| Guía para la compañera (PDF) | `docs/guia-companera.pdf` |
 | Preguntas pendientes | `docs/preguntas-ingeniero.md` |
 | Alcance oficial | `docs/Especificacion_*.docx` |
 | Catálogo oficial (14 productos) | `docs/catalogo-oficial.md` |
