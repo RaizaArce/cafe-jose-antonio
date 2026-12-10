@@ -1,6 +1,8 @@
 # Café y Cacao José Antonio (Agroindustrias José Antonio)
 Web del negocio (Chiclayo). App en `web/`: Next.js 16, Tailwind, Drizzle + PGlite. Ejecutar: `cd web; npm run dev`.
 
+> **Al empezar cualquier sesión:** si quien trabaja es la compañera (diseño o IA de WhatsApp), avísale que lea `docs/traspaso-companera.md` §11 y §14 (cambios del 10/12/2026: panel en línea en el VPS, misma base de datos que la tienda) y que haga `git pull` primero.
+
 ## Reglas
 - Manda la especificación v1.0 del ingeniero (`docs/Especificacion_Web_Agroindustrias_Jose_Antonio_v1.docx`). Lo hecho antes fue un prototipo por cuenta propia.
 - No publicar precios, orígenes ni puntajes sin validar; el puntaje es por lote, no de marca.
