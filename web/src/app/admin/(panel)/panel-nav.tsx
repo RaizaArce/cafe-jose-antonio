@@ -91,7 +91,7 @@ export function NavLinks({ path, role, verifier, pending = 0 }: { path?: string;
               <Link
                 href={l.href}
                 aria-current={isCurrent(path, l.href) ? "page" : undefined}
-                className="flex min-h-10 items-center px-3 text-[0.95rem] text-paper/70 no-underline hover:text-paper aria-[current=page]:font-bold aria-[current=page]:text-yellow"
+                className="flex min-h-10 items-center px-3 font-display text-[0.8rem] uppercase tracking-[0.12em] text-paper/65 no-underline hover:text-paper aria-[current=page]:text-yellow"
               >
                 {l.label}
                 {l.href === "/admin/pagos" && pending > 0 && badge(pending)}
