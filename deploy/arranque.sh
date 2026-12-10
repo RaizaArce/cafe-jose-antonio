@@ -12,24 +12,24 @@ serve_log() {
   exec node -e "require('http').createServer((q,s)=>{s.setHeader('content-type','text/plain; charset=utf-8');s.end(require('fs').readFileSync('$LOG','utf8').split('\n').slice(-150).join('\n'))}).listen(3000)"
 }
 
+# Every step chained with && ("set -e" is ignored inside "( ) ||").
 build() {
-  set -e
-  cd /src
-  git fetch --depth 1 origin main
-  git reset --hard origin/main
+  cd /src &&
+  git fetch --depth 1 origin main &&
+  git reset --hard origin/main || return 1
   REV=$(git rev-parse HEAD)
-  if [ "$(cat /build/rev 2>/dev/null)" != "$REV" ]; then
-    echo "Compilando $REV"
-    cd /src/web
-    npm ci --no-audit --no-fund
-    NEXT_PUBLIC_SITE_URL=https://cafeycacaojoseantonio.pe PGLITE_DIR=/tmp/build-db npm run build
-    rm -rf /build/app.new
-    cp -r .next/standalone /build/app.new
-    cp -r .next/static /build/app.new/.next/static
-    cp -r public drizzle scripts /build/app.new/
-    rm -rf /build/app && mv /build/app.new /build/app
-    echo "$REV" > /build/rev
-  fi
+  [ "$(cat /build/rev 2>/dev/null)" = "$REV" ] && return 0
+  echo "Compilando $REV"
+  cd /src/web &&
+  # npm install, not ci: the lock file is made on Windows (optional deps differ).
+  npm install --no-audit --no-fund &&
+  NEXT_PUBLIC_SITE_URL=https://cafeycacaojoseantonio.pe PGLITE_DIR=/tmp/build-db npm run build &&
+  rm -rf /build/app.new &&
+  cp -r .next/standalone /build/app.new &&
+  cp -r .next/static /build/app.new/.next/static &&
+  cp -r public drizzle scripts /build/app.new/ &&
+  rm -rf /build/app && mv /build/app.new /build/app &&
+  echo "$REV" > /build/rev
 }
 
 echo "=== arranque $(date) ===" > "$LOG"
