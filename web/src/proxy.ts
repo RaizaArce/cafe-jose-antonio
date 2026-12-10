@@ -9,7 +9,7 @@ import { features } from "@/lib/features";
 // ("/" opens it) and the shop's /admin sends people to it; anything else asked
 // on the panel host goes back to the public site.
 const PANEL_HOST = process.env.PANEL_HOST?.toLowerCase();
-const PANEL_ASSETS = /^\/(admin|media|panel|img)(\/|$)|^\/favicon/;
+const PANEL_ASSETS = /^\/(admin|media|panel|img|api|_next)(\/|$)|^\/favicon/;
 
 function hostOf(request: NextRequest) {
   return (request.headers.get("x-forwarded-host") ?? request.headers.get("host") ?? "").split(",")[0].trim().toLowerCase().replace(/:\d+$/, "");

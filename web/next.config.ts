@@ -3,6 +3,9 @@ import type { NextConfig } from "next";
 const nextConfig: NextConfig = {
   /* config options here */
   cacheComponents: true,
+  // Self-contained build for the cPanel server (1 GB RAM: we build on a PC
+  // and upload .next/standalone). See scripts/empaquetar.mjs.
+  output: "standalone",
   poweredByHeader: false,
   devIndicators: false,
   async headers() {

@@ -1,0 +1,57 @@
+# Docker Manager (hPanel) → project "cafe-panel". Joins n8n's Traefik network
+# for HTTPS. Environment values go in the project's "Entorno" box:
+#   SESSION_SECRET=   (64 random hex chars)
+#   ADMIN_PASSWORD=   (first login only)
+#   AGENT_API_KEY=    (optional, WhatsApp assistant)
+#   AGENT_WEBHOOK_URL= (optional)
+services:
+  db:
+    image: postgres:17-alpine
+    restart: always
+    environment:
+      - POSTGRES_DB=cafe
+      - POSTGRES_USER=cafe
+      # Only reachable inside this project's private network (no ports).
+      - POSTGRES_HOST_AUTH_METHOD=trust
+    volumes:
+      - cafe_db:/var/lib/postgresql/data
+    networks: [interna]
+    healthcheck:
+      test: ["CMD-SHELL", "pg_isready -U cafe -d cafe"]
+      interval: 5s
+      retries: 20
+
+  app:
+    build:
+      context: https://github.com/RaizaArce/cafe-jose-antonio.git#main:web
+    restart: always
+    depends_on:
+      db:
+        condition: service_healthy
+    environment:
+      - DATABASE_URL=postgresql://cafe@db:5432/cafe
+      - PANEL_HOST=panel.cafeycacaojoseantonio.pe
+      - SESSION_SECRET=${SESSION_SECRET}
+      - ADMIN_PASSWORD=${ADMIN_PASSWORD}
+      - AGENT_API_KEY=${AGENT_API_KEY:-}
+      - AGENT_WEBHOOK_URL=${AGENT_WEBHOOK_URL:-}
+    volumes:
+      - cafe_archivos:/data
+    networks: [interna, n8n_default]
+    labels:
+      - traefik.enable=true
+      - traefik.docker.network=n8n_default
+      - traefik.http.routers.cafepanel.rule=Host(`panel.cafeycacaojoseantonio.pe`)
+      - traefik.http.routers.cafepanel.entrypoints=web,websecure
+      - traefik.http.routers.cafepanel.tls=true
+      - traefik.http.routers.cafepanel.tls.certresolver=mytlschallenge
+      - traefik.http.services.cafepanel.loadbalancer.server.port=3000
+
+volumes:
+  cafe_db:
+  cafe_archivos:
+
+networks:
+  interna:
+  n8n_default:
+    external: true

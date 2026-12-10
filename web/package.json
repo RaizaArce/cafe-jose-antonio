@@ -9,7 +9,8 @@
     "lint": "eslint",
     "db:generate": "drizzle-kit generate",
     "superusuario": "node scripts/reset-superusuario.mjs",
-    "respaldo": "bash scripts/respaldo.sh"
+    "respaldo": "bash scripts/respaldo.sh",
+    "empaquetar": "node scripts/empaquetar.mjs"
   },
   "dependencies": {
     "@electric-sql/pglite": "^0.5.11",
