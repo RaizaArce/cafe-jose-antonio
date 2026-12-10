@@ -4,8 +4,30 @@ import { features } from "@/lib/features";
 // Server-side switch for the parts turned off in src/lib/features.ts: their
 // URLs answer 404 (or send admins to the panel home) whatever the browser
 // shows. Server actions are guarded separately in their own files.
+//
+// Panel subdomain: with PANEL_HOST=panel.<domain>, the panel lives only there
+// ("/" opens it) and the shop's /admin sends people to it; anything else asked
+// on the panel host goes back to the public site.
+const PANEL_HOST = process.env.PANEL_HOST?.toLowerCase();
+const PANEL_ASSETS = /^\/(admin|media|panel|img)(\/|$)|^\/favicon/;
+
+function hostOf(request: NextRequest) {
+  return (request.headers.get("x-forwarded-host") ?? request.headers.get("host") ?? "").split(",")[0].trim().toLowerCase().replace(/:\d+$/, "");
+}
+
 export function proxy(request: NextRequest) {
   const path = request.nextUrl.pathname;
+  if (PANEL_HOST) {
+    const onPanel = hostOf(request) === PANEL_HOST;
+    if (onPanel && path === "/") return NextResponse.redirect(new URL("/admin", request.url));
+    if (onPanel && !PANEL_ASSETS.test(path)) {
+      const site = process.env.NEXT_PUBLIC_SITE_URL;
+      if (site) return NextResponse.redirect(new URL(path + request.nextUrl.search, site));
+    }
+    if (!onPanel && /^\/admin(\/|$)/.test(path) && request.method === "GET") {
+      return NextResponse.redirect(`https://${PANEL_HOST}${path}${request.nextUrl.search}`);
+    }
+  }
   const notFound = () => NextResponse.rewrite(new URL("/_no-disponible", request.url));
 
   if (!features.shop) {
@@ -19,5 +41,6 @@ export function proxy(request: NextRequest) {
 }
 
 export const config = {
-  matcher: ["/pedido/:path*", "/pago-prueba/:path*", "/api/pagos/:path*", "/admin", "/admin/:path*", "/regalos/:path*"],
+  // Everything but Next's own files: the panel host must see every path.
+  matcher: ["/((?!_next/static|_next/image).*)"],
 };

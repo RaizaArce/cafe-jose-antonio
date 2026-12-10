@@ -70,7 +70,8 @@ npm run dev
 | `web/src/lib/catalog.ts` | Ahí está la regla de qué se puede comprar: `disponible` **y** (stock sin control **o** stock > 0). La tienda y la IA dependen de ella. |
 | `web/src/lib/orders.ts`, `sales.ts`, `payments-review.ts` | Bajan y devuelven el stock al pagar o anular. Si se rompen, el inventario sale mal. |
 | `web/src/db/seed.ts` | Solo crea los productos que todavía no existen (`onConflictDoNothing`). **No** debe volver a sobrescribir lo que se editó en el panel. Si cambias `web/src/data/catalogo.ts`, solo afecta a productos nuevos. |
-| `web/src/proxy.ts` | Protege `/admin` y las rutas de la tienda apagada. |
+| `web/src/proxy.ts` | Protege `/admin`, las rutas de la tienda apagada y el subdominio `panel.` (`PANEL_HOST`). Corre en **todas** las rutas: no le agregues lógica pesada. |
+| `public/panel/` y `src/app/admin/manifest.webmanifest` | Íconos y manifiesto para instalar el panel como app. No usar para la web pública. |
 | `web/src/app/admin/**`, `web/src/app/api/agente/**` | Son el panel y la API. |
 | Imágenes de productos | Ahora pueden venir del panel: se guardan en `UPLOADS_DIR` y se sirven en `/media/<archivo>.webp`. En `products.image` puede haber una ruta de `/media/...` o una de `/public`. El diseño debe aceptar las dos. |
 

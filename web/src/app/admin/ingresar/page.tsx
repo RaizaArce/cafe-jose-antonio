@@ -1,11 +1,10 @@
+import { panelAppMeta, panelViewport } from "@/lib/panel-meta";
 import type { Metadata } from "next";
 import Image from "next/image";
 import { LoginForm } from "./login-form";
 
-export const metadata: Metadata = {
-  title: "Ingresar · Panel José Antonio",
-  robots: { index: false },
-};
+export const metadata: Metadata = { ...panelAppMeta, title: "Ingresar · Panel José Antonio" };
+export const viewport = panelViewport;
 
 export default function LoginPage() {
   return (

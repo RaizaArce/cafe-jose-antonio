@@ -20,6 +20,19 @@ Hosting: cPanel de AQP Host (`cafeycacaojoseantonio.pe`), con Node.js 22, Postgr
 
 Actualizar después: subir cambios, `npm ci && npm run build`, reiniciar la app en cPanel. Las migraciones nuevas se aplican solas.
 
+## 2.1 Subdominio del panel y app instalable
+1. cPanel → **Dominios** → crear `panel.cafeycacaojoseantonio.pe`.
+2. Setup Node.js App: agregar ese subdominio a la misma app (o una segunda URL de la app con la misma raíz `app`).
+3. cPanel → **SSL/TLS Status** → ejecutar **AutoSSL** para el subdominio.
+4. En `.env`: `PANEL_HOST=panel.cafeycacaojoseantonio.pe` y reiniciar la app.
+   - `panel.…/` abre el panel; `cafeycacaojoseantonio.pe/admin` redirige al subdominio; el resto de la web no se ve en `panel.`.
+   - Sin `PANEL_HOST`, el panel sigue en `/admin` (como en la PC).
+5. **Instalar como app:** abrir `https://panel.cafeycacaojoseantonio.pe` →
+   - Celular Android (Chrome): menú ⋮ → **Instalar aplicación**.
+   - iPhone (Safari): Compartir → **Agregar a pantalla de inicio**.
+   - PC (Chrome/Edge): ícono de instalar en la barra de direcciones.
+   Queda con el logo y se abre sin barra del navegador.
+
 ## 3. Respaldo diario
 - Script: `web/scripts/respaldo.sh` → `~/respaldos/AAAA-MM-DD_HHMM/` con `base.dump`, `fotos.tar.gz`, `comprobantes.tar.gz`. Guarda 14 días (`KEEP_DAYS`).
 - cPanel → **Trabajos de cron**, todos los días a las 03:00:

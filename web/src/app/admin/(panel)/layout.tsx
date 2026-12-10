@@ -1,3 +1,4 @@
+import { panelAppMeta, panelViewport } from "@/lib/panel-meta";
 import type { Metadata } from "next";
 import Image from "next/image";
 import Link from "next/link";
@@ -7,10 +8,8 @@ import { NavLinks, PanelNav } from "./panel-nav";
 import { canVerify, currentStaff } from "@/lib/admin-auth";
 import { countToVerify } from "@/lib/payments-review";
 
-export const metadata: Metadata = {
-  title: "Panel · Café & Cacao José Antonio",
-  robots: { index: false },
-};
+export const metadata: Metadata = { ...panelAppMeta, title: "Panel · Café & Cacao José Antonio" };
+export const viewport = panelViewport;
 
 async function RoleNav() {
   const me = await currentStaff();
