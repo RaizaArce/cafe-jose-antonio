@@ -26,6 +26,7 @@ async function Help() {
   const sup = me.role === "super";
 
   const topics = [
+    { id: "empezar", title: "Primeros pasos", show: true },
     { id: "venta", title: "Registrar una venta", show: true },
     { id: "pendiente", title: "Ventas pendientes y anulaciones", show: true },
     { id: "pagos", title: "Verificar pagos de WhatsApp", show: admin || me.canVerifyPayments },
@@ -34,12 +35,13 @@ async function Help() {
     { id: "stock", title: "Precios y stock", show: admin },
     { id: "lotes", title: "Lotes y puntaje", show: admin },
     { id: "usuarios", title: "Usuarios y contraseñas", show: true },
+    { id: "celular", title: "Usarlo en el celular", show: true },
   ].filter((t) => t.show);
 
   return (
     <>
       <h1 className="font-display text-[2.4rem] font-bold leading-none">Ayuda</h1>
-      <p className="mt-2 max-w-[70ch] text-ink-soft">Guía corta del panel. Solo ves los temas de tu rol.</p>
+      <p className="mt-2 max-w-[70ch] text-ink-soft">Guías cortas, paso a paso. Solo ves los temas de tu rol.</p>
       <nav aria-label="Temas" className="mt-3 flex flex-wrap gap-x-5 gap-y-1">
         {topics.map((t) => (
           <a key={t.id} href={`#${t.id}`}>
@@ -48,10 +50,31 @@ async function Help() {
         ))}
       </nav>
 
+      <Topic id="empezar" title="Primeros pasos">
+        <ol>
+          <li>
+            El menú tiene 5 partes: <strong>Inicio</strong> (resumen del día), <strong>Vender</strong>
+            {admin && (
+              <>
+                , <strong>Productos</strong>
+              </>
+            )}
+            , <strong>Ajustes</strong> y <strong>Ayuda</strong>. Al entrar a una parte, debajo aparecen sus páginas.
+          </li>
+          <li>
+            En <strong>Inicio</strong> ves lo que necesita atención: pagos por verificar, ventas esperando pago y productos por agotarse
+            {admin ? " o sin terminar" : ""}.
+          </li>
+          <li>
+            Lo primero: cambia tu contraseña en <strong>Ajustes → Mi cuenta</strong>.
+          </li>
+        </ol>
+      </Topic>
+
       <Topic id="venta" title="Registrar una venta">
         <ol>
           <li>
-            Entra a <strong>Nueva venta</strong>.
+            Entra a <strong>Vender → Nueva venta</strong>.
           </li>
           <li>Busca el producto y pulsa «+ Añadir». Ajusta la cantidad con − y +; en café elige la molienda.</li>
           <li>
@@ -71,7 +94,7 @@ async function Help() {
             Si el cliente aún no paga (típico en WhatsApp), desmarca <strong>Ya pagó</strong> y guárdala como pendiente. El stock no se mueve.
           </li>
           <li>
-            Cuando pague, abre la venta desde <strong>Ventas</strong> o <strong>Inicio</strong> y pulsa <strong>Registrar pago</strong>. Ahí baja el stock.
+            Cuando pague, abre la venta desde <strong>Vender → Ventas</strong> o <strong>Inicio</strong> y pulsa <strong>Registrar pago</strong>. Ahí baja el stock.
           </li>
           <li>Cuando el cliente se lleva el producto, pulsa «Marcar entregado».</li>
           <li>
@@ -86,7 +109,7 @@ async function Help() {
           <p>El asistente de WhatsApp registra el pedido, da los datos de pago y recibe la captura del cliente. Al cliente le dice «lo estamos verificando», nunca «pagado».</p>
           <ol>
             <li>
-              Cuando llega una captura, aparece un número en <strong>Pagos</strong> y un aviso en Inicio.
+              Cuando llega una captura, aparece un número amarillo en <strong>Vender → Pagos por verificar</strong> y un aviso en Inicio.
             </li>
             <li>Mira la captura y lo que leyó la IA: ✓ coincide, ! revisar, ✕ algo no cuadra (monto distinto, número de operación repetido, otra cuenta).</li>
             <li>
@@ -97,7 +120,7 @@ async function Help() {
             </li>
             <li>Si no está o no cuadra, elige el motivo y pulsa <strong>Rechazar</strong>: la IA le explica al cliente y le pide otra captura.</li>
           </ol>
-          {admin && <p>Los datos de pago que da la IA (Yape, Plin, cuentas) se cambian en Configuración.</p>}
+          {admin && <p>Los datos de pago que da la IA (Yape, Plin, cuentas) se cambian en Ajustes → Configuración.</p>}
         </Topic>
       )}
 
@@ -108,12 +131,17 @@ async function Help() {
               <li>
                 En <strong>Productos</strong> pulsa «+ Nuevo producto», o el nombre de uno existente para editarlo.
               </li>
-              <li>Llena nombre, categoría y descripción. Pon el origen y las características solo si están confirmados.</li>
-              <li>Guarda; luego sube fotos y añade los tamaños (250 g, 500 g…).</li>
+              <li>Llena nombre, categoría y descripción. Pon el origen y la ficha técnica solo si están confirmados.</li>
+              <li>Pulsa «Crear y seguir con fotos». Se abre la página del producto.</li>
+              <li>Sube las fotos: al elegirlas ves una vista previa antes de pulsar «Subir».</li>
+              <li>En «Tamaños, precios y stock» añade cada tamaño (250 g, 500 g…) con su precio.</li>
               <li>
-                Marca <strong>Publicado</strong> cuando esté listo. Para sacarlo de la tienda sin perder nada, desmárcalo.
+                Marca <strong>Publicado</strong> en «Datos» y guarda. Para sacarlo de la tienda sin perder nada, desmárcalo.
               </li>
             </ol>
+            <p>
+              Arriba de cada producto, la caja <strong>«Qué le falta»</strong> muestra ✅ lo hecho y ⬜ lo pendiente; cada pendiente te lleva a su sección. En Inicio, «Productos sin terminar» lista los incompletos.
+            </p>
             <p>
               Borrar es definitivo y solo se puede si el producto nunca se vendió; si ya tiene ventas, ocúltalo.
             </p>
@@ -137,10 +165,10 @@ async function Help() {
               </li>
               <li>Con stock en 0 ese tamaño sale como agotado en la web. «Avisar stock bajo en» marca cuándo aparece la alerta en Inicio.</li>
               <li>
-                «Sin control» significa que no se lleva la cuenta: se vende mientras esté marcada como disponible.
+                Stock «no se cuenta» significa que no se lleva la cuenta: se vende mientras esté marcado como disponible.
               </li>
               <li>
-                Todo movimiento queda en <strong>Stock</strong> (historial) con fecha y persona.
+                Todo movimiento queda en <strong>Productos → Stock</strong> (historial) con fecha y persona.
               </li>
             </ul>
           </Topic>
@@ -158,12 +186,12 @@ async function Help() {
       <Topic id="usuarios" title="Usuarios y contraseñas">
         <ul>
           <li>
-            Cambia tu contraseña en <strong>Mi cuenta</strong>. «Recordarme» mantiene la sesión 30 días en ese equipo: no lo uses en computadoras ajenas.
+            Cambia tu contraseña en <strong>Ajustes → Mi cuenta</strong>. «Recordarme» mantiene la sesión 30 días en ese equipo: no lo uses en computadoras ajenas.
           </li>
           {sup ? (
             <>
               <li>
-                En <strong>Usuarios</strong> creas cuentas: <em>Vendedor</em> (ventas), <em>Administrador</em> (productos, stock y ventas) o <em>Superusuario</em> (todo, incluidos usuarios).
+                En <strong>Ajustes → Usuarios</strong> creas cuentas: <em>Vendedor</em> (ventas), <em>Administrador</em> (productos, stock y ventas) o <em>Superusuario</em> (todo, incluidos usuarios).
               </li>
               <li>Si alguien olvida su contraseña, ponle una nueva desde Usuarios y pídele que la cambie en Mi cuenta.</li>
               <li>Si alguien deja de trabajar, desmarca «Activo»: no podrá entrar y su historial se conserva.</li>
@@ -175,6 +203,18 @@ async function Help() {
             <li>Si olvidas tu contraseña, pídele al superusuario que te asigne una nueva.</li>
           )}
         </ul>
+      </Topic>
+      <Topic id="celular" title="Usarlo en el celular">
+        <ol>
+          <li>Abre panel.cafeycacaojoseantonio.pe en el celular e inicia sesión.</li>
+          <li>
+            <strong>Android (Chrome):</strong> menú ⋮ → «Agregar a la pantalla principal» o «Instalar app».
+          </li>
+          <li>
+            <strong>iPhone (Safari):</strong> botón Compartir → «Agregar a inicio».
+          </li>
+          <li>Queda un ícono con el logo, como una app. Se abre directo en el panel.</li>
+        </ol>
       </Topic>
     </>
   );
