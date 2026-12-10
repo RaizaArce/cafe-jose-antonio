@@ -168,6 +168,18 @@ export function DeleteProductForm({ id, hasOrders }: { id: string; hasOrders: bo
 
 export function PhotoManager({ productId, photos, legacyImage }: { productId: string; photos: { id: string; url: string }[]; legacyImage: string | null }) {
   const [state, action, pending] = useActionState<ActionState, FormData>(uploadPhotos.bind(null, productId), {});
+  // Small local previews of the chosen files, before uploading.
+  const [previews, setPreviews] = useState<{ url: string; name: string }[]>([]);
+  // After an upload the input is emptied, so the previews go too.
+  const [seen, setSeen] = useState(state);
+  if (seen !== state) {
+    setSeen(state);
+    setPreviews([]);
+  }
+  function pick(e: React.ChangeEvent<HTMLInputElement>) {
+    previews.forEach((p) => URL.revokeObjectURL(p.url));
+    setPreviews([...(e.target.files ?? [])].map((f) => ({ url: URL.createObjectURL(f), name: f.name })));
+  }
   return (
     <div>
       {photos.length === 0 && legacyImage && (
@@ -202,7 +214,17 @@ export function PhotoManager({ productId, photos, legacyImage }: { productId: st
       <form action={action} className="flex flex-wrap items-end gap-4">
         <label className="min-w-[16rem] flex-1">
           <span className={label}>Subir fotos (JPG, PNG o WebP; hasta 10, 8 MB cada una)</span>
-          <input type="file" name="photos" accept="image/jpeg,image/png,image/webp,image/avif,image/heic" multiple required className="mt-2 block w-full text-[0.95rem]" />
+          <input type="file" name="photos" accept="image/jpeg,image/png,image/webp,image/avif,image/heic" multiple required onChange={pick} className="mt-2 block w-full text-[0.95rem]" />
+          {previews.length > 0 && (
+            <ul className="mt-3 flex flex-wrap gap-2" aria-label="Vista previa">
+              {previews.map((p) => (
+                <li key={p.url} title={p.name}>
+                  {/* eslint-disable-next-line @next/next/no-img-element */}
+                  <img src={p.url} alt={p.name} className="h-16 w-16 border border-ink/30 bg-paper-deep object-cover" />
+                </li>
+              ))}
+            </ul>
+          )}
         </label>
         <button className={btn} disabled={pending}>
           {pending ? "Subiendo…" : "Subir"}
