@@ -122,7 +122,7 @@ async function Sale({ params, searchParams }: PageProps<"/admin/ventas/[code]">)
 
       <div className="mt-5 flex max-w-[40rem] flex-col gap-5 print:hidden">
         <div className="flex flex-wrap gap-3">
-          <PrintButton />
+          <PrintButton code={s.code} />
           {paid && <DeliverButton code={s.code} />}
         </div>
         {pending && (

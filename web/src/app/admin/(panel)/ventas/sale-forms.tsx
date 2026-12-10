@@ -80,10 +80,20 @@ export function VoidForm({ code }: { code: string }) {
   );
 }
 
-export function PrintButton() {
+export function PrintButton({ code }: { code: string }) {
+  // Opens a clean ticket page in a new tab; it prints itself.
+  const open = (q: string) => window.open(`/admin/ticket/${code}${q}`, "_blank", "noopener");
   return (
-    <button type="button" onClick={() => window.print()} className={`${btn} print:hidden`}>
-      Imprimir nota
-    </button>
+    <span className="flex flex-wrap gap-3 print:hidden">
+      <button type="button" onClick={() => open("")} className={btn}>
+        Imprimir ticket
+      </button>
+      <button type="button" onClick={() => open("?f=a4")} className={btn}>
+        Imprimir A4
+      </button>
+      <button type="button" onClick={() => open("?copia=preparacion")} className={btn}>
+        Orden de preparación
+      </button>
+    </span>
   );
 }
