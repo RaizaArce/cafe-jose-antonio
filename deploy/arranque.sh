@@ -18,7 +18,7 @@ build() {
   git fetch --depth 1 origin main &&
   git reset --hard origin/main || return 1
   REV=$(git rev-parse HEAD)
-  [ "$(cat /build/rev 2>/dev/null)" = "$REV" ] && return 0
+  [ -f /build/app/server.js ] && [ "$(cat /build/rev 2>/dev/null)" = "$REV" ] && return 0
   echo "Compilando $REV"
   cd /src/web &&
   # npm install, not ci: the lock file is made on Windows (optional deps differ).
