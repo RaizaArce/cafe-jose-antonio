@@ -40,6 +40,28 @@ if [ -z "$SESSION_SECRET" ]; then
   [ -s /data/session_secret ] || node -e "process.stdout.write(require('crypto').randomBytes(32).toString('hex'))" > /data/session_secret
   SESSION_SECRET=$(cat /data/session_secret); export SESSION_SECRET
 fi
+# Daily backup (database + photos + vouchers) into /data/respaldos, kept 14
+# days; downloadable from the panel (Ajustes → Respaldos). Runs once a day
+# after 03:00 Lima time, and right away if today's is missing.
+export BACKUP_DIR=/data/respaldos
+backups() {
+  # pg_dump must match the server (PostgreSQL 17): official repo, once per container.
+  if ! pg_dump --version 2>/dev/null | grep -q " 17"; then
+    echo "deb http://apt.postgresql.org/pub/repos/apt bookworm-pgdg main" > /etc/apt/sources.list.d/pgdg.list
+    curl -fsSL https://www.postgresql.org/media/keys/ACCC4CF8.asc | gpg --dearmor --yes -o /etc/apt/trusted.gpg.d/pgdg.gpg
+    apt-get update -qq && apt-get install -y -qq postgresql-client-17 || { echo "No se pudo instalar pg_dump"; return; }
+  fi
+  while true; do
+    today=$(TZ=America/Lima date +%F)
+    hour=$(TZ=America/Lima date +%H)
+    if ! ls -d "$BACKUP_DIR/${today}_"* >/dev/null 2>&1 && { [ "$hour" -ge 3 ] || ! ls -d "$BACKUP_DIR"/20* >/dev/null 2>&1; }; then
+      TZ=America/Lima bash /src/web/scripts/respaldo.sh || echo "respaldo FALLÓ $(date)"
+    fi
+    sleep 1800
+  done
+}
+backups >> /data/respaldos.log 2>&1 &
+
 export NODE_ENV=production HOSTNAME=0.0.0.0 PORT=3000
 node server.js >> "$LOG" 2>&1
 serve_log "el servidor se detuvo"

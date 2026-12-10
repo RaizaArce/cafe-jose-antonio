@@ -37,6 +37,7 @@ const groups: { label: string; items: Item[] }[] = [
     items: [
       { href: "/admin/configuracion", label: "Configuración", show: true, roles: ["super", "admin"] },
       { href: "/admin/usuarios", label: "Usuarios", show: true, roles: ["super"] },
+      { href: "/admin/respaldos", label: "Respaldos", show: true, roles: ["super"] },
       { href: "/admin/cuenta", label: "Mi cuenta", show: true, roles: ["super", "admin", "vendedor"] },
     ],
   },
