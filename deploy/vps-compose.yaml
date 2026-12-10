@@ -1,9 +1,5 @@
-# Docker Manager (hPanel) → project "cafe-panel". Joins n8n's Traefik network
-# for HTTPS. Environment values go in the project's "Entorno" box:
-#   SESSION_SECRET=   (64 random hex chars)
-#   ADMIN_PASSWORD=   (first login only)
-#   AGENT_API_KEY=    (optional, WhatsApp assistant)
-#   AGENT_WEBHOOK_URL= (optional)
+# Docker Manager (hPanel), project cafe-panel. Uses the Traefik of n8n for HTTPS.
+# Entorno: SESSION_SECRET, ADMIN_PASSWORD, AGENT_API_KEY (optional), AGENT_WEBHOOK_URL (optional)
 services:
   db:
     image: postgres:17-alpine
@@ -11,35 +7,24 @@ services:
     environment:
       - POSTGRES_DB=cafe
       - POSTGRES_USER=cafe
-      # Only reachable inside this project's private network (no ports).
       - POSTGRES_HOST_AUTH_METHOD=trust
     volumes:
       - cafe_db:/var/lib/postgresql/data
-    networks: [interna]
-    healthcheck:
-      test: ["CMD-SHELL", "pg_isready -U cafe -d cafe"]
-      interval: 5s
-      retries: 20
-
+    networks:
+      - interna
   app:
-    # Hostinger's Docker Manager only pulls images, so the container fetches
-    # the code and builds it on start (only when main changed): deploy/arranque.sh
     image: node:22-bookworm
     restart: always
-    command:
-      - sh
-      - -c
-      - "[ -d /src/.git ] || git clone --depth 1 https://github.com/RaizaArce/cafe-jose-antonio.git /src; exec sh /src/deploy/arranque.sh"
+    command: sh -c "[ -d /src/.git ] || git clone --depth 1 https://github.com/RaizaArce/cafe-jose-antonio.git /src; exec sh /src/deploy/arranque.sh"
     depends_on:
-      db:
-        condition: service_healthy
+      - db
     environment:
       - DATABASE_URL=postgresql://cafe@db:5432/cafe
       - PANEL_HOST=panel.cafeycacaojoseantonio.pe
       - SESSION_SECRET=${SESSION_SECRET}
       - ADMIN_PASSWORD=${ADMIN_PASSWORD}
-      - AGENT_API_KEY=${AGENT_API_KEY:-}
-      - AGENT_WEBHOOK_URL=${AGENT_WEBHOOK_URL:-}
+      - AGENT_API_KEY=${AGENT_API_KEY}
+      - AGENT_WEBHOOK_URL=${AGENT_WEBHOOK_URL}
       - UPLOADS_DIR=/data/fotos
       - VOUCHERS_DIR=/data/comprobantes
       - NEXT_TELEMETRY_DISABLED=1
@@ -47,7 +32,9 @@ services:
       - cafe_archivos:/data
       - cafe_codigo:/src
       - cafe_build:/build
-    networks: [interna, n8n_default]
+    networks:
+      - interna
+      - n8n_default
     labels:
       - traefik.enable=true
       - traefik.docker.network=n8n_default
@@ -56,13 +43,11 @@ services:
       - traefik.http.routers.cafepanel.tls=true
       - traefik.http.routers.cafepanel.tls.certresolver=mytlschallenge
       - traefik.http.services.cafepanel.loadbalancer.server.port=3000
-
 volumes:
   cafe_db:
   cafe_archivos:
   cafe_codigo:
   cafe_build:
-
 networks:
   interna:
   n8n_default:
