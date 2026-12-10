@@ -188,7 +188,7 @@ export async function newPresentation(productId: string, _prev: ActionState, for
   const res = await addPresentation(productId, { ...r.data, stock }, me.id);
   if (res.error) return res;
   refresh();
-  return { saved: true, message: "Presentación añadida" };
+  return { saved: true, message: "Tamaño añadido" };
 }
 
 export async function savePresentationInfo(id: string, _prev: ActionState, form: FormData): Promise<ActionState> {

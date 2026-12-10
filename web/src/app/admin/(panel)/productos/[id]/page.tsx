@@ -65,7 +65,7 @@ async function Product({ params, searchParams }: PageProps<"/admin/productos/[id
       </div>
       {created && (
         <p role="status" className="mt-4 border-l-4 border-ink bg-paper-deep px-3 py-2">
-          Producto creado. Ahora sube sus fotos y añade sus presentaciones. Márcalo como «Publicado» cuando esté listo.
+          Producto creado. Ahora sube sus fotos y añade sus tamaños y precios. Márcalo como «Publicado» cuando esté listo.
         </p>
       )}
       <section aria-label="Qué le falta" className={`mt-4 border-l-4 px-4 py-3 ${left ? "border-yellow bg-paper-deep" : "border-ink bg-paper-deep"}`}>
@@ -87,7 +87,7 @@ async function Product({ params, searchParams }: PageProps<"/admin/productos/[id
       <nav aria-label="Secciones" className="mt-4 flex flex-wrap gap-x-5 gap-y-1 text-[0.95rem]">
         <a href="#datos">Datos</a>
         <a href="#fotos">Fotos ({photos.length})</a>
-        <a href="#presentaciones">Presentaciones y stock ({sizes.length})</a>
+        <a href="#presentaciones">Tamaños, precios y stock ({sizes.length})</a>
         <a href="#lotes">Lotes ({lots.length})</a>
       </nav>
 
@@ -101,18 +101,18 @@ async function Product({ params, searchParams }: PageProps<"/admin/productos/[id
 
       <Section
         id="presentaciones"
-        title="Presentaciones, precios y stock"
+        title="Tamaños, precios y stock"
         intro={
           <>
-            Deja el precio vacío si está por confirmar; marca «Precio validado» solo cuando la empresa lo apruebe. Con stock en 0 la presentación sale como agotada en la tienda.
+            Deja el precio vacío si está por confirmar; marca «Precio validado» solo cuando la empresa lo apruebe. Con stock en 0 ese tamaño sale como agotado en la tienda.
           </>
         }
       >
-        {sizes.length === 0 && <p className="text-ink-soft">Aún no tiene presentaciones: la tienda lo mostrará sin opciones de compra.</p>}
+        {sizes.length === 0 && <p className="text-ink-soft">Aún no tiene tamaños: la tienda lo mostrará sin opciones de compra.</p>}
         {sizes.map((s) => (
           <SizeRow key={s.id} s={s} />
         ))}
-        <h3 className="mt-6 font-display text-[1.2rem] font-bold">Añadir presentación</h3>
+        <h3 className="mt-6 font-display text-[1.2rem] font-bold">Añadir tamaño</h3>
         <div className="mt-2">
           <NewSizeForm productId={p.id} />
         </div>
@@ -125,7 +125,7 @@ async function Product({ params, searchParams }: PageProps<"/admin/productos/[id
                 <thead>
                   <tr className="rule-b text-ink-soft">
                     <th className="py-2 pr-3 font-medium">Fecha</th>
-                    <th className="py-2 pr-3 font-medium">Presentación</th>
+                    <th className="py-2 pr-3 font-medium">Tamaño</th>
                     <th className="py-2 pr-3 font-medium">Tipo</th>
                     <th className="py-2 pr-3 text-right font-medium">Cambio</th>
                     <th className="py-2 pr-3 text-right font-medium">Queda</th>

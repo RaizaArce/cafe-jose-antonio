@@ -131,7 +131,7 @@ async function Home() {
 
         <Card title="Stock bajo o agotado">
           {day.low.length === 0 ? (
-            <p className="text-ink-soft">Todo con stock suficiente (o sin control de stock).</p>
+            <p className="text-ink-soft">Todo con stock suficiente (o no se cuenta su stock).</p>
           ) : (
             <ul>
               {day.low.map((s) => (

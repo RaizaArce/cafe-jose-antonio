@@ -198,7 +198,7 @@ export async function addPresentation(productId: string, v: SizeInput & { stock:
 export async function updatePresentationInfo(id: string, v: SizeInput): Promise<{ error?: string }> {
   const db = await getDb();
   const [cur] = await db.select().from(productPresentations).where(eq(productPresentations.id, id));
-  if (!cur) return { error: "La presentación ya no existe." };
+  if (!cur) return { error: "Ese tamaño ya no existe." };
   const [dup] = await db
     .select({ id: productPresentations.id })
     .from(productPresentations)
@@ -225,7 +225,7 @@ export async function moveStock(
   const db = await getDb();
   return db.transaction(async (tx) => {
     const [cur] = await tx.select().from(productPresentations).where(eq(productPresentations.id, presentationId)).for("update");
-    if (!cur) return { error: "La presentación ya no existe." };
+    if (!cur) return { error: "Ese tamaño ya no existe." };
     const now = cur.stock ?? 0;
     const after = m.reason === "entrada" ? now + m.qty : m.reason === "salida" ? now - m.qty : m.qty;
     if (after < 0) return { error: `Solo hay ${now} en stock.` };

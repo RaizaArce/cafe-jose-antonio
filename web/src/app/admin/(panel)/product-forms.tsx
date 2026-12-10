@@ -105,7 +105,7 @@ export function ProductInfoForm({ product }: { product?: ProductValues }) {
         <textarea name="description" rows={4} maxLength={2000} defaultValue={product?.description ?? ""} className={`${input} py-2`} />
       </label>
       <label className="sm:col-span-2">
-        <span className={label}>Características técnicas (solo datos confirmados)</span>
+        <span className={label}>Ficha técnica (solo datos confirmados)</span>
         <textarea name="features" rows={3} maxLength={2000} defaultValue={product?.features ?? ""} className={`${input} py-2`} />
       </label>
       <label>
@@ -113,7 +113,7 @@ export function ProductInfoForm({ product }: { product?: ProductValues }) {
         <input name="origin" maxLength={120} defaultValue={product?.origin ?? ""} className={input} />
       </label>
       <label>
-        <span className={label}>Orden en la tienda (menor = primero)</span>
+        <span className={label}>Posición en la tienda (1 = primero)</span>
         <input name="sortOrder" inputMode="numeric" defaultValue={product?.sortOrder ?? 0} className={`${input} tabular`} />
       </label>
       <fieldset className="sm:col-span-2">
@@ -253,7 +253,7 @@ function SizeFields({ s }: { s?: Size }) {
   return (
     <>
       <label>
-        <span className={label}>Presentación *</span>
+        <span className={label}>Tamaño (ej. 250 g) *</span>
         <input name="label" required maxLength={40} defaultValue={s?.label} placeholder="250 g" className={input} />
       </label>
       <label>
@@ -295,7 +295,7 @@ export function SizeRow({ s }: { s: Size }) {
       <div className="flex flex-wrap items-baseline justify-between gap-2">
         <h3 className="font-display text-[1.25rem] font-bold">{s.label}</h3>
         <p className={`tabular ${low ? "font-bold text-gourmet" : ""}`}>
-          Stock: {s.stock === null ? <span className="font-normal text-ink-soft">sin control</span> : s.stock}
+          Stock: {s.stock === null ? <span className="font-normal text-ink-soft">no se cuenta</span> : s.stock}
           {s.stock === 0 && " · AGOTADO (no se vende en la web)"}
           {low && s.stock !== 0 && " · stock bajo"}
         </p>
@@ -309,8 +309,8 @@ export function SizeRow({ s }: { s: Size }) {
           </button>
           <Status state={state} pending={pending} />
           <span className="ml-auto">
-            <ConfirmButton question={`¿Quitar la presentación ${s.label}? Su historial de stock también se borra.`} action={() => removePresentation(s.id)}>
-              Quitar presentación
+            <ConfirmButton question={`¿Quitar el tamaño ${s.label}? Su historial de stock también se borra.`} action={() => removePresentation(s.id)}>
+              Quitar tamaño
             </ConfirmButton>
           </span>
         </div>
@@ -339,7 +339,7 @@ export function SizeRow({ s }: { s: Size }) {
         <div className="col-span-2 flex flex-wrap items-center gap-4 md:col-span-4">
           <Status state={stockState} pending={stockPending} />
           {s.stock !== null && (
-            <ConfirmButton className={quiet} question="¿Dejar de controlar el stock de esta presentación? Se venderá mientras esté marcada como disponible." action={() => stopTrackingStock(s.id)}>
+            <ConfirmButton className={quiet} question="¿Dejar de controlar el stock de este tamaño? Se venderá mientras esté marcada como disponible." action={() => stopTrackingStock(s.id)}>
               Dejar de controlar stock
             </ConfirmButton>
           )}
@@ -355,12 +355,12 @@ export function NewSizeForm({ productId }: { productId: string }) {
     <form action={action} className="grid grid-cols-2 items-end gap-x-4 gap-y-3 md:grid-cols-[minmax(0,1fr)_8rem_8rem_5rem_auto_auto]">
       <SizeFields />
       <label className="col-span-2 md:col-span-2">
-        <span className={label}>Stock inicial (vacío = sin control)</span>
+        <span className={label}>Stock inicial (vacío = no contar)</span>
         <input name="stock" inputMode="numeric" className={`${input} tabular`} />
       </label>
       <div className="col-span-2 flex flex-wrap items-center gap-4 md:col-span-4">
         <button className={primary} disabled={pending}>
-          Añadir presentación
+          Añadir tamaño
         </button>
         <Status state={state} pending={pending} />
       </div>

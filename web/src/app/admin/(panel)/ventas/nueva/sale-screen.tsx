@@ -115,7 +115,7 @@ export function SaleScreen({ items }: { items: Sellable[] }) {
         </h2>
         <label className="mt-2 block">
           <span className="sr-only">Buscar producto</span>
-          <input value={q} onChange={(e) => { setQ(e.target.value); setPage(0); }} placeholder="Buscar por nombre, código o presentación" className={input} autoFocus />
+          <input value={q} onChange={(e) => { setQ(e.target.value); setPage(0); }} placeholder="Buscar por nombre, código o tamaño" className={input} autoFocus />
         </label>
         <ul className="mt-3">
           {shown.map((i) => {
@@ -136,7 +136,7 @@ export function SaleScreen({ items }: { items: Sellable[] }) {
                   <span className="block text-[0.85rem] text-ink-soft">
                     {i.priceCents === null ? "sin precio" : soles(i.priceCents)}
                     {" · "}
-                    {left === null ? "stock sin control" : left <= 0 ? <strong className="text-gourmet">agotado</strong> : `quedan ${left}`}
+                    {left === null ? "stock no se cuenta" : left <= 0 ? <strong className="text-gourmet">agotado</strong> : `quedan ${left}`}
                     {!i.available && " · no disponible"}
                   </span>
                 </span>

@@ -22,7 +22,7 @@ async function NewProduct() {
       <ol className="mt-3 max-w-[64ch] list-decimal space-y-1 pl-5 text-ink-soft">
         <li><strong className="text-ink">Datos básicos</strong> (esta página).</li>
         <li>Fotos: aparecen al pulsar «Crear y seguir con fotos».</li>
-        <li>Presentaciones, precios y stock.</li>
+        <li>Tamaños, precios y stock.</li>
         <li>Marcar «Publicado» para que salga en la tienda.</li>
       </ol>
       <section className="sheet mt-6 px-4 py-4 sm:px-6">

@@ -109,7 +109,7 @@ async function Help() {
                 En <strong>Productos</strong> pulsa «+ Nuevo producto», o el nombre de uno existente para editarlo.
               </li>
               <li>Llena nombre, categoría y descripción. Pon el origen y las características solo si están confirmados.</li>
-              <li>Guarda; luego sube fotos y añade presentaciones (250 g, 500 g…).</li>
+              <li>Guarda; luego sube fotos y añade los tamaños (250 g, 500 g…).</li>
               <li>
                 Marca <strong>Publicado</strong> cuando esté listo. Para sacarlo de la tienda sin perder nada, desmárcalo.
               </li>
@@ -131,11 +131,11 @@ async function Help() {
 
           <Topic id="stock" title="Precios y stock">
             <ul>
-              <li>Cada presentación tiene su precio. Déjalo vacío si está por confirmar; marca «Precio validado» solo cuando la empresa lo apruebe.</li>
+              <li>Cada tamaño tiene su precio. Déjalo vacío si está por confirmar; marca «Precio validado» solo cuando la empresa lo apruebe.</li>
               <li>
                 Para cambiar el stock usa <strong>Movimiento de stock</strong>: <em>Entrada</em> (llegó producción), <em>Salida / merma</em> (se dañó, regalo) o <em>Ajustar a</em> (después de contar).
               </li>
-              <li>Con stock en 0 la presentación sale como agotada en la web. «Avisar stock bajo en» marca cuándo aparece la alerta en Inicio.</li>
+              <li>Con stock en 0 ese tamaño sale como agotado en la web. «Avisar stock bajo en» marca cuándo aparece la alerta en Inicio.</li>
               <li>
                 «Sin control» significa que no se lleva la cuenta: se vende mientras esté marcada como disponible.
               </li>

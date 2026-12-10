@@ -142,13 +142,13 @@ async function Products({ searchParams }: { searchParams: PageProps<"/admin/prod
                     {p.name}
                   </Link>
                   <span className="block text-[0.85rem] text-ink-soft">
-                    {p.code ?? "sin código"} · {p.sizes} {p.sizes === 1 ? "presentación" : "presentaciones"}
+                    {p.code ?? "sin código"} · {p.sizes} {p.sizes === 1 ? "tamaño" : "tamaños"}
                   </span>
                 </td>
                 <td className="px-3 py-2">{p.category ? catLabel[p.category] : "—"}</td>
                 <td className="tabular px-3 py-2 text-right">{p.fromCents !== null ? soles(p.fromCents) : <span className="text-ink-soft">por confirmar</span>}</td>
                 <td className={`tabular px-3 py-2 text-right ${p.low ? "font-bold text-gourmet" : ""}`}>
-                  {p.stock === null ? <span className="font-normal text-ink-soft">sin control</span> : p.stock}
+                  {p.stock === null ? <span className="font-normal text-ink-soft">no se cuenta</span> : p.stock}
                   {p.low && <span className="block text-[0.8rem] font-normal">stock bajo</span>}
                 </td>
                 <td className="px-3 py-2">{p.published ? "Publicado" : <span className="text-ink-soft">Oculto</span>}</td>
