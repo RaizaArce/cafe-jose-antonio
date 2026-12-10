@@ -156,13 +156,18 @@ async function Home() {
             <p className="text-ink-soft">Todos los productos están completos.</p>
           ) : (
             <ul>
-              {unfinished.map((p) => (
+              {unfinished.slice(0, 5).map((p) => (
                 <li key={p.id} className="rule-b flex flex-wrap justify-between gap-2 py-2">
                   <Link href={`/admin/productos/${p.id}`}>{p.name}</Link>
                   <span className="text-ink-soft">Falta: {p.missing.join(", ").toLowerCase()}</span>
                 </li>
               ))}
             </ul>
+          )}
+          {unfinished.length > 5 && (
+            <Link href="/admin/productos" className="mt-2 inline-block">
+              y {unfinished.length - 5} más → ver productos
+            </Link>
           )}
         </Card>
       </div>
