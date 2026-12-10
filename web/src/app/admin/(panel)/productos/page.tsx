@@ -43,6 +43,20 @@ async function Products({ searchParams }: { searchParams: PageProps<"/admin/prod
         (estado === "bajo" && p.low)),
   );
   const lowCount = all.filter((p) => p.low).length;
+  // 10 per page; the filters stay in the page links.
+  const PER = 10;
+  const pages = Math.max(1, Math.ceil(rows.length / PER));
+  const page = Math.min(pages, Math.max(1, Number(one(sp.pagina)) || 1));
+  const shown = rows.slice((page - 1) * PER, page * PER);
+  const pageHref = (n: number) => {
+    const u = new URLSearchParams();
+    if (q) u.set("q", one(sp.q));
+    if (cat) u.set("categoria", cat);
+    if (estado) u.set("estado", estado);
+    if (n > 1) u.set("pagina", String(n));
+    const qs = u.toString();
+    return `/admin/productos${qs ? `?${qs}` : ""}`;
+  };
 
   return (
     <>
@@ -113,7 +127,7 @@ async function Products({ searchParams }: { searchParams: PageProps<"/admin/prod
             </tr>
           </thead>
           <tbody>
-            {rows.map((p) => (
+            {shown.map((p) => (
               <tr key={p.id} className="rule-b align-middle">
                 <td className="px-3 py-2">
                   {p.image ? (
@@ -150,6 +164,35 @@ async function Products({ searchParams }: { searchParams: PageProps<"/admin/prod
           </tbody>
         </table>
       </div>
+      {pages > 1 && (
+        <nav aria-label="Páginas" className="mt-4 flex flex-wrap items-center justify-between gap-3">
+          <span className="text-ink-soft">
+            {(page - 1) * PER + 1}–{Math.min(page * PER, rows.length)} de {rows.length}
+          </span>
+          <span className="flex flex-wrap gap-2">
+            {page > 1 && (
+              <Link href={pageHref(page - 1)} className="inline-flex min-h-11 items-center border-2 border-ink px-4 no-underline hover:bg-ink hover:text-paper">
+                ← Anterior
+              </Link>
+            )}
+            {Array.from({ length: pages }, (_, i) => i + 1).map((n) => (
+              <Link
+                key={n}
+                href={pageHref(n)}
+                aria-current={n === page ? "page" : undefined}
+                className="inline-grid min-h-11 min-w-11 place-items-center border-2 border-ink/30 no-underline hover:border-ink aria-[current=page]:border-ink aria-[current=page]:bg-ink aria-[current=page]:text-paper"
+              >
+                {n}
+              </Link>
+            ))}
+            {page < pages && (
+              <Link href={pageHref(page + 1)} className="inline-flex min-h-11 items-center border-2 border-ink px-4 no-underline hover:bg-ink hover:text-paper">
+                Siguiente →
+              </Link>
+            )}
+          </span>
+        </nav>
+      )}
     </>
   );
 }

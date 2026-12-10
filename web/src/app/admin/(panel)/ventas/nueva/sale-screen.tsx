@@ -57,8 +57,17 @@ export function SaleScreen({ items }: { items: Sellable[] }) {
   const byId = useMemo(() => new Map(items.map((i) => [i.presentationId, i])), [items]);
   const found = useMemo(() => {
     const t = q.trim().toLowerCase();
-    return items.filter((i) => !t || i.name.toLowerCase().includes(t) || (i.code ?? "").toLowerCase().includes(t) || i.label.toLowerCase().includes(t));
+    const hits = items.filter((i) => !t || i.name.toLowerCase().includes(t) || (i.code ?? "").toLowerCase().includes(t) || i.label.toLowerCase().includes(t));
+    // Sellable first: the ones without price or not available go to the end.
+    const sellable = (i: (typeof items)[number]) => i.priceCents !== null && i.available;
+    return [...hits.filter(sellable), ...hits.filter((i) => !sellable(i))];
   }, [items, q]);
+  // 8 per page, back to the first on each search.
+  const PER = 8;
+  const [page, setPage] = useState(0);
+  const pages = Math.max(1, Math.ceil(found.length / PER));
+  const at = Math.min(page, pages - 1);
+  const shown = found.slice(at * PER, at * PER + PER);
 
   const inCart = (id: string) => lines.filter((l) => l.presentationId === id).reduce((n, l) => n + l.qty, 0);
   const subtotal = lines.reduce((n, l) => n + (byId.get(l.presentationId)?.priceCents ?? 0) * l.qty, 0);
@@ -106,10 +115,10 @@ export function SaleScreen({ items }: { items: Sellable[] }) {
         </h2>
         <label className="mt-2 block">
           <span className="sr-only">Buscar producto</span>
-          <input value={q} onChange={(e) => setQ(e.target.value)} placeholder="Buscar por nombre, código o presentación" className={input} autoFocus />
+          <input value={q} onChange={(e) => { setQ(e.target.value); setPage(0); }} placeholder="Buscar por nombre, código o presentación" className={input} autoFocus />
         </label>
-        <ul className="mt-3 max-h-[34rem] overflow-y-auto">
-          {found.map((i) => {
+        <ul className="mt-3">
+          {shown.map((i) => {
             const left = i.stock === null ? null : i.stock - inCart(i.presentationId);
             const blocked = i.priceCents === null || !i.available || (left !== null && left <= 0);
             return (
@@ -139,6 +148,19 @@ export function SaleScreen({ items }: { items: Sellable[] }) {
           })}
           {found.length === 0 && <li className="py-6 text-center text-ink-soft">Sin resultados.</li>}
         </ul>
+        {pages > 1 && (
+          <nav aria-label="Páginas de productos" className="mt-3 flex items-center justify-between gap-2">
+            <button type="button" onClick={() => setPage(at - 1)} disabled={at === 0} className={btn}>
+              ← Anterior
+            </button>
+            <span className="text-ink-soft">
+              Página {at + 1} de {pages}
+            </span>
+            <button type="button" onClick={() => setPage(at + 1)} disabled={at >= pages - 1} className={btn}>
+              Siguiente →
+            </button>
+          </nav>
+        )}
       </section>
 
       {/* Cart */}
