@@ -52,3 +52,12 @@ npm run superusuario -- ingeniero "ContraseñaNueva123"
 ```
 Crea el usuario o le pone esa clave y el rol de superusuario, y cierra sus sesiones abiertas. Cambiar la clave después en Mi cuenta.
 En la PC de desarrollo (PGlite) detener antes `npm run dev`.
+
+## 5. Producción actual: VPS Hostinger (desde 10/12/2026)
+El cPanel de AQP no ejecuta Node, así que el panel corre en el VPS de Hostinger (el mismo de n8n).
+- **Docker Manager → proyecto `cafe-panel`**, creado con «Componer desde URL» usando `deploy/vps-compose.yaml`: Postgres 17 (`db`) + `app` (node:22), que clona GitHub y compila `main` al arrancar (`deploy/arranque.sh`). HTTPS lo da el Traefik de n8n.
+- **Actualizar el panel:** subir a `main` y pulsar *Más acciones → Reiniciar* en `cafe-panel`. Tarda unos 5 min. Si cambia `deploy/arranque.sh`, primero ejecuta `cd /src && git fetch --depth 1 origin main && git reset --hard origin/main` en la Terminal del contenedor app; si no, se aplica en el reinicio siguiente.
+- **Si falla la compilación,** el panel muestra el registro en vez de la web (`/data/arranque.log`).
+- **«Entorno» de Hostinger no se guarda:** `SESSION_SECRET` se genera en `/data/session_secret`. Para crear o recuperar superusuarios, usa la Terminal del contenedor app: `cd /src/web && node scripts/reset-superusuario.mjs <usuario> "<clave>"`.
+- **Respaldos:** son automáticos cada día después de las 03:00 (hora de Lima) en `/data/respaldos`, y se guardan 14 días (registro en `/data/respaldos.log`). Se descargan desde Ajustes → Respaldos (solo superusuario). Para restaurarlos, sigue la §3.
+- **Borrar datos de prueba:** usa la Terminal del contenedor `db` y `psql -U cafe -d cafe`.
