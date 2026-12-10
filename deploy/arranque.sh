@@ -35,6 +35,11 @@ build() {
 echo "=== arranque $(date) ===" > "$LOG"
 ( build ) >> "$LOG" 2>&1 || serve_log "compilación"
 cd /build/app || serve_log "sin compilación"
+# Session key: from Entorno if set, else generated once and kept in /data.
+if [ -z "$SESSION_SECRET" ]; then
+  [ -s /data/session_secret ] || node -e "process.stdout.write(require('crypto').randomBytes(32).toString('hex'))" > /data/session_secret
+  SESSION_SECRET=$(cat /data/session_secret); export SESSION_SECRET
+fi
 export NODE_ENV=production HOSTNAME=0.0.0.0 PORT=3000
 node server.js >> "$LOG" 2>&1
 serve_log "el servidor se detuvo"
