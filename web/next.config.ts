@@ -22,10 +22,10 @@ const nextConfig: NextConfig = {
   },
   partialPrefetching: true,
   // PGlite loads its WebAssembly and data files from node_modules at runtime.
-  serverExternalPackages: ["@electric-sql/pglite"],
+  serverExternalPackages: ["@electric-sql/pglite", "pg"],
   experimental: {
-    // Payment vouchers are phone screenshots (compressed in the browser first).
-    serverActions: { bodySizeLimit: "6mb" },
+    // Vouchers and product photos (up to 10 phone photos per upload).
+    serverActions: { bodySizeLimit: "40mb" },
   },
   images: {
     // Brand photography ships sharper than the default single 75 quality.

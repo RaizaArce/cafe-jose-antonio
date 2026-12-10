@@ -36,6 +36,9 @@ export const paymentMethodLabel: Record<PaymentMethod, string> = {
   yape: "Yape",
   plin: "Plin",
   tarjeta: "Tarjeta (pasarela)",
+  efectivo: "Efectivo",
+  pos: "Tarjeta (POS en tienda)",
+  transferencia: "Transferencia",
 };
 
 // Next states the staff can move an order to. Payment states are reached

@@ -22,6 +22,9 @@ Web del negocio (Chiclayo). App en `web/`: Next.js 16, Tailwind, Drizzle + PGlit
 | Qué está encendido o apagado (carrito, regalos, carta) | `web/src/lib/features.ts` |
 | Guía para la compañera (PDF) | `docs/guia-companera.pdf` |
 | Preguntas pendientes | `docs/preguntas-ingeniero.md` |
+| API para la IA de WhatsApp | `docs/api-asistente.md` |
+| Despliegue, respaldo, acceso de emergencia | `docs/despliegue.md` |
+| Traspaso para la compañera (qué no romper, cómo empezar) | `docs/traspaso-companera.md` |
 | Alcance oficial | `docs/Especificacion_*.docx` |
 | Catálogo oficial (14 productos) | `docs/catalogo-oficial.md` |
 | Maqueta visual del ingeniero | `docs/maqueta-ingeniero.jpg` |

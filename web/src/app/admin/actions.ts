@@ -4,17 +4,17 @@ import { headers } from "next/headers";
 import { redirect } from "next/navigation";
 import { refresh } from "next/cache";
 import { z } from "zod";
-import { markRead } from "@/lib/messages";
 import { orderStatus } from "@/db/schema";
 import {
   clearLoginFailures,
   endAdminSession,
+  homeFor,
   isAdmin,
   loginBlocked,
-  passwordMatches,
   recordLoginFailure,
   startAdminSession,
 } from "@/lib/admin-auth";
+import { checkLogin } from "@/lib/staff";
 import { addZone, setSetting, updatePresentation, updateProduct, updateZone } from "@/lib/catalog";
 import { features, SHOP_CLOSED } from "@/lib/features";
 import { moveOrder, reviewWalletPayment } from "@/lib/orders";
@@ -25,13 +25,14 @@ export async function login(_prev: FormState, form: FormData): Promise<FormState
   const h = await headers();
   const ip = h.get("x-forwarded-for")?.split(",")[0].trim() || "local";
   if (loginBlocked(ip)) return { error: "Demasiados intentos. Espera unos minutos." };
-  if (!passwordMatches(String(form.get("password") ?? ""))) {
+  const user = await checkLogin(String(form.get("username") ?? ""), String(form.get("password") ?? ""));
+  if (!user) {
     recordLoginFailure(ip);
-    return { error: "Contraseña incorrecta." };
+    return { error: "Usuario o contraseña incorrectos." };
   }
   clearLoginFailures(ip);
-  await startAdminSession();
-  redirect(features.shop ? "/admin" : "/admin/productos");
+  await startAdminSession(user, form.get("remember") === "on");
+  redirect(homeFor(user.role));
 }
 
 export async function logout() {
@@ -139,10 +140,4 @@ export async function saveFreeShipping(_prev: FormState, form: FormData): Promis
   await setSetting("free_shipping_from_cents", String(Math.round(price.data * 100)));
   refresh();
   return { saved: true };
-}
-
-export async function toggleMessageRead(id: string, read: boolean) {
-  await guard();
-  await markRead(id, read);
-  refresh();
 }

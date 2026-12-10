@@ -39,6 +39,12 @@ const provinciaZones: [string, number, string][] = [
 
 export const defaultSettings = {
   free_shipping_from_cents: "15000",
+  // Payment details the WhatsApp assistant gives customers (edited in the panel).
+  pago_titular: "Café & Cacao José Antonio",
+  pago_yape: "949 854 948",
+  pago_plin: "",
+  pago_cuentas: "", // bank accounts, one per line
+  pago_instrucciones: "Envía la captura de tu pago por este chat. Confirmamos en horario de atención.",
 };
 
 export async function seedIfEmpty(db: PgliteDatabase<typeof schema>) {
@@ -98,8 +104,8 @@ const CATALOG_VERSION = "4"; // 4: cleaned, colour-matched cutouts (-v2)
 
 /**
  * Brings the official catalogue (spec v1.0) into the database once per
- * CATALOG_VERSION. Product facts are refreshed; presentations and lots are
- * only added, so prices and availability set in the admin panel survive.
+ * CATALOG_VERSION. Products, presentations and lots are only added, never
+ * overwritten: from Phase 7 the admin panel owns names, photos and texts.
  */
 async function syncCatalog(db: PgliteDatabase<typeof schema>) {
   const { products, productPresentations, lots, settings } = schema;
@@ -130,7 +136,7 @@ async function syncCatalog(db: PgliteDatabase<typeof schema>) {
           options: p.options ?? null,
           ...facts,
         })
-        .onConflictDoUpdate({ target: products.id, set: facts });
+        .onConflictDoNothing({ target: products.id });
 
       await tx
         .insert(productPresentations)

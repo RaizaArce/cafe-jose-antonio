@@ -4,19 +4,28 @@ import Link from "next/link";
 import { logout } from "../actions";
 import { Suspense } from "react";
 import { NavLinks, PanelNav } from "./panel-nav";
+import { canVerify, currentStaff } from "@/lib/admin-auth";
+import { countToVerify } from "@/lib/payments-review";
 
 export const metadata: Metadata = {
   title: "Panel · Café & Cacao José Antonio",
   robots: { index: false },
 };
 
+async function RoleNav() {
+  const me = await currentStaff();
+  if (!me) return <NavLinks />;
+  const verifier = canVerify(me);
+  return <PanelNav role={me.role} verifier={verifier} pending={verifier ? await countToVerify() : 0} />;
+}
+
 // Static chrome only. Each page checks the session itself, inside Suspense.
 export default function PanelLayout({ children }: LayoutProps<"/admin">) {
   return (
     <div className="min-h-dvh bg-paper">
-      <header className="border-b-2 border-ink bg-night text-paper">
+      <header className="border-b-2 border-ink bg-night text-paper print:hidden">
         <div className="mx-auto flex max-w-[80rem] items-center gap-4 px-4 py-2.5 sm:px-8">
-          <Link href="/admin/productos" className="flex items-center gap-3 text-paper no-underline">
+          <Link href="/admin/inicio" className="flex items-center gap-3 text-paper no-underline">
             <span className="relative block h-10 w-10 shrink-0 overflow-hidden border-2 border-paper bg-yellow">
               <Image src="/img/logo-abuelo.svg" alt="" fill unoptimized className="object-cover" />
             </span>
@@ -34,7 +43,7 @@ export default function PanelLayout({ children }: LayoutProps<"/admin">) {
           </div>
         </div>
         <Suspense fallback={<NavLinks />}>
-          <PanelNav />
+          <RoleNav />
         </Suspense>
       </header>
       <main className="mx-auto max-w-[80rem] px-3 pt-6 pb-16 sm:px-8">{children}</main>

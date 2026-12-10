@@ -50,6 +50,15 @@ Una fase a la vez: pruebas, commit, visto bueno y recién la siguiente. El asist
 - [ ] Pruebas (móvil, tablet, escritorio, zoom 200 %), retirar el aviso de prototipo, publicar.
 - [ ] Manual breve, documentación técnica y entrega de accesos.
 
+## Fase 7 — Panel de administración completo (Raiza; frontend lo hace Abril)
+Hosting: cPanel AQP (Node 22 + PostgreSQL); fotos en carpeta del servidor.
+- [x] 7.1 Usuarios (10/12/2026, probado): superusuario (ingeniero) crea usuarios admin/vendedor; quitar Mensajes del panel (tabla se borra cuando Abril quite Contacto).
+- [x] 7.2 Productos (10/12/2026, probado): crear, editar, ocultar, fotos, presentaciones con stock, lotes.
+- [x] 7.3 (10/12/2026, probado) Nueva venta (tienda/WhatsApp/web), pedidos por canal; stock baja al quedar pagado y vuelve si se anula.
+- [x] 7.4 (10/12/2026, probado) Inicio con resumen, historial de stock, manual de uso en el panel.
+
+- [x] 7.5 (10/12/2026, probado) Pagos por verificar + API para la IA de WhatsApp (`docs/api-asistente.md`).
+
 ## En paralelo — Propuesta formal 🟡
 Word con los 7 puntos de la sección 14. Los montos se dejan en blanco para que los definas tú.
 

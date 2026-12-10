@@ -7,6 +7,7 @@ import { getDb, schema } from "@/db";
 import type { Order, OrderEvent, OrderItem, OrderStatus, Payment, PaymentMethod } from "@/db/schema";
 import { freeShippingFromCents, getProduct, getZone, optionLabel, shippingFor } from "@/lib/catalog";
 import { nextStatuses, statusLabel } from "@/lib/order-labels";
+import { returnStockForCancelledOrder, takeStockForPaidOrder } from "@/lib/sales";
 
 // The order domain: every write to orders and payments goes through here, so
 // the web checkout, the admin panel and the sales agent share the same rules.
@@ -79,7 +80,7 @@ export const newOrderSchema = z
 
 export type NewOrder = z.input<typeof newOrderSchema>;
 
-function newCode() {
+export function newCode() {
   // 5 characters without look-alikes (0/O, 1/I): easy to read out on the phone.
   const alphabet = "23456789ABCDEFGHJKLMNPQRSTUVWXYZ";
   const bytes = randomBytes(5);
@@ -305,6 +306,7 @@ async function markPaid(paymentId: string, actor: Actor, message: string, provid
       .where(eq(payments.id, paymentId));
     await tx.update(orders).set({ status: "pagado", paidAt: now, updatedAt: now }).where(eq(orders.id, row.order.id));
     await tx.insert(orderEvents).values({ orderId: row.order.id, actor, message });
+    await takeStockForPaidOrder(tx, row.order.id);
     return true;
   });
 }
@@ -376,6 +378,7 @@ export async function moveOrder(
         ...(to === "enviado" ? { carrier: extra.carrier || null, trackingCode: extra.trackingCode || null } : {}),
       })
       .where(and(eq(orders.id, order.id), eq(orders.status, order.status)));
+    if (to === "cancelado") await returnStockForCancelledOrder(tx, order.id);
     const detail =
       to === "enviado" && extra.trackingCode
         ? ` ${extra.carrier ? `${extra.carrier}, ` : ""}guía ${extra.trackingCode}.`

@@ -36,6 +36,34 @@
       "when": 1796404821341,
       "tag": "0004_cultura_articulos",
       "breakpoints": true
+    },
+    {
+      "idx": 5,
+      "version": "7",
+      "when": 1796912926815,
+      "tag": "0005_usuarios_panel",
+      "breakpoints": true
+    },
+    {
+      "idx": 6,
+      "version": "7",
+      "when": 1796913402112,
+      "tag": "0006_productos_stock_fotos",
+      "breakpoints": true
+    },
+    {
+      "idx": 7,
+      "version": "7",
+      "when": 1796914099282,
+      "tag": "0007_ventas_panel",
+      "breakpoints": true
+    },
+    {
+      "idx": 8,
+      "version": "7",
+      "when": 1796915150184,
+      "tag": "0008_pagos_asistente",
+      "breakpoints": true
     }
   ]
 }

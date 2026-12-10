@@ -1,0 +1,41 @@
+# Despliegue, respaldo y acceso de emergencia
+
+Hosting: cPanel de AQP Host (`cafeycacaojoseantonio.pe`), con Node.js 22, PostgreSQL, SSH y cron. Las claves del hosting **no** van en el repo.
+
+## 1. Base de datos (una vez)
+1. cPanel → **Bases de datos PostgreSQL**: crear la base (ej. `cafeycac_web`) y un usuario con contraseña larga; asignarle todos los privilegios.
+2. `DATABASE_URL=postgresql://USUARIO:CLAVE@localhost:5432/BASE`
+3. Al arrancar, la web crea las tablas (migraciones de `web/drizzle/`) y carga el catálogo inicial. No hay que correr SQL a mano.
+
+## 2. Aplicación
+1. Subir la carpeta `web/` (git o FTP) **fuera** de `public_html`, ej. `~/app`.
+2. Por SSH, en `~/app`: `npm ci` y `npm run build`.
+3. Crear `~/app/.env` (ver `web/.env.example`):
+   - `DATABASE_URL`, `SESSION_SECRET`, `ADMIN_PASSWORD` (solo primer ingreso)
+   - `UPLOADS_DIR=/home/cafeycac/datos/fotos`, `VOUCHERS_DIR=/home/cafeycac/datos/comprobantes` (carpetas fuera de la app, así un nuevo despliegue no las borra)
+   - `AGENT_API_KEY`, `AGENT_WEBHOOK_URL` (cuando la IA de WhatsApp esté lista; `docs/api-asistente.md`)
+   - `NEXT_PUBLIC_SITE_URL=https://cafeycacaojoseantonio.pe`
+4. cPanel → **Setup Node.js App**: versión 22, raíz `app`, URL del dominio, archivo de inicio `server.mjs`, modo producción. Cargar las mismas variables. Reiniciar.
+5. Primer ingreso en `/admin`: usuario a elección (ej. `ingeniero`) + `ADMIN_PASSWORD` → queda como superusuario. **Crear de inmediato un segundo superusuario** (ej. la gerencia).
+
+Actualizar después: subir cambios, `npm ci && npm run build`, reiniciar la app en cPanel. Las migraciones nuevas se aplican solas.
+
+## 3. Respaldo diario
+- Script: `web/scripts/respaldo.sh` → `~/respaldos/AAAA-MM-DD_HHMM/` con `base.dump`, `fotos.tar.gz`, `comprobantes.tar.gz`. Guarda 14 días (`KEEP_DAYS`).
+- cPanel → **Trabajos de cron**, todos los días a las 03:00:
+  `0 3 * * * /bin/bash $HOME/app/scripts/respaldo.sh >> $HOME/respaldos/respaldo.log 2>&1`
+- Revisar `~/respaldos/respaldo.log` la primera semana. **Una vez al mes**, descargar la última carpeta a otro lugar (Drive o la PC): si el servidor se pierde, los respaldos de adentro también.
+
+### Restaurar
+1. Detener la app (Setup Node.js App → Stop).
+2. Base: `pg_restore --clean --if-exists --no-owner -d "$DATABASE_URL" ~/respaldos/<fecha>/base.dump`
+3. Fotos: `tar -xzf ~/respaldos/<fecha>/fotos.tar.gz -C "$UPLOADS_DIR"` (igual con comprobantes y `VOUCHERS_DIR`).
+4. Iniciar la app.
+
+## 4. Acceso de emergencia (superusuario olvidó su clave)
+Por SSH en `~/app` (lee `DATABASE_URL` del `.env`):
+```
+npm run superusuario -- ingeniero "ContraseñaNueva123"
+```
+Crea el usuario o le pone esa clave y el rol de superusuario, y cierra sus sesiones abiertas. Cambiar la clave después en Mi cuenta.
+En la PC de desarrollo (PGlite) detener antes `npm run dev`.

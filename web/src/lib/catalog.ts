@@ -61,7 +61,8 @@ export async function listPublicCatalog(): Promise<PublicProduct[]> {
   return rows.map((p) => {
     const presentations = sizes
       .filter((s) => s.productId === p.id)
-      .map(({ id, label, priceCents, priceValidated, available }) => ({ id, label, priceCents, priceValidated, available }));
+      // Stock 0 = agotado; null = stock not tracked for this size.
+      .map(({ id, label, priceCents, priceValidated, available, stock }) => ({ id, label, priceCents, priceValidated, available: available && (stock === null || stock > 0) }));
     const lot = validLots.find((l) => l.productId === p.id);
     return {
       id: p.id,
