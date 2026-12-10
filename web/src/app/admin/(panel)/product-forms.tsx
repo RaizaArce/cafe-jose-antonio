@@ -137,7 +137,7 @@ export function ProductInfoForm({ product }: { product?: ProductValues }) {
       </label>
       <div className="flex flex-wrap items-center gap-4 sm:col-span-2">
         <button className={primary} disabled={pending}>
-          {product ? "Guardar datos" : "Crear producto"}
+          {product ? "Guardar datos" : "Crear y seguir con fotos →"}
         </button>
         <Status state={state} pending={pending} />
       </div>
