@@ -6,8 +6,8 @@ import { paymentMethodLabel } from "@/lib/order-labels";
 import { getSale } from "@/lib/sales";
 import { AutoPrint } from "./auto-print";
 
-// Printable sale note. ?f=80 (thermal 80 mm, default), 58 (thermal 58 mm) or
-// a4 (sheet). ?copia=preparacion prints the items without prices (kitchen,
+// Printable sale note. ?f= one of FORMATS (thermal rolls 58/80 mm, sheets
+// A5/A4/Carta). ?copia=preparacion prints the items without prices (kitchen,
 // packing). It is NOT a tax receipt: the boleta/factura is issued apart.
 
 export const metadata = { title: "Nota de venta", robots: { index: false } };
@@ -23,13 +23,22 @@ export default function TicketPage(props: PageProps<"/admin/ticket/[code]">) {
 const soles = (c: number) => `S/ ${(c / 100).toFixed(2)}`;
 const fmt = new Intl.DateTimeFormat("es-PE", { dateStyle: "short", timeStyle: "short", timeZone: "America/Lima" });
 const CHANNEL: Record<string, string> = { tienda: "Tienda", whatsapp: "WhatsApp", web: "Web", agente: "WhatsApp" };
-const WIDTH = { "80": "72mm", "58": "48mm", a4: "180mm" } as const;
+// Common sizes in Peru: thermal rolls of 58 and 80 mm; A4, A5 and Carta sheets.
+const FORMATS = {
+  "80": { label: "Ticketera 80 mm", page: "80mm auto", margin: "3mm 4mm", width: "72mm", font: "12px", sheet: false },
+  "58": { label: "Ticketera 58 mm", page: "58mm auto", margin: "2mm 3mm", width: "48mm", font: "10.5px", sheet: false },
+  a5: { label: "Hoja A5", page: "A5", margin: "10mm", width: "120mm", font: "12px", sheet: true },
+  a4: { label: "Hoja A4", page: "A4", margin: "15mm", width: "170mm", font: "13px", sheet: true },
+  carta: { label: "Hoja Carta", page: "letter", margin: "15mm", width: "176mm", font: "13px", sheet: true },
+} as const;
+type Format = keyof typeof FORMATS;
 
 async function Ticket({ params, searchParams }: PageProps<"/admin/ticket/[code]">) {
   await requireStaff();
   const { code } = await params;
   const sp = await searchParams;
-  const f = (sp.f === "58" || sp.f === "a4" ? sp.f : "80") as keyof typeof WIDTH;
+  const f: Format = typeof sp.f === "string" && sp.f in FORMATS ? (sp.f as Format) : "80";
+  const F = FORMATS[f];
   const prep = sp.copia === "preparacion";
   const s = await getSale(code);
   if (!s) notFound();
@@ -37,17 +46,16 @@ async function Ticket({ params, searchParams }: PageProps<"/admin/ticket/[code]"
   const pay = s.payments.find((p) => p.status === "aprobado");
   const paid = ["pagado", "preparando", "enviado", "listo_recojo", "entregado"].includes(s.status);
   const state = s.status === "cancelado" ? "ANULADA" : paid ? "PAGADO" : "PENDIENTE DE PAGO";
-  const a4 = f === "a4";
   const small = f === "58";
   const ig = business.instagram.replace(/^https?:\/\/(www\.)?instagram\.com\//, "@").replace(/\/$/, "");
 
   return (
     <>
       <style>{`
-        @page { size: ${a4 ? "A4" : `${f}mm auto`}; margin: ${a4 ? "15mm" : "3mm 4mm"}; }
+        @page { size: ${F.page}; margin: ${F.margin}; }
         html, body { background: #fff !important; }
-        .tk { width: ${WIDTH[f]}; margin: 0 auto; color: #000; font-family: ui-monospace, "Cascadia Mono", Consolas, monospace;
-              font-size: ${small ? "10.5px" : a4 ? "13px" : "12px"}; line-height: 1.35; }
+        .tk { width: ${F.width}; margin: 0 auto; color: #000; font-family: ui-monospace, "Cascadia Mono", Consolas, monospace;
+              font-size: ${F.font}; line-height: 1.35; }
         .tk .sep { border-top: 1px dashed #000; margin: 6px 0; }
         .tk .row { display: flex; justify-content: space-between; gap: 8px; }
         .tk .c { text-align: center; }
@@ -135,7 +143,7 @@ async function Ticket({ params, searchParams }: PageProps<"/admin/ticket/[code]"
         <div className="c" style={{ fontStyle: "italic" }}>{business.slogan}</div>
         <div className="c">{ig}</div>
       </main>
-      <AutoPrint />
+      <AutoPrint format={f} options={Object.entries(FORMATS).map(([value, o]) => ({ value, label: o.label }))} />
     </>
   );
 }

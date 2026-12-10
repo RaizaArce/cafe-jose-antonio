@@ -86,10 +86,7 @@ export function PrintButton({ code }: { code: string }) {
   return (
     <span className="flex flex-wrap gap-3 print:hidden">
       <button type="button" onClick={() => open("")} className={btn}>
-        Imprimir ticket
-      </button>
-      <button type="button" onClick={() => open("?f=a4")} className={btn}>
-        Imprimir A4
+        Imprimir nota
       </button>
       <button type="button" onClick={() => open("?copia=preparacion")} className={btn}>
         Orden de preparación
