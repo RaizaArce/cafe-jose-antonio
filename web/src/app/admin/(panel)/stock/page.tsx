@@ -3,6 +3,7 @@ import { Suspense } from "react";
 import { requireAdmin } from "@/lib/admin-auth";
 import { limaDate, limaDayStart } from "@/lib/lima-date";
 import { stockHistory } from "@/lib/sales";
+import { Thumb } from "../thumb";
 
 export default function StockPage(props: PageProps<"/admin/stock">) {
   return (
@@ -78,7 +79,8 @@ async function Stock({ searchParams }: { searchParams: PageProps<"/admin/stock">
               <tr key={m.id} className="rule-b">
                 <td className="tabular px-3 py-2">{fmt.format(m.createdAt)}</td>
                 <td className="px-3 py-2">
-                  <Link href={`/admin/productos/${m.productId}#presentaciones`}>
+                  <Link href={`/admin/productos/${m.productId}#presentaciones`} className="flex items-center gap-3">
+                    <Thumb src={m.image} size="h-9 w-9" />
                     {m.name} · {m.label}
                   </Link>
                 </td>

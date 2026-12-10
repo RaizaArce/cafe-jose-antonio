@@ -279,7 +279,12 @@ export async function getSale(code: string) {
     .where(eq(orders.code, code.toUpperCase()));
   if (!o) return null;
   const [items, pays, events] = await Promise.all([
-    db.select().from(orderItems).where(eq(orderItems.orderId, o.order.id)),
+    db
+      .select({ item: orderItems, image: products.image })
+      .from(orderItems)
+      .leftJoin(products, eq(products.id, orderItems.productId))
+      .where(eq(orderItems.orderId, o.order.id))
+      .then((r) => r.map((x) => ({ ...x.item, image: x.image }))),
     db.select().from(payments).where(eq(payments.orderId, o.order.id)).orderBy(asc(payments.createdAt)),
     db.select().from(orderEvents).where(eq(orderEvents.orderId, o.order.id)).orderBy(asc(orderEvents.createdAt)),
   ]);
@@ -306,7 +311,7 @@ export async function dashboard(from: Date) {
       .orderBy(asc(orders.createdAt))
       .limit(20),
     db
-      .select({ productId: products.id, name: products.name, label: productPresentations.label, stock: productPresentations.stock, lowStockAt: productPresentations.lowStockAt })
+      .select({ productId: products.id, name: products.name, image: products.image, label: productPresentations.label, stock: productPresentations.stock, lowStockAt: productPresentations.lowStockAt })
       .from(productPresentations)
       .innerJoin(products, eq(products.id, productPresentations.productId))
       .where(sql`${productPresentations.stock} is not null and ${productPresentations.stock} <= ${productPresentations.lowStockAt}`)
@@ -333,6 +338,7 @@ export async function stockHistory(f: { from: Date; to: Date; reason?: string; q
       orderCode: orders.code,
       productId: products.id,
       name: products.name,
+      image: products.image,
       label: productPresentations.label,
       by: staffUsers.name,
     })

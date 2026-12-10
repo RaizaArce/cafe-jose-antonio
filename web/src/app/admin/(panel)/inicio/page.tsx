@@ -5,6 +5,7 @@ import { countToVerify } from "@/lib/payments-review";
 import { limaDate, limaDayStart } from "@/lib/lima-date";
 import { listAdminProducts } from "@/lib/products-admin";
 import { dashboard } from "@/lib/sales";
+import { Thumb } from "../thumb";
 
 export default function HomePage() {
   return (
@@ -134,13 +135,15 @@ async function Home() {
           ) : (
             <ul>
               {day.low.map((s) => (
-                <li key={`${s.productId}-${s.label}`} className="rule-b flex justify-between gap-2 py-2">
+                <li key={`${s.productId}-${s.label}`} className="rule-b flex items-center justify-between gap-2 py-2">
                   {isAdmin ? (
-                    <Link href={`/admin/productos/${s.productId}#presentaciones`}>
+                    <Link href={`/admin/productos/${s.productId}#presentaciones`} className="flex items-center gap-3">
+                      <Thumb src={s.image} />
                       {s.name} · {s.label}
                     </Link>
                   ) : (
-                    <span>
+                    <span className="flex items-center gap-3">
+                      <Thumb src={s.image} />
                       {s.name} · {s.label}
                     </span>
                   )}
@@ -157,8 +160,11 @@ async function Home() {
           ) : (
             <ul>
               {unfinished.slice(0, 5).map((p) => (
-                <li key={p.id} className="rule-b flex flex-wrap justify-between gap-2 py-2">
-                  <Link href={`/admin/productos/${p.id}`}>{p.name}</Link>
+                <li key={p.id} className="rule-b flex flex-wrap items-center justify-between gap-2 py-2">
+                  <Link href={`/admin/productos/${p.id}`} className="flex items-center gap-3">
+                    <Thumb src={p.image} />
+                    {p.name}
+                  </Link>
                   <span className="text-ink-soft">Falta: {p.missing.join(", ").toLowerCase()}</span>
                 </li>
               ))}
@@ -230,8 +236,9 @@ function SellerHome({ name, toVerify, pending, low, sold }: { name: string; toVe
           ) : (
             <ul>
               {low.map((s) => (
-                <li key={`${s.productId}-${s.label}`} className="rule-b flex justify-between gap-2 py-2">
-                  <span>
+                <li key={`${s.productId}-${s.label}`} className="rule-b flex items-center justify-between gap-2 py-2">
+                  <span className="flex items-center gap-3">
+                    <Thumb src={s.image} />
                     {s.name} · {s.label}
                   </span>
                   <span className={`tabular font-bold ${s.stock === 0 ? "text-gourmet" : ""}`}>{s.stock === 0 ? "agotado" : `quedan ${s.stock}`}</span>

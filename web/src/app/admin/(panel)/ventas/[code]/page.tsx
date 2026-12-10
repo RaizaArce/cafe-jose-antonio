@@ -5,6 +5,7 @@ import { Suspense } from "react";
 import { ADMIN_ROLES, requireStaff } from "@/lib/admin-auth";
 import { paymentMethodLabel, statusLabel } from "@/lib/order-labels";
 import { getSale } from "@/lib/sales";
+import { Thumb } from "../../thumb";
 import { DeliverButton, PayForm, PrintButton, VoidForm } from "../sale-forms";
 
 export default function SalePage(props: PageProps<"/admin/ventas/[code]">) {
@@ -77,9 +78,14 @@ async function Sale({ params, searchParams }: PageProps<"/admin/ventas/[code]">)
             {s.items.map((it) => (
               <tr key={it.id} className="rule-b">
                 <td className="py-1">
-                  {it.name}
-                  {it.presentation && ` · ${it.presentation}`}
-                  {it.option && <span className="text-ink-soft"> · {it.option}</span>}
+                  <span className="flex items-center gap-3">
+                    <Thumb src={it.image} size="h-9 w-9" />
+                    <span>
+                      {it.name}
+                      {it.presentation && ` · ${it.presentation}`}
+                      {it.option && <span className="text-ink-soft"> · {it.option}</span>}
+                    </span>
+                  </span>
                 </td>
                 <td className="tabular py-1 text-right">{it.qty}</td>
                 <td className="tabular py-1 text-right">{soles(it.unitPriceCents)}</td>
