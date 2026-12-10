@@ -8,3 +8,6 @@ respaldos/**/data/
 .env*
 !.env.example
 
+
+# Claves para los manuales: nunca al repo
+CREDENCIALES-PRIVADO.md

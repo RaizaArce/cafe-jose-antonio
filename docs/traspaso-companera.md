@@ -1,6 +1,6 @@
 # Guía de traspaso: qué se hizo y cómo seguir
 
-**Fecha:** 10/12/2026
+**Fecha:** 10/12/2026 (actualizada con la publicación del panel)
 **De:** Raiza (panel de administración)
 **Para:** quien sigue con el **diseño de la web pública** y la **IA de WhatsApp**.
 
@@ -19,7 +19,7 @@ Esta guía está pensada para alguien que **no vio nada** de lo que se hizo en e
 8. Lo que sí puedes cambiar (diseño)
 9. Reglas del negocio que aplican también al diseño
 10. La IA de WhatsApp: cómo conectarla
-11. Hosting y subdominio del panel
+11. Hosting: el panel ya está en línea
 12. Cómo trabajar en equipo con git
 13. Problemas comunes y soluciones
 14. Pendientes
@@ -344,18 +344,26 @@ Ejemplo del paso 2:
 
 ---
 
-## 11. Hosting y subdominio del panel
-Esto lo hace el ingeniero al publicar. Lo cuento para que lo sepas.
-- Hosting: cPanel de AQP Host, dominio `cafeycacaojoseantonio.pe`.
-- Guía completa: **`docs/despliegue.md`**. Incluye la base PostgreSQL, las variables, `server.mjs`, el respaldo diario y el comando de emergencia `npm run superusuario`.
-- **El panel tendrá su propia dirección:** `https://panel.cafeycacaojoseantonio.pe`. Se activa con la variable `PANEL_HOST`.
-  - Quien entre a `cafeycacaojoseantonio.pe/admin` será enviado ahí.
-  - En `panel.` no se ve la tienda.
-  - En tu PC no aplica: sigues entrando por `localhost:3000/admin`.
-- **Se puede instalar como app:**
-  - Android: Chrome → ⋮ → Instalar aplicación.
-  - iPhone: Safari → Compartir → Agregar a pantalla de inicio.
-  - PC: el ícono de instalar en la barra de direcciones.
+## 11. Hosting: el panel ya está en línea
+**Actualizado el 10/12/2026.** El panel ya está publicado y funcionando:
+**https://panel.cafeycacaojoseantonio.pe**
+- **Dónde corre:** en el VPS de Hostinger (el mismo de n8n), no en el cPanel de AQP, porque el cPanel no puede ejecutar Node. Está en *Docker Manager → proyecto `cafe-panel`*: una base PostgreSQL y la app. La app descarga este repositorio de GitHub y lo compila sola al arrancar.
+- **Cómo llega un cambio al panel en línea:** se sube a `main` en GitHub y alguien pulsa *Más acciones → Reiniciar* en `cafe-panel`. Tarda unos 5 minutos. Si subes algo que rompe la compilación, el panel en línea muestra el error en vez de la web, así que **compila en tu PC (`npm run build`) antes de subir.**
+- **La web principal** (`cafeycacaojoseantonio.pe`) sigue siendo la página antigua de AQP. Tu tienda (`/tienda`) usa **la misma base de datos** que el panel: lo que se cargue en el panel (productos, fotos, precios, «Publicado») aparecerá solo en la tienda cuando se publique tu parte en ese mismo servidor.
+- **Respaldos:** se hacen solos cada día y el superusuario los descarga desde *Ajustes → Respaldos*.
+- **Usuarios en línea:** `raiza` y `joseantonio` (superusuarios). Las claves no van en git; pídeselas a Raiza.
+- Los detalles técnicos están en **`docs/despliegue.md` §5**.
+- **Se puede instalar como app** en Android, iPhone y PC (lo explica *Ayuda → Usarlo en el celular*).
+
+### Cambios del panel del 10/12/2026 (para que no te sorprendan)
+- **Menú en 5 grupos:** Inicio · Vender · Productos · Ajustes · Ayuda, con un submenú debajo (`web/src/app/admin/(panel)/panel-nav.tsx`).
+- **Inicio según el rol:** el vendedor ve botones grandes; el jefe ve el resumen y «Productos sin terminar».
+- **Caja «Qué le falta»** en cada producto: descripción, foto, tamaño con precio y publicado (`web/src/lib/product-checklist.ts`).
+- **Textos:** el panel dice «tamaño» en vez de «presentación». En la base de datos siguen llamándose `presentations`; no cambies los nombres en el código.
+- **Páginas** en la lista de Productos (10 por página) y en Nueva venta (8 por página).
+- **Miniaturas** de producto en todas las listas, y **vista previa** al subir fotos.
+- **Ticket de venta** nuevo en `/admin/ticket/[código]`: ticketera de 58 u 80 mm, A5, A4 o Carta, más una «Orden de preparación» sin precios.
+- **Ayuda** reescrita en guías paso a paso.
 
 ---
 
@@ -405,7 +413,9 @@ Esto lo hace el ingeniero al publicar. Lo cuento para que lo sepas.
 | Quitar la página de **Contacto** (`web/src/app/contacto/` completa) y sus enlaces del menú y del pie de página | Tú |
 | Después de quitar Contacto, borrar la tabla `messages` con una migración | Raiza (avísale cuando lo quites) |
 | Conectar la IA de WhatsApp (sección 10) | Tú (o quien haga la IA) |
-| Publicar en el cPanel, crear 2 superusuarios y programar el respaldo | Ingeniero (con `docs/despliegue.md`) |
+| ~~Publicar el panel, crear 2 superusuarios y programar el respaldo~~ Hecho el 10/12/2026 en el VPS | Raiza |
+| Publicar tu tienda en el dominio principal (mismo servidor y misma base) cuando termines | Tú + Raiza |
+| Manual detallado para el ingeniero y los dueños | Raiza (al final) |
 | Más adelante, en el panel: artículos de Cultura editables, exportar a Excel, datos del negocio editables | Raiza |
 
 ---
