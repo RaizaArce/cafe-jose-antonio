@@ -1,156 +1,429 @@
-# Traspaso: lo que se hizo en el panel (Fase 7) y cómo seguir
+# Guía de traspaso: qué se hizo y cómo seguir
 
-Fecha: 10/12/2026. Este documento es para quien siga con **el diseño de la web pública** y con **la IA de WhatsApp**. Explica qué se hizo, qué no se debe romper y por dónde empezar.
+**Fecha:** 10/12/2026
+**De:** Raiza (panel de administración)
+**Para:** quien sigue con el **diseño de la web pública** y la **IA de WhatsApp**.
 
----
-
-## 1. Resumen en 30 segundos
-- El **panel `/admin`** quedó completo: usuarios con roles, productos con fotos, stock, ventas en tienda, pagos por verificar, configuración y ayuda.
-- La web ya funciona con **PostgreSQL** (para el hosting cPanel) y sigue usando **PGlite** en la PC si no hay `DATABASE_URL`.
-- Hay una **API para la IA de WhatsApp** (`/api/agente/...`). La IA vende y recibe capturas de pago, pero **una persona aprueba cada pago** en el panel.
-- **No se tocó el diseño público**, salvo una regla: un producto con stock 0 aparece como agotado.
+Esta guía está pensada para alguien que **no vio nada** de lo que se hizo en el panel. Léela completa una vez antes de tocar el código. Si algo no queda claro, pregunta antes de cambiarlo.
 
 ---
 
-## 2. Cómo levantar el proyecto
+## Índice
+1. Qué es el proyecto
+2. Qué se hizo (resumen)
+3. Antes de empezar: actualizar tu PC paso a paso
+4. Cómo está organizado el código
+5. El panel de administración, pantalla por pantalla
+6. Cómo funcionan el stock, las ventas y los pagos
+7. Lo que NO debes romper
+8. Lo que sí puedes cambiar (diseño)
+9. Reglas del negocio que aplican también al diseño
+10. La IA de WhatsApp: cómo conectarla
+11. Hosting y subdominio del panel
+12. Cómo trabajar en equipo con git
+13. Problemas comunes y soluciones
+14. Pendientes
+15. Documentos de referencia
+
+---
+
+## 1. Qué es el proyecto
+- Es la web de **Café y Cacao José Antonio** (Agroindustrias José Antonio, Chiclayo).
+- Tiene dos partes:
+  - **La web pública:** inicio, historia, tienda, cultura del café, etc. La ve cualquier cliente.
+  - **El panel de administración (`/admin`):** solo para el personal (ingeniero, administradores y vendedores).
+- **Tecnología:**
+
+  | Pieza | Para qué |
+  |---|---|
+  | **Next.js 16** (App Router) | El framework de la web. Ojo: la versión 16 tiene reglas nuevas; ver `web/AGENTS.md`. |
+  | **Tailwind CSS** | Los estilos. |
+  | **Drizzle ORM** | Habla con la base de datos. |
+  | **PGlite** | La base de datos en tu PC. Es PostgreSQL dentro de un archivo, sin instalar nada. |
+  | **PostgreSQL** | La base de datos en el hosting (cPanel). |
+  | **sharp** | Convierte las fotos que se suben desde el panel. |
+
+- Todo el código está en la carpeta **`web/`**. La documentación está en **`docs/`** y en los `.md` de la raíz.
+
+---
+
+## 2. Qué se hizo (resumen)
+Pedido del ingeniero: que el panel estuviera completo para que el negocio funcione **sin depender de nosotras**.
+
+| Parte | Qué se hizo |
+|---|---|
+| **Usuarios** | Cada persona tiene su usuario y contraseña. Hay 3 roles (superusuario, administrador, vendedor), opción "Recordarme" y botón "Ver" contraseña. |
+| **Productos** | Crear y editar productos, fotos, presentaciones (250 g, 500 g…), precios y lotes desde el panel, sin tocar el código. |
+| **Stock** | Inventario por presentación con historial de movimientos. Baja solo al vender. |
+| **Ventas** | Registrar ventas en tienda o por WhatsApp, con nota de venta imprimible. |
+| **Inicio y Ayuda** | Resumen del día y un manual dentro del panel según el rol. |
+| **Pagos por verificar** | La IA de WhatsApp sube capturas de Yape, Plin o transferencia, y una persona aprueba o rechaza. |
+| **API para la IA** | Direcciones (`/api/agente/...`) para que la IA consulte el catálogo, cree pedidos y envíe comprobantes. |
+| **Hosting** | La web puede usar PostgreSQL, tiene respaldo diario, comando de emergencia, subdominio `panel.` y se puede instalar como app. |
+| **Se quitó** | La sección **Mensajes** del panel, porque la página de Contacto se va a quitar. |
+
+**No se cambió el diseño de la web pública.** Lo único que cambió para los clientes es que un producto con stock 0 aparece como agotado.
+
+---
+
+## 3. Antes de empezar: actualizar tu PC paso a paso
+Haz esto **antes** de tocar cualquier archivo. Todos los comandos se escriben en la terminal (PowerShell o la de VS Code).
+
+### Paso 1 — Guardar lo que tengas sin subir
+Si hiciste cambios que aún no subiste:
+```
+git status
+```
+Si aparecen archivos modificados, guárdalos aparte:
+```
+git stash
+```
+(Al final los recuperas con `git stash pop`.)
+
+### Paso 2 — Traer lo último de GitHub
+```
+git checkout main
+git pull
+```
+Deberías ver el commit **"Panel en subdominio (PANEL_HOST) e instalable como app"** (o uno más nuevo) con `git log --oneline -3`.
+
+### Paso 3 — Instalar las dependencias nuevas
+Se agregaron paquetes nuevos, entre ellos `pg`, el conector de PostgreSQL.
 ```
 cd web
 npm install
+```
+
+### Paso 4 — Revisar tu archivo `web/.env.local`
+Este archivo guarda las claves de tu PC. **Nunca se sube a git.**
+- Si no lo tienes, copia `web/.env.example` y renómbralo a `.env.local`.
+- Compáralo con `web/.env.example` y agrega lo que falte:
+
+| Variable | Qué poner en tu PC |
+|---|---|
+| `ADMIN_PASSWORD` | Una clave que inventes tú (mínimo 8 caracteres). Solo sirve para el **primer** ingreso. |
+| `SESSION_SECRET` | Un texto largo al azar. Genéralo con el comando de abajo. |
+| `PAYMENT_WEBHOOK_SECRET` | Otro texto al azar (mismo comando). |
+| `AGENT_API_KEY` | Otro texto al azar. Es la clave que usará tu n8n para hablar con la web. |
+| `AGENT_WEBHOOK_URL` | Vacío, o la URL del Webhook de tu n8n cuando lo tengas. |
+| `DATABASE_URL`, `UPLOADS_DIR`, `VOUCHERS_DIR`, `PANEL_HOST` | **Déjalas vacías** en tu PC. Son para el hosting. |
+
+Comando para generar un texto al azar (córrelo una vez por cada clave):
+```
+node -e "console.log(require('crypto').randomBytes(32).toString('hex'))"
+```
+
+### Paso 5 — Arrancar la web
+```
 npm run dev
 ```
-- Copia `web/.env.example` a `web/.env.local` y llena las variables. Las claves **nunca** van al repo.
-- **Primer ingreso a `/admin/ingresar`:** si todavía no hay usuarios, escribe cualquier usuario y la contraseña `ADMIN_PASSWORD`. Ese usuario queda como superusuario.
-- **Después de un `git pull` que traiga migraciones nuevas:** reinicia `npm run dev`. La base se guarda en memoria y las migraciones solo se aplican al arrancar.
+Abre `http://localhost:3000`. Al arrancar, la base de datos se actualiza sola: se crean las tablas nuevas (usuarios, stock, fotos…). **No hay que correr nada a mano.**
+
+### Paso 6 — Crear tu usuario del panel
+1. Entra a `http://localhost:3000/admin`. Te va a mandar a la pantalla de inicio de sesión.
+2. Escribe:
+   - **Usuario:** el que quieras, en minúsculas y sin espacios (por ejemplo `dayyma`).
+   - **Contraseña:** la que pusiste en `ADMIN_PASSWORD`.
+3. Como tu base todavía no tiene usuarios, ese usuario queda como **superusuario de tu PC**. Desde ese momento `ADMIN_PASSWORD` ya no se usa para entrar: entras con tu usuario.
+4. Recomendado:
+   - Ve a **Mi cuenta** y cambia la contraseña por una definitiva.
+   - Marca **Recordarme** al entrar, para no escribir la clave cada vez (dura 30 días).
+
+**Importante:** cada PC tiene **su propia base de datos**. Los usuarios, ventas y productos de prueba de Raiza **no existen** en tu PC, ni los tuyos en la de ella. Es normal. En el hosting habrá una sola base, compartida por todos.
+
+### Paso 7 — Recorrer el panel
+Entra a cada pantalla del menú (ver sección 5) para conocerlo. Si quieres ver cómo lo ve un vendedor, ve a **Usuarios**, crea uno con rol "Vendedor" y entra con él en una ventana de incógnito.
+
+### Paso 8 — Recuperar tus cambios (si hiciste `git stash`)
+```
+git stash pop
+```
+Si aparecen conflictos, **no los resuelvas a ciegas**: avisa a Raiza.
 
 ---
 
-## 2.1 Antes de empezar: traer lo último y entrar al panel (paso a paso)
-1. **Guarda tu trabajo** si tienes cambios sin subir: `git stash` (luego los recuperas con `git stash pop`).
-2. **Trae lo último:**
-   ```
-   git checkout main
-   git pull
-   ```
-3. **Instala lo nuevo** (ahora se usan `pg` y `sharp`):
-   ```
-   cd web
-   npm install
-   ```
-4. **Revisa tu `web/.env.local`.** Compáralo con `web/.env.example` y agrega las líneas que te falten:
-   - `ADMIN_PASSWORD=` → una clave tuya, que inventas tú (mínimo 8 caracteres).
-   - `SESSION_SECRET=` → si no la tienes, genera una con `node -e "console.log(require('crypto').randomBytes(32).toString('hex'))"`.
-   - `AGENT_API_KEY=` → genera otra igual. Es la que usará tu n8n.
-   - `DATABASE_URL`, `UPLOADS_DIR`, `VOUCHERS_DIR`, `AGENT_WEBHOOK_URL` → déjalas **vacías** en tu PC.
-5. **Arranca:** `npm run dev`. Al iniciar se aplican solas las migraciones nuevas de la base. Tus productos de prueba se mantienen.
-6. **Crea tu superusuario.** Entra a `http://localhost:3000/admin/ingresar`:
-   - Usuario: el que quieras (por ejemplo, tu nombre en minúsculas).
-   - Contraseña: la de `ADMIN_PASSWORD`.
-
-   Como tu base todavía no tiene usuarios, ese queda como **superusuario de tu PC**. Desde ese momento `ADMIN_PASSWORD` ya no se usa para entrar.
-7. **Prueba el panel:** marca "Recordarme" para no volver a escribir la clave. Si quieres probar el rol vendedor, crea uno en **Usuarios**.
-8. **Si olvidas la clave:** detén `npm run dev` y ejecuta `npm run superusuario -- tuusuario "ClaveNueva123"`.
-
-**Cada PC tiene su propia base**: los usuarios de Raiza no existen en la tuya, ni los tuyos en la de ella. En el hosting habrá una sola base y el ingeniero le creará a cada una su usuario. Las claves **nunca** se escriben en el repo.
-
-## 3. Reglas del proyecto (vienen de `CLAUDE.md`, siguen vigentes)
-- Manda la especificación v1.0 del ingeniero (`docs/Especificacion_*.docx`).
-- No publicar precios, orígenes ni puntajes sin validar. El puntaje es por lote, no de la marca.
-- No nombrar productores, asociaciones ni cooperativas.
-- Toda imagen o video histórico hecho con IA lleva el rótulo "recreación histórica". No alterar el rostro del abuelo.
-- El diseño debe verse proporcional a cualquier tamaño y zoom. El video de historia nunca se reproduce solo.
-- Trabajar una fase a la vez, con pruebas y visto bueno antes de pasar a la siguiente.
+## 4. Cómo está organizado el código
+```
+web/
+├─ src/
+│  ├─ app/                    ← páginas (cada carpeta = una dirección)
+│  │  ├─ page.tsx             ← INICIO de la web pública (tú)
+│  │  ├─ tienda/, historia/, cultura/ …   ← web pública (tú)
+│  │  ├─ contacto/            ← se va a quitar (ver sección 14)
+│  │  ├─ admin/               ← PANEL (Raiza) — no tocar
+│  │  ├─ api/agente/          ← API para la IA de WhatsApp — no tocar
+│  │  └─ media/               ← sirve las fotos subidas desde el panel
+│  ├─ components/             ← piezas visuales de la web pública (tú)
+│  ├─ data/site.ts            ← textos de la web (tú)
+│  ├─ data/catalogo.ts        ← catálogo inicial de 14 productos
+│  ├─ db/                     ← base de datos — no tocar
+│  ├─ lib/                    ← lógica (stock, ventas, pagos…) — no tocar
+│  └─ proxy.ts                ← reglas de acceso por dirección — no tocar
+├─ drizzle/                   ← migraciones de la base — no tocar
+├─ public/img/                ← imágenes de la web pública (tú)
+├─ public/panel/              ← íconos de la app del panel — no tocar
+├─ scripts/                   ← respaldo y emergencia (hosting)
+└─ server.mjs                 ← arranque en el cPanel
+```
 
 ---
 
-## 4. Lo que NO hay que romper (importante para el diseño)
+## 5. El panel de administración, pantalla por pantalla
+**Dirección:** `localhost:3000/admin` en tu PC. En producción será `panel.cafeycacaojoseantonio.pe` (ver sección 11).
 
-| No tocar sin avisar | Por qué |
-|---|---|
-| `web/src/db/schema.ts` y la carpeta `web/drizzle/` | Son la estructura de la base. Si cambias el esquema, genera una migración nueva con `npx drizzle-kit generate --name algo`. **Nunca** edites una migración vieja. |
-| `web/src/lib/catalog.ts` | Ahí está la regla de qué se puede comprar: `disponible` **y** (stock sin control **o** stock > 0). La tienda y la IA dependen de ella. |
-| `web/src/lib/orders.ts`, `sales.ts`, `payments-review.ts` | Bajan y devuelven el stock al pagar o anular. Si se rompen, el inventario sale mal. |
-| `web/src/db/seed.ts` | Solo crea los productos que todavía no existen (`onConflictDoNothing`). **No** debe volver a sobrescribir lo que se editó en el panel. Si cambias `web/src/data/catalogo.ts`, solo afecta a productos nuevos. |
-| `web/src/proxy.ts` | Protege `/admin`, las rutas de la tienda apagada y el subdominio `panel.` (`PANEL_HOST`). Corre en **todas** las rutas: no le agregues lógica pesada. |
-| `public/panel/` y `src/app/admin/manifest.webmanifest` | Íconos y manifiesto para instalar el panel como app. No usar para la web pública. |
-| `web/src/app/admin/**`, `web/src/app/api/agente/**` | Son el panel y la API. |
-| Imágenes de productos | Ahora pueden venir del panel: se guardan en `UPLOADS_DIR` y se sirven en `/media/<archivo>.webp`. En `products.image` puede haber una ruta de `/media/...` o una de `/public`. El diseño debe aceptar las dos. |
+### Roles
 
-### Lo que sí se puede cambiar libremente
-- Todas las páginas públicas: `web/src/app/page.tsx` (inicio), `tienda`, `historia`, `cultura`, etc., sus componentes y los estilos (`globals.css`, Tailwind).
-- Los textos de `web/src/data/site.ts`.
-- **Contacto:** se va a quitar. Cuando se quite la página `web/src/app/contacto/` (incluido `actions.ts`), avisa: en ese momento se borra la tabla `messages` con una migración. El panel ya no tiene la sección Mensajes.
+| Rol | Quién | Qué puede hacer |
+|---|---|---|
+| **Superusuario** | El ingeniero (se recomiendan 2) | Todo, incluido crear usuarios. |
+| **Administrador** | Gerencia o encargados | Todo menos administrar usuarios. |
+| **Vendedor** | Personal de tienda | Vender, ver ventas y stock. Puede verificar pagos si se le da el permiso "Verifica pagos". |
 
-### Cosas que el diseño debe respetar con los datos nuevos
-- **Producto agotado** (stock 0): debe mostrarse como no disponible, sin botón de comprar.
-- **Precio no validado** (`priceValidated = false`): mostrar "precio referencial".
-- **Lote validado:** el puntaje SCA solo se muestra si el lote está marcado como validado en el panel.
-- **Fotos:** el panel convierte cada foto a WebP de 1600 px de ancho. La primera foto es la principal.
-- Antes de subir cambios, revisa que todo se vea bien a 375 px de ancho y con zoom.
-
----
-
-## 5. Qué tiene el panel (para conocerlo)
+### Pantallas
 
 | Pantalla | Quién la ve | Qué hace |
 |---|---|---|
-| Inicio | todos | Ventas del día y del mes, stock bajo, pagos por verificar |
-| Nueva venta | todos | Venta en tienda o por WhatsApp; baja el stock al pagar |
-| Ventas | todos | Lista con filtros y totales, y nota de venta imprimible |
-| Pagos | super, admin y vendedores con el permiso "Verifica pagos" | Capturas enviadas por la IA; aprobar o rechazar |
-| Productos | super y admin | Crear y editar productos, fotos, presentaciones, precios y lotes |
-| Stock | super y admin | Entradas, salidas, ajustes e historial |
-| Configuración | super y admin | Datos de pago (Yape, Plin, cuentas) y estado de la conexión con la IA |
-| Usuarios | super | Crear trabajadores, cambiar roles y claves, desactivar |
-| Mi cuenta / Ayuda | todos | Cambiar la propia clave; manual según el rol |
-
-- **Roles:** `super` (el ingeniero) puede todo; `admin` maneja el negocio; `vendedor` vende.
-- **Stock:** `null` significa que no se controla el stock de ese producto; `0` significa agotado. Baja cuando el pedido queda **pagado** y vuelve si se **anula**.
-
----
-
-## 6. La IA de WhatsApp: cómo conectarla
-**El contrato completo está en `docs/api-asistente.md`. Léelo primero.** Lo esencial:
-
-1. **Clave de acceso:** genera una con
-   `node -e "console.log(require('crypto').randomBytes(32).toString('hex'))"`
-   Ponla en `AGENT_API_KEY` (en el `.env` del servidor) y en n8n. Cada llamada lleva la cabecera `Authorization: Bearer <clave>`.
-2. **El flujo de una venta:**
-   - `GET /api/agente/catalogo` → productos, precios, stock y datos de pago.
-   - `POST /api/agente/pedidos` → crea el pedido y devuelve un código `JA-XXXXX`, que la IA debe guardar en la conversación.
-   - El cliente manda la captura → `POST /api/agente/pedidos/{codigo}/comprobante` (imagen más lo que la IA leyó: monto, número de operación, destinatario, fecha).
-   - La IA le dice al cliente **"lo estamos verificando"**, nunca "pagado".
-   - Una persona aprueba o rechaza en `/admin/pagos`.
-   - La web avisa a la IA con un POST a `AGENT_WEBHOOK_URL` (por ejemplo, un Webhook de n8n). Los eventos son `pago_aprobado`, `pago_rechazado` (con motivo) y `pedido_anulado`.
-3. **Verificar los avisos:** cada aviso trae la cabecera `X-Firma` = HMAC-SHA256 del cuerpo, calculado con la misma clave. Si la firma no coincide, el aviso se ignora.
-4. **Si el cliente desiste:** `POST /api/agente/pedidos/{codigo}/anular`. Solo funciona si el pedido todavía no está pagado.
-5. **Reglas para la IA:**
-   - Solo usar precios que vengan del catálogo.
-   - Si el precio es `null` o el producto está agotado, ofrecer otra opción o pasar la conversación a una persona.
-   - Si `precioValidado` es `false`, decir "precio referencial".
-   - No nombrar productores ni cooperativas.
-
-### Probar en tu PC
-- Pon `AGENT_API_KEY=` (cualquier clave de 32 o más caracteres) en `web/.env.local` y reinicia `npm run dev`.
-- Para que la web pueda enviarle avisos a tu n8n, pon `AGENT_WEBHOOK_URL=https://tu-n8n/webhook/...`.
-- Haz las llamadas con Postman o n8n a `http://localhost:3000/api/agente/...` y revisa el resultado en `/admin/pagos`.
+| **Inicio** | Todos | Ventas de hoy y del mes, productos con stock bajo y aviso de pagos por verificar. |
+| **Nueva venta** | Todos | Pantalla de caja: eliges productos, cantidad, molienda, canal (tienda o WhatsApp), método de pago (efectivo, Yape, Plin, POS, transferencia) y descuento. |
+| **Ventas** | Todos | Lista con filtros por fecha, canal y estado, con totales. Cada venta tiene una nota imprimible. Se puede marcar como pagada, entregada o anularla (anular solo administradores). |
+| **Pagos** | Super, admin y vendedores con permiso | Capturas que mandó la IA de WhatsApp, con revisiones automáticas. Botones **Aprobar** y **Rechazar**. El número amarillo del menú son los pagos pendientes. |
+| **Productos** | Super y admin | Lista con filtros. Crear un producto, editar nombre, descripción, categoría, fotos (varias, la primera es la principal), presentaciones con precio, si el precio está validado, publicarlo u ocultarlo, y lotes (con puntaje solo si está validado). Borrar solo se puede si el producto no tiene ventas, y hay que escribir "BORRAR". |
+| **Stock** | Super y admin | Registrar entradas (llegó mercadería), salidas (merma) y ajustes (conteo), y ver el historial de quién hizo qué y cuándo. |
+| **Envíos** | Super y admin | Solo aparece si la tienda online está encendida (`web/src/lib/features.ts`). |
+| **Configuración** | Super y admin | Datos de pago que da la IA (titular, Yape, Plin, cuentas, instrucciones) y estado de la conexión con la IA. |
+| **Usuarios** | Solo super | Crear usuarios, cambiar rol, dar el permiso "Verifica pagos", cambiar clave y desactivar. No deja quitar al último superusuario. |
+| **Mi cuenta** | Todos | Cambiar la propia contraseña. |
+| **Ayuda** | Todos | Manual paso a paso según el rol. |
 
 ---
 
-## 7. Hosting (lo hace el ingeniero, para que lo sepas)
-- Todo está explicado en `docs/despliegue.md`: base PostgreSQL en el cPanel, `server.mjs`, variables de entorno, respaldo diario (`scripts/respaldo.sh`) y el comando de emergencia `npm run superusuario`.
-- Variables nuevas (ver `web/.env.example`): `DATABASE_URL`, `UPLOADS_DIR`, `VOUCHERS_DIR`, `AGENT_API_KEY`, `AGENT_WEBHOOK_URL`.
+## 6. Cómo funcionan el stock, las ventas y los pagos
+Esto es lo más delicado. Entiéndelo antes de tocar cualquier cosa que muestre productos.
+
+### Stock
+- Cada **presentación** (por ejemplo, Gourmet 250 g) tiene su propio stock.
+- **Stock vacío (`null`)** = no se controla: siempre se puede vender.
+- **Stock `0`** = **agotado**: la tienda no deja comprarlo y la IA lo ve como agotado.
+- Cuando el stock llega al número de "stock bajo" (3 por defecto), aparece un aviso en Inicio.
+- Cada cambio queda en el historial (tabla `stock_movements`).
+
+### Cuándo baja y cuándo vuelve el stock
+| Momento | Qué pasa con el stock |
+|---|---|
+| Se crea un pedido (web, tienda o IA) **sin pagar** | Nada. |
+| El pedido queda **pagado** (en caja, en el panel o al aprobar una captura) | **Baja.** |
+| Se **anula** un pedido que ya estaba pagado | **Vuelve.** |
+| No alcanza el stock | El sistema **no deja** pagar ni aprobar, y avisa. |
+
+### Estados de un pedido
+`pendiente de pago` → `pago en revisión` (solo los de la IA) → `pagado` → `entregado`. En cualquier momento puede pasar a `anulado`.
+
+### Canales de venta
+- **Web:** la tienda online, si está encendida.
+- **Tienda:** venta presencial.
+- **WhatsApp:** venta registrada a mano por un vendedor.
+- **WhatsApp (IA):** pedido creado por la IA.
 
 ---
 
-## 8. Cómo trabajar juntas sin pisarnos
-- Trabaja en tu propia rama (`git checkout -b diseno-inicio`) y abre un Pull Request. No subas directo a `main`.
-- Antes de abrir el PR, corre `npm run lint` y `npm run build`.
-- Si necesitas un dato nuevo en la base (un campo, una tabla), avisa primero, porque afecta al panel.
-- No subas al repo `.env.local`, la carpeta `.data/`, fotos de clientes ni claves.
-- Al terminar algo, anótalo en `ESTADO.md` con la fecha.
+## 7. Lo que NO debes romper
 
-## 9. Pendientes conocidos
-- Quitar Contacto (diseño) → luego borrar la tabla `messages` (panel).
-- Conectar la IA de WhatsApp (sección 6).
-- Mejoras de diseño de la página de inicio: las que se conversaron con el ingeniero.
-- Para más adelante, en el panel: artículos de Cultura editables, exportar a Excel, datos del negocio editables.
+| Archivo o carpeta | Por qué no tocarlo |
+|---|---|
+| `web/src/db/schema.ts` y `web/drizzle/` | Son la estructura de la base. Si necesitas un campo nuevo, **avisa primero**. Nunca edites ni borres una migración que ya existe. |
+| `web/src/db/seed.ts` | Crea los productos iniciales **solo si no existen**. Ya no sobrescribe lo que se edita en el panel. Si cambias `web/src/data/catalogo.ts`, solo afecta a productos **nuevos**. Para cambiar un producto que ya existe, se hace en el panel. |
+| `web/src/lib/catalog.ts` | Decide si un producto se puede comprar: **disponible y (sin control de stock o stock > 0)**. La tienda y la IA dependen de esto. |
+| `web/src/lib/orders.ts`, `sales.ts`, `payments-review.ts`, `products-admin.ts`, `staff.ts`, `admin-auth.ts`, `agent.ts`, `media.ts`, `vouchers.ts` | Lógica de stock, ventas, pagos, usuarios y archivos. Si se rompen, el inventario y los pagos salen mal. |
+| `web/src/proxy.ts` | Protege `/admin`, maneja el subdominio del panel y apaga las secciones desactivadas. Corre en **todas** las direcciones: no le agregues cosas. |
+| `web/src/app/admin/**` | Todo el panel. |
+| `web/src/app/api/agente/**` | La API de la IA. Si quieres cambiar cómo responde, avisa primero, porque se rompe el contrato con n8n. |
+| `web/src/app/media/` | Entrega las fotos subidas desde el panel. |
+| `public/panel/` | Íconos de la app del panel. |
+| `web/next.config.ts` | Tiene el límite de 40 MB para subir fotos y la configuración de `pg` y PGlite. |
+
+**Si algo de esto te estorba para el diseño, avisa y lo vemos juntas.** No lo cambies "para probar".
+
+---
+
+## 8. Lo que sí puedes cambiar (diseño)
+- Todas las páginas públicas: `web/src/app/page.tsx` (inicio), `tienda/`, `historia/`, `cultura/`, etc.
+- `web/src/components/`, los estilos (`web/src/app/globals.css`) y las clases de Tailwind.
+- Los textos de `web/src/data/site.ts`.
+- Las imágenes de `web/public/img/`. No borres las que usa el catálogo sin revisar `catalogo.ts`.
+- Quitar la página de Contacto (ver sección 14).
+
+### Cómo leer productos en el diseño
+- **Usa las funciones de `web/src/lib/catalog.ts`.** No leas `data/catalogo.ts` directamente: los productos editados en el panel están en la **base**, no en ese archivo.
+- **Fotos:** `product.image` puede ser una ruta de `/img/...` (las originales) o de `/media/....webp` (subidas desde el panel). El diseño debe funcionar con las dos. Las del panel miden 1600 px de ancho, en WebP.
+- **Agotado o no disponible:** muéstralo como no disponible y sin botón de compra.
+- **Precio no validado** (`priceValidated = false`): pon la etiqueta "precio referencial".
+- **Precio `null`:** "precio por confirmar". No inventes un precio.
+- **Lote:** el puntaje SCA solo se muestra si el lote está validado.
+
+---
+
+## 9. Reglas del negocio que aplican también al diseño
+(Vienen de `CLAUDE.md` y de la especificación del ingeniero.)
+1. Manda la **especificación v1.0** del ingeniero (`docs/Especificacion_Web_Agroindustrias_Jose_Antonio_v1.docx`) y su maqueta (`docs/maqueta-ingeniero.jpg`).
+2. **No publicar precios, orígenes ni puntajes sin validar.** El puntaje es **por lote**, no de la marca.
+3. **No nombrar productores, asociaciones ni cooperativas.**
+4. Toda imagen o video histórico hecho con IA lleva el rótulo **"recreación histórica"**.
+5. **No alterar el rostro del abuelo** (logo y fotos).
+6. El diseño debe verse **proporcional a cualquier tamaño y zoom**, sin desbordes. Prueba siempre a 375 px de ancho (celular) y con zoom de 200 %.
+7. El **video de historia nunca se reproduce solo.**
+8. Las fotos libres llevan crédito (`docs/creditos-fotos.md`).
+9. **Una fase a la vez:** pruebas y visto bueno antes de pasar a la siguiente.
+
+---
+
+## 10. La IA de WhatsApp: cómo conectarla
+**El contrato técnico completo está en `docs/api-asistente.md`. Léelo entero.** Aquí va la explicación paso a paso.
+
+### Idea general
+```
+Cliente ─WhatsApp─► IA (n8n) ─API─► Web ◄─ Persona en el panel (/admin/pagos)
+                       ▲                         │
+                       └──── aviso (webhook) ◄───┘
+```
+- **La IA:** atiende, consulta el catálogo, crea el pedido, da los datos de pago, recibe la captura y la sube a la web.
+- **La persona:** revisa la captura y la cuenta de Yape o del banco, y aprueba o rechaza.
+- **La web:** le avisa a la IA el resultado, y la IA le responde al cliente.
+
+**La IA nunca confirma un pago por su cuenta.** Una captura se puede falsificar; el abono en la cuenta no.
+
+### Paso 1 — La clave
+- Genera una clave con el comando de la sección 3 y ponla en `AGENT_API_KEY` de tu `.env.local`. Reinicia `npm run dev`.
+- En n8n, cada nodo HTTP Request lleva la cabecera:
+  `Authorization: Bearer <la misma clave>`
+- Sin la clave, la web responde `401`.
+
+### Paso 2 — Las llamadas, en orden
+
+| # | Cuándo | Llamada | Qué devuelve |
+|---|---|---|---|
+| 1 | El cliente pregunta qué hay o cuánto cuesta | `GET /api/agente/catalogo` | Productos, presentaciones con `id`, precio, stock y **datos de pago** |
+| 2 | El cliente decide comprar | `POST /api/agente/pedidos` (JSON) | Código del pedido `JA-XXXXX` y total. **Guarda el código en la conversación.** |
+| 3 | El cliente manda la captura | `POST /api/agente/pedidos/{codigo}/comprobante` (form-data con la imagen y lo que leyó la IA) | `pago_en_revision` |
+| 4 | Para saber cómo va | `GET /api/agente/pedidos/{codigo}` | Estado y motivo de rechazo, si lo hay |
+| 5 | El cliente se arrepiente (sin pagar) | `POST /api/agente/pedidos/{codigo}/anular` | `anulado` |
+
+Ejemplo del paso 2:
+```json
+{ "cliente": { "nombre": "Ana Pérez", "celular": "987654321" },
+  "items": [ { "presentacionId": "<id del catálogo>", "cantidad": 2, "molienda": "molido" } ],
+  "nota": "Recoge el sábado" }
+```
+- Si el producto tiene **moliendas**, hay que mandar `molienda` (`grano` o `molido`). Si falta, la web responde `422` con un mensaje claro que la IA puede repetirle al cliente.
+- En el paso 3, los campos `monto`, `operacion`, `destinatario`, `fecha` y `banco` son opcionales, pero mientras más lea la IA, mejor revisa el panel (compara el monto, detecta números de operación repetidos y pagos a otra cuenta).
+
+### Paso 3 — Recibir los avisos de la web
+1. En n8n crea un nodo **Webhook** (POST) y copia su URL en `AGENT_WEBHOOK_URL`. Reinicia `npm run dev`.
+2. La web manda un JSON como este:
+   ```json
+   { "evento": "pago_aprobado", "codigo": "JA-ABCDE", "fecha": "..." }
+   ```
+   Los eventos son:
+   - `pago_aprobado`: confirmar al cliente.
+   - `pago_rechazado`: trae `motivo`; explicárselo al cliente y pedirle otra captura.
+   - `pedido_anulado`: trae `motivo`.
+3. **Seguridad:** cada aviso trae la cabecera `X-Firma`. Es el HMAC-SHA256 (en hex) del cuerpo, calculado con `AGENT_API_KEY`. En n8n, compruébala con un nodo Crypto (HMAC, SHA256, hex). Si no coincide, ignora el aviso.
+4. Si un aviso no llega, la IA puede consultar el estado (llamada 4).
+
+### Qué debe decir y qué no la IA
+- ✅ "Recibimos tu comprobante, lo estamos verificando y te confirmamos."
+- ❌ "Tu pago está confirmado" (antes del aviso `pago_aprobado`).
+- Los precios salen **solo** del catálogo. Si `precio` es `null`: "precio por confirmar". Si `precioValidado` es `false`: "precio referencial".
+- Si el producto está agotado: ofrecer otra presentación o pasar la conversación a una persona.
+- No nombrar productores ni cooperativas. No dar puntajes que no vengan del catálogo.
+
+### Cómo probar en tu PC
+1. Con `npm run dev` corriendo, llama desde Postman o n8n a `http://localhost:3000/api/agente/catalogo` con la cabecera de la clave.
+2. Crea un pedido, sube una imagen cualquiera como comprobante y revisa `http://localhost:3000/admin/pagos`. Ahí debe aparecer, con las revisiones automáticas.
+3. Aprueba el pago y revisa que llegue el aviso a tu Webhook de n8n.
+4. Si tu n8n está en internet y la web en tu PC, n8n no puede llamar a `localhost`. Para probar desde fuera usa un túnel (por ejemplo ngrok), o prueba con n8n instalado en tu PC.
+
+---
+
+## 11. Hosting y subdominio del panel
+Esto lo hace el ingeniero al publicar. Lo cuento para que lo sepas.
+- Hosting: cPanel de AQP Host, dominio `cafeycacaojoseantonio.pe`.
+- Guía completa: **`docs/despliegue.md`**. Incluye la base PostgreSQL, las variables, `server.mjs`, el respaldo diario y el comando de emergencia `npm run superusuario`.
+- **El panel tendrá su propia dirección:** `https://panel.cafeycacaojoseantonio.pe`. Se activa con la variable `PANEL_HOST`.
+  - Quien entre a `cafeycacaojoseantonio.pe/admin` será enviado ahí.
+  - En `panel.` no se ve la tienda.
+  - En tu PC no aplica: sigues entrando por `localhost:3000/admin`.
+- **Se puede instalar como app:**
+  - Android: Chrome → ⋮ → Instalar aplicación.
+  - iPhone: Safari → Compartir → Agregar a pantalla de inicio.
+  - PC: el ícono de instalar en la barra de direcciones.
+
+---
+
+## 12. Cómo trabajar en equipo con git
+1. **Nunca trabajes directo en `main`.** Crea una rama para cada tarea:
+   ```
+   git checkout main
+   git pull
+   git checkout -b diseno-inicio
+   ```
+2. Haz commits pequeños, con mensajes claros en español: `git add .` y luego `git commit -m "Inicio: nueva sección de productos"`.
+3. Antes de subir, revisa que no haya errores:
+   ```
+   cd web
+   npm run lint
+   npm run build
+   ```
+4. Sube tu rama con `git push -u origin diseno-inicio` y abre un **Pull Request** en GitHub para que Raiza lo revise.
+5. **Nunca subas:** `.env.local`, la carpeta `web/.data/` (tu base, fotos y comprobantes de prueba), claves, contraseñas ni fotos de clientes. El `.gitignore` ya los excluye; no lo cambies.
+6. Al terminar algo importante, agrega una línea con la fecha en `ESTADO.md`.
+7. Antes de empezar cada día, haz `git pull` en `main` para traer lo último.
+
+---
+
+## 13. Problemas comunes y soluciones
+
+| Problema | Solución |
+|---|---|
+| Error de que falta una columna o tabla | Detén `npm run dev` (Ctrl + C) y vuelve a arrancarlo. Las migraciones se aplican al iniciar. |
+| `Cannot find module 'pg'` (o de otro paquete) | Corre `npm install` dentro de `web/`. |
+| "Usuario o contraseña incorrectos" en el primer ingreso | Revisa que `ADMIN_PASSWORD` esté en `web/.env.local` y reinicia `npm run dev`. Si ya creaste un usuario antes, entra con ese. |
+| Olvidé mi contraseña | Detén `npm run dev` y, en `web/`, corre `npm run superusuario -- tuusuario "ClaveNueva123"`. |
+| La base dice que está ocupada o bloqueada | Solo puede haber un `npm run dev` abierto. Cierra las otras terminales. |
+| Quiero empezar con la base limpia | Detén la web y borra la carpeta `web/.data/pglite`. Al arrancar se crea de nuevo, con los 14 productos. Se pierden tus usuarios y ventas de prueba. |
+| Cambié `data/catalogo.ts` y no se ve el cambio | El seed ya no sobrescribe. Edita el producto en el panel, o borra la base local (fila anterior). |
+| La API responde 401 | Falta la cabecera `Authorization: Bearer …` o la clave no coincide con `AGENT_API_KEY`. Reinicia después de cambiar `.env.local`. |
+| El aviso a n8n no llega | Revisa `AGENT_WEBHOOK_URL` y que n8n pueda recibir desde tu PC. Mientras tanto, consulta el estado con la llamada 4. |
+| Conflictos en `git pull` | No borres nada a ciegas: avisa a Raiza. |
+
+---
+
+## 14. Pendientes
+
+| Pendiente | Quién |
+|---|---|
+| Mejorar el diseño de la página de inicio y de las pantallas principales (lo conversado con el ingeniero y su maqueta) | Tú |
+| Quitar la página de **Contacto** (`web/src/app/contacto/` completa) y sus enlaces del menú y del pie de página | Tú |
+| Después de quitar Contacto, borrar la tabla `messages` con una migración | Raiza (avísale cuando lo quites) |
+| Conectar la IA de WhatsApp (sección 10) | Tú (o quien haga la IA) |
+| Publicar en el cPanel, crear 2 superusuarios y programar el respaldo | Ingeniero (con `docs/despliegue.md`) |
+| Más adelante, en el panel: artículos de Cultura editables, exportar a Excel, datos del negocio editables | Raiza |
+
+---
+
+## 15. Documentos de referencia
+
+| Tema | Archivo |
+|---|---|
+| Reglas generales y tabla de documentos | `CLAUDE.md` |
+| Estado actual y siguiente paso | `ESTADO.md` |
+| Fases del trabajo | `PLAN.md` |
+| Decisiones tomadas | `DECISIONES.md` |
+| Errores ya resueltos | `ERRORES.md` |
+| API de la IA (contrato técnico) | `docs/api-asistente.md` |
+| Despliegue, respaldo y emergencia | `docs/despliegue.md` |
+| Especificación del ingeniero | `docs/Especificacion_*.docx` |
+| Maqueta del ingeniero | `docs/maqueta-ingeniero.jpg` |
+| Catálogo oficial | `docs/catalogo-oficial.md` |
+| Sistema visual (colores, tipografía) | `DESIGN.md` |
+| Qué está encendido o apagado (tienda, regalos) | `web/src/lib/features.ts` |
+| Reglas de Next 16 | `web/AGENTS.md` |
