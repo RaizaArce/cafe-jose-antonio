@@ -3,6 +3,7 @@ import { Suspense } from "react";
 import { canVerify, requireStaff } from "@/lib/admin-auth";
 import { countToVerify } from "@/lib/payments-review";
 import { limaDate, limaDayStart } from "@/lib/lima-date";
+import { listAdminProducts } from "@/lib/products-admin";
 import { dashboard } from "@/lib/sales";
 
 export default function HomePage() {
@@ -36,6 +37,9 @@ async function Home() {
   const m = sum(month.byChannel);
   const isAdmin = me.role !== "vendedor";
   const toVerify = canVerify(me) ? await countToVerify() : 0;
+  const unfinished = isAdmin ? (await listAdminProducts()).filter((p) => p.missing.length) : [];
+
+  if (!isAdmin) return <SellerHome name={me.name} toVerify={toVerify} pending={day.pending} low={day.low} sold={d} />;
 
   return (
     <>
@@ -140,6 +144,91 @@ async function Home() {
                       {s.name} · {s.label}
                     </span>
                   )}
+                  <span className={`tabular font-bold ${s.stock === 0 ? "text-gourmet" : ""}`}>{s.stock === 0 ? "agotado" : `quedan ${s.stock}`}</span>
+                </li>
+              ))}
+            </ul>
+          )}
+        </Card>
+
+        <Card title="Productos sin terminar">
+          {unfinished.length === 0 ? (
+            <p className="text-ink-soft">Todos los productos están completos.</p>
+          ) : (
+            <ul>
+              {unfinished.map((p) => (
+                <li key={p.id} className="rule-b flex flex-wrap justify-between gap-2 py-2">
+                  <Link href={`/admin/productos/${p.id}`}>{p.name}</Link>
+                  <span className="text-ink-soft">Falta: {p.missing.join(", ").toLowerCase()}</span>
+                </li>
+              ))}
+            </ul>
+          )}
+        </Card>
+      </div>
+    </>
+  );
+}
+
+type Pending = Awaited<ReturnType<typeof dashboard>>["pending"];
+type Low = Awaited<ReturnType<typeof dashboard>>["low"];
+
+/** Seller view: big buttons for the daily tasks, nothing to configure. */
+function SellerHome({ name, toVerify, pending, low, sold }: { name: string; toVerify: number; pending: Pending; low: Low; sold: { cents: number; n: number } }) {
+  const tile =
+    "flex min-h-24 flex-col justify-center border-2 border-ink px-5 py-4 no-underline hover:bg-ink hover:text-paper";
+  return (
+    <>
+      <h1 className="font-display text-[2.4rem] font-bold leading-none">Hola, {name.split(" ")[0]}</h1>
+      <p className="mt-2 text-ink-soft">
+        Hoy llevas {sold.n} {sold.n === 1 ? "venta pagada" : "ventas pagadas"} ({soles(sold.cents)}).
+      </p>
+
+      <div className="mt-5 grid gap-3 sm:grid-cols-2 lg:grid-cols-3">
+        <Link href="/admin/ventas/nueva" className={`${tile} bg-ink text-paper hover:bg-roast`}>
+          <span className="font-display text-[1.4rem] font-bold">+ Nueva venta</span>
+          <span className="text-paper/80">Registrar una venta en tienda o por WhatsApp</span>
+        </Link>
+        <Link href="/admin/ventas" className={tile}>
+          <span className="font-display text-[1.4rem] font-bold">Ventas</span>
+          <span>Ver, cobrar o anular ventas</span>
+        </Link>
+        {toVerify > 0 && (
+          <Link href="/admin/pagos" className={`${tile} border-yellow bg-paper-deep`}>
+            <span className="font-display text-[1.4rem] font-bold">Pagos por verificar · {toVerify}</span>
+            <span>Revisar comprobantes de WhatsApp</span>
+          </Link>
+        )}
+      </div>
+
+      <div className="mt-5 grid gap-5 lg:grid-cols-2">
+        <Card title="Esperando pago">
+          {pending.length === 0 ? (
+            <p className="text-ink-soft">Nada pendiente.</p>
+          ) : (
+            <ul>
+              {pending.map((p) => (
+                <li key={p.code} className="rule-b flex flex-wrap justify-between gap-2 py-2">
+                  <Link href={`/admin/ventas/${p.code}`} className="tabular font-medium">
+                    {p.code}
+                  </Link>
+                  <span className="min-w-0 flex-1 text-ink-soft">{p.customerName}</span>
+                  <span className="tabular">{soles(p.totalCents)}</span>
+                </li>
+              ))}
+            </ul>
+          )}
+        </Card>
+        <Card title="Por agotarse">
+          {low.length === 0 ? (
+            <p className="text-ink-soft">Todo con stock suficiente.</p>
+          ) : (
+            <ul>
+              {low.map((s) => (
+                <li key={`${s.productId}-${s.label}`} className="rule-b flex justify-between gap-2 py-2">
+                  <span>
+                    {s.name} · {s.label}
+                  </span>
                   <span className={`tabular font-bold ${s.stock === 0 ? "text-gourmet" : ""}`}>{s.stock === 0 ? "agotado" : `quedan ${s.stock}`}</span>
                 </li>
               ))}

@@ -1,4 +1,5 @@
 import "server-only";
+import { productChecklist } from "./product-checklist";
 
 import { and, asc, count, desc, eq, inArray, max, ne, sql } from "drizzle-orm";
 import { getDb, schema } from "@/db";
@@ -33,9 +34,10 @@ export function slugify(text: string) {
 
 export async function listAdminProducts() {
   const db = await getDb();
-  const [rows, sizes] = await Promise.all([
+  const [rows, sizes, photos] = await Promise.all([
     db.select().from(products).orderBy(asc(products.sortOrder), asc(products.name)),
     db.select().from(productPresentations).orderBy(asc(productPresentations.sortOrder)),
+    db.select({ productId: productImages.productId }).from(productImages),
   ]);
   return rows.map((p) => {
     const own = sizes.filter((s) => s.productId === p.id);
@@ -47,6 +49,9 @@ export async function listAdminProducts() {
       stock: tracked.length ? tracked.reduce((n, s) => n + (s.stock ?? 0), 0) : null,
       low: own.some((s) => s.stock !== null && s.stock <= s.lowStockAt),
       fromCents: prices.length ? Math.min(...prices) : null,
+      missing: productChecklist(p, own, photos.filter((f) => f.productId === p.id).length)
+        .filter((c) => !c.done)
+        .map((c) => c.label),
     };
   });
 }

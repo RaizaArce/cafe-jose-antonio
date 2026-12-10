@@ -2,6 +2,7 @@ import Link from "next/link";
 import { notFound } from "next/navigation";
 import { Suspense } from "react";
 import { requireAdmin } from "@/lib/admin-auth";
+import { productChecklist } from "@/lib/product-checklist";
 import { getAdminProduct, recentMovements, type StockReason } from "@/lib/products-admin";
 import { DeleteProductForm, LotRow, NewLotForm, NewSizeForm, PhotoManager, ProductInfoForm, SizeRow } from "../../product-forms";
 
@@ -44,6 +45,8 @@ async function Product({ params, searchParams }: PageProps<"/admin/productos/[id
   const created = (await searchParams).nuevo;
   const moves = await recentMovements(sizes.map((s) => s.id));
   const sizeLabel = Object.fromEntries(sizes.map((s) => [s.id, s.label]));
+  const checklist = productChecklist(p, sizes, photos.length);
+  const left = checklist.filter((c) => !c.done).length;
 
   return (
     <>
@@ -65,6 +68,22 @@ async function Product({ params, searchParams }: PageProps<"/admin/productos/[id
           Producto creado. Ahora sube sus fotos y añade sus presentaciones. Márcalo como «Publicado» cuando esté listo.
         </p>
       )}
+      <section aria-label="Qué le falta" className={`mt-4 border-l-4 px-4 py-3 ${left ? "border-yellow bg-paper-deep" : "border-ink bg-paper-deep"}`}>
+        <p className="font-medium">{left ? `Le falta${left === 1 ? "" : "n"} ${left} paso${left === 1 ? "" : "s"} para estar completo:` : "Completo: ya se ve en la tienda."}</p>
+        <ul className="mt-2 flex flex-wrap gap-x-6 gap-y-1">
+          {checklist.map((c) => (
+            <li key={c.label}>
+              {c.done ? (
+                <span className="text-ink-soft">✅ {c.label}</span>
+              ) : (
+                <a href={c.href} className="font-medium">
+                  ⬜ {c.label}
+                </a>
+              )}
+            </li>
+          ))}
+        </ul>
+      </section>
       <nav aria-label="Secciones" className="mt-4 flex flex-wrap gap-x-5 gap-y-1 text-[0.95rem]">
         <a href="#datos">Datos</a>
         <a href="#fotos">Fotos ({photos.length})</a>
