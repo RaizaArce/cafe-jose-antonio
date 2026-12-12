@@ -21,7 +21,7 @@ const categories: { id: ProductCategory; label: string; Icon: typeof IconCup }[]
 
 export default function TiendaPage({ searchParams }: PageProps<"/tienda">) {
   return (
-    <PageShell title="Tienda" subtitle="Café, cacao y chocolates de alta calidad" image="/img/stock/taza-cafe-granos.jpg" imagePosition="50% 45%">
+    <PageShell compactFooter title="Tienda" subtitle="Café, cacao y chocolates de alta calidad" image="/img/stock/taza-cafe-granos.jpg" imagePosition="50% 45%">
       <div className="v1-wrap pb-[clamp(4rem,3rem+5vw,8rem)] pt-10 sm:pt-12">
         <Suspense fallback={<p className="py-10 text-cafe-3">Cargando productos…</p>}>
           <Catalog searchParams={searchParams} />

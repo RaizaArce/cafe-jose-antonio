@@ -20,6 +20,7 @@ const timeline = [
 export default function HistoriaPage() {
   return (
     <PageShell
+      compactFooter
       title="Nuestra Historia"
       highlight="Historia"
       subtitle="Un legado familiar que sigue vivo"

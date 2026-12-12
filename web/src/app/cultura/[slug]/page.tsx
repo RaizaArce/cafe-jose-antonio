@@ -25,7 +25,7 @@ export default function ArticlePage({ params }: PageProps<"/cultura/[slug]">) {
           <Article params={params} />
         </Suspense>
       </main>
-      <V1Footer />
+      <V1Footer compact />
     </div>
   );
 }
