@@ -51,3 +51,4 @@
 - 11/12/2026 · Pie: sin el aviso «Prototipo»; en Historia, Tienda y Cultura (y sus páginas internas) el pie solo lleva los enlaces, sin logo, redes ni mapa (`compactFooter`).
 - 11/12/2026 · Chat de /asistente hecho: `/api/chat` → n8n → Claude, con el catálogo y los artículos en cada mensaje. Probado de punta a punta con un n8n temporal y un Claude simulado; falta probarlo con Claude real. Guía: `docs/asistente-web.md`; flujo: `n8n/asistente-web.json`. Variables nuevas: CHAT_WEBHOOK_URL y CHAT_WEBHOOK_KEY. Siguiente: IA de WhatsApp con `docs/api-asistente.md`.
 - 11/12/2026 · Para Raiza: en una base nueva, los 3 cafés y 4 minitabletas quedan sin categoría y con el nombre antiguo («Café 0» en la tienda), porque `seedIfEmpty` los crea antes que `syncCatalog`. Revisar si pasa en el panel en línea.
+- 12/12/2026 · Rama `quitar-contacto` lista para revisar. Resumen, pruebas y pendientes: `docs/cambios-web-publica.md`.
