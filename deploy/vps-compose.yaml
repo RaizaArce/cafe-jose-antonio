@@ -38,7 +38,7 @@ services:
     labels:
       - traefik.enable=true
       - traefik.docker.network=n8n_default
-      - traefik.http.routers.cafepanel.rule=Host(`panel.cafeycacaojoseantonio.pe`)
+      - traefik.http.routers.cafepanel.rule=Host(`panel.cafeycacaojoseantonio.pe`) || Host(`nueva.cafeycacaojoseantonio.pe`)
       - traefik.http.routers.cafepanel.entrypoints=web,websecure
       - traefik.http.routers.cafepanel.tls=true
       - traefik.http.routers.cafepanel.tls.certresolver=mytlschallenge

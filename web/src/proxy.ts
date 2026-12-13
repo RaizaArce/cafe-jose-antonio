@@ -9,6 +9,7 @@ import { features } from "@/lib/features";
 // ("/" opens it) and the shop's /admin sends people to it; anything else asked
 // on the panel host goes back to the public site.
 const PANEL_HOST = process.env.PANEL_HOST?.toLowerCase();
+const SITE_HOST = process.env.NEXT_PUBLIC_SITE_URL ? new URL(process.env.NEXT_PUBLIC_SITE_URL).hostname : undefined;
 const PANEL_ASSETS = /^\/(admin|media|panel|img|api|_next)(\/|$)|^\/favicon/;
 
 function hostOf(request: NextRequest) {
@@ -37,7 +38,11 @@ export function proxy(request: NextRequest) {
     }
   }
   if (!features.gifts && /^\/regalos(\/|$)/.test(path)) return NextResponse.redirect(new URL("/tienda", request.url));
-  return NextResponse.next();
+  const response = NextResponse.next();
+  // Only the real domain may appear in search engines: not the panel, nor the
+  // trial address (nueva.<domain>) where the new site is reviewed.
+  if (SITE_HOST && hostOf(request) !== SITE_HOST) response.headers.set("X-Robots-Tag", "noindex, nofollow");
+  return response;
 }
 
 export const config = {

@@ -2,7 +2,6 @@
 
 import { useSyncExternalStore } from "react";
 import { formatCents } from "@/lib/money";
-import { siteUrl } from "@/lib/site-url";
 
 // "Mi pedido": the cart icon of the mock-up. It only gathers products in the
 // browser (localStorage) and sends them in ONE WhatsApp message; no payment.
@@ -126,9 +125,8 @@ export function cartTotal(all: CartItem[]) {
   return { cents: known.reduce((s, i) => s + (i.priceCents ?? 0) * i.qty, 0), pending: known.length < items.length };
 }
 
-export function cartMessage(all: CartItem[], fallbackOrigin: string) {
+export function cartMessage(all: CartItem[], origin: string) {
   const items = all.filter((i) => !i.unavailable);
-  const origin = process.env.NEXT_PUBLIC_SITE_URL ? siteUrl : fallbackOrigin;
   const { cents, pending } = cartTotal(items);
   const lines = items.map((i) => {
     const name = [i.name, i.presentation].filter(Boolean).join(" · ") + (i.option ? ` (${i.option})` : "");
