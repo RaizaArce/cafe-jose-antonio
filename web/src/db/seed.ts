@@ -96,6 +96,7 @@ export async function seedIfEmpty(db: PgliteDatabase<typeof schema>) {
     .onConflictDoNothing();
 
   await syncCatalog(db);
+  await completeFirstProducts(db);
   await syncCultura(db);
 }
 
@@ -167,6 +168,45 @@ async function syncCatalog(db: PgliteDatabase<typeof schema>) {
       .insert(settings)
       .values({ key: "catalog_version", value: CATALOG_VERSION })
       .onConflictDoUpdate({ target: settings.key, set: { value: CATALOG_VERSION } });
+  });
+}
+
+/**
+ * Runs once per database. The coffees and minitabletas of the prototype are
+ * created before the official catalogue, which does not touch existing rows, so
+ * they were left without code and category and with their old name. Fills only
+ * what is empty or still has the prototype's value: edits made in the panel stay.
+ */
+async function completeFirstProducts(db: PgliteDatabase<typeof schema>) {
+  const { products, settings } = schema;
+  const KEY = "first_products_completed";
+  const [done] = await db.select().from(settings).where(eq(settings.key, KEY));
+  if (done) return;
+
+  const first = [
+    ...coffees.map((c) => ({ id: c.id, name: `Café ${c.name} ${c.weight}`, image: c.image })),
+    ...minitabletas.flavors.map((f) => ({ id: f.id, name: `Minitableta 70 % ${f.flavor}`, image: f.image })),
+  ];
+  await db.transaction(async (tx) => {
+    const rows = await tx.select().from(products);
+    const codes = new Set(rows.map((r) => r.code));
+    for (const [i, old] of first.entries()) {
+      const row = rows.find((r) => r.id === old.id);
+      const order = catalogo.findIndex((p) => p.id === old.id);
+      const official = catalogo[order];
+      if (!row || !official) continue;
+      await tx
+        .update(products)
+        .set({
+          code: row.code ?? (codes.has(official.code) ? null : official.code), // codes are unique
+          category: row.category ?? official.category,
+          name: row.name === old.name ? official.name : row.name,
+          image: row.image === old.image ? official.image : row.image,
+          sortOrder: row.sortOrder === i ? order : row.sortOrder,
+        })
+        .where(eq(products.id, old.id));
+    }
+    await tx.insert(settings).values({ key: KEY, value: "1" }).onConflictDoNothing();
   });
 }
 
