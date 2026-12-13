@@ -33,6 +33,8 @@ export const metadata: Metadata = {
   title: "Café & Cacao José Antonio · Café de especialidad en Chiclayo",
   description:
     "Café de especialidad de San Ignacio, Cajamarca, cacao y chocolates peruanos. Tienda en Chiclayo; compra por WhatsApp con envíos a todo el Perú.",
+  // Browser tab, Google results and phone home screen; favicon.ico has the small sizes.
+  icons: { icon: { url: "/img/icono-web.png", sizes: "192x192", type: "image/png" }, apple: "/panel/apple-touch-icon.png" },
   alternates: { canonical: "/" },
   openGraph: {
     type: "website",

@@ -6,7 +6,7 @@ export const panelAppMeta: Metadata = {
   manifest: "/admin/manifest.webmanifest",
   applicationName: "Panel JA",
   appleWebApp: { capable: true, title: "Panel JA", statusBarStyle: "black-translucent" },
-  icons: { apple: "/panel/apple-touch-icon.png" },
+  icons: { icon: { url: "/img/icono-web.png", sizes: "192x192", type: "image/png" }, apple: "/panel/apple-touch-icon.png" },
 };
 
 export const panelViewport: Viewport = { themeColor: "#2d1508" };
