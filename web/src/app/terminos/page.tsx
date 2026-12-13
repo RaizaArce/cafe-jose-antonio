@@ -26,8 +26,8 @@ Si el producto llega dañado o no corresponde a tu pedido, lo cambiamos. Por tra
 ## Contenido
 Los textos, fotos y marcas del sitio son de Agroindustrias José Antonio. Los artículos de Cultura son informativos y no reemplazan el consejo de un profesional de la salud.
 
-## Contacto
-Para cualquier consulta, escríbenos por WhatsApp al ${business.phoneDisplay} o desde la página de Contacto.`;
+## Consultas
+Para cualquier consulta, escríbenos por WhatsApp al ${business.phoneDisplay}.`;
 
 export default function TerminosPage() {
   return <LegalPage title="Términos y Condiciones" body={body} />;

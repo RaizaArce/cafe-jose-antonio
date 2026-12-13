@@ -23,7 +23,7 @@ export default function ProductPage({ params }: PageProps<"/tienda/[slug]">) {
           <Detail params={params} />
         </Suspense>
       </div></main>
-      <V1Footer />
+      <V1Footer compact />
     </div>
   );
 }

@@ -17,6 +17,7 @@ export function PageShell({
   image,
   imageAlt = "",
   imagePosition = "50% 50%",
+  compactFooter,
   children,
 }: {
   aside?: React.ReactNode;
@@ -28,6 +29,7 @@ export function PageShell({
   image?: string;
   imageAlt?: string;
   imagePosition?: string;
+  compactFooter?: boolean;
   children: React.ReactNode;
 }) {
   const parts = highlight && title.includes(highlight) ? title.split(highlight) : null;
@@ -69,7 +71,7 @@ export function PageShell({
         </section>
         {children}
       </main>
-      <V1Footer />
+      <V1Footer compact={compactFooter} />
     </div>
   );
 }

@@ -25,6 +25,8 @@ Web del negocio (Chiclayo). App en `web/`: Next.js 16, Tailwind, Drizzle + PGlit
 | Guía para la compañera (PDF) | `docs/guia-companera.pdf` |
 | Preguntas pendientes | `docs/preguntas-ingeniero.md` |
 | API para la IA de WhatsApp | `docs/api-asistente.md` |
+| Cambios de la web pública (12/12/2026): qué cambió, cómo probar, pendientes | `docs/cambios-web-publica.md` |
+| Chat de /asistente (n8n) | `docs/asistente-web.md` |
 | Despliegue, respaldo, acceso de emergencia | `docs/despliegue.md` |
 | Traspaso para la compañera (qué no romper, cómo empezar) | `docs/traspaso-companera.md` |
 | Alcance oficial | `docs/Especificacion_*.docx` |
