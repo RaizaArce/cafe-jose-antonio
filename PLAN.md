@@ -48,7 +48,8 @@ Una fase a la vez: pruebas, commit, visto bueno y recién la siguiente. El asist
 - [ ] Cambiar PGlite por Postgres alojado (esquema ya portable). Respaldo y restauración probados.
 - [ ] Revisar dominio y hosting existentes antes de contratar; cuentas a nombre de la empresa.
 - [ ] Pruebas (móvil, tablet, escritorio, zoom 200 %), retirar el aviso de prototipo, publicar.
-- [ ] Manual breve, documentación técnica y entrega de accesos.
+- [x] Manual y documentación técnica (13/12/2026, `docs/manual/`).
+- [ ] Entrega de accesos al ingeniero.
 
 ## Fase 7 — Panel de administración completo (Raiza; frontend lo hace Abril)
 Hosting: cPanel AQP (Node 22 + PostgreSQL); fotos en carpeta del servidor.

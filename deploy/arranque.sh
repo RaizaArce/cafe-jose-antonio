@@ -35,6 +35,9 @@ build() {
 echo "=== arranque $(date) ===" > "$LOG"
 ( build ) >> "$LOG" 2>&1 || serve_log "compilación"
 cd /build/app || serve_log "sin compilación"
+# Private keys of the AI (AGENT_API_KEY, CHAT_WEBHOOK_URL…), one NAME='value'
+# per line. Kept in /data because hPanel's Entorno does not save them.
+if [ -f /data/claves.env ]; then set -a; . /data/claves.env; set +a; fi
 # Session key: from Entorno if set, else generated once and kept in /data.
 if [ -z "$SESSION_SECRET" ]; then
   [ -s /data/session_secret ] || node -e "process.stdout.write(require('crypto').randomBytes(32).toString('hex'))" > /data/session_secret

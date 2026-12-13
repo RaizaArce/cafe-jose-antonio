@@ -415,7 +415,7 @@ Ejemplo del paso 2:
 | Conectar la IA de WhatsApp (sección 10) | Tú (o quien haga la IA) |
 | ~~Publicar el panel, crear 2 superusuarios y programar el respaldo~~ Hecho el 10/12/2026 en el VPS | Raiza |
 | Publicar tu tienda en el dominio principal (mismo servidor y misma base) cuando termines | Tú + Raiza |
-| Manual detallado para el ingeniero y los dueños | Raiza (al final) |
+| ~~Manual detallado para el ingeniero y los dueños~~ Hecho el 13/12/2026; pídele el PDF a Raiza (la Parte C es para ti) | Raiza |
 | Más adelante, en el panel: artículos de Cultura editables, exportar a Excel, datos del negocio editables | Raiza |
 
 ---

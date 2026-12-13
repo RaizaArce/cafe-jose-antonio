@@ -11,3 +11,8 @@ respaldos/**/data/
 
 # Claves para los manuales: nunca al repo
 CREDENCIALES-PRIVADO.md
+
+# Manual de entrega: lleva contraseñas
+entrega/
+docs/manual/.tmp.html
+docs/manual/node_modules/

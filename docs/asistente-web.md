@@ -14,7 +14,7 @@ Visitante → /asistente → /api/chat (web) → n8n «José Antonio - Asistente
 3. **Nodo «Modelo Claude» → credencial de Anthropic.** Modelo: `claude-haiku-5-5`.
 4. **Publish** y copiar la *Production URL* del nodo «Mensaje de la web».
 5. En `web/.env.local`, poner esa dirección en `CHAT_WEBHOOK_URL` y reiniciar `npm run dev`.
-6. En el servidor, Raiza agrega las mismas dos variables a la app de `cafe-panel` y reinicia.
+6. En el servidor, poner las mismas dos variables en `/data/claves.env` y reiniciar (`docs/despliegue.md` §5).
 
 Las claves nunca van al repositorio ni dentro del JSON del flujo.
 

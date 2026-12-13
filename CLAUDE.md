@@ -19,6 +19,8 @@ Web del negocio (Chiclayo). App en `web/`: Next.js 16, Tailwind, Drizzle + PGlit
 |---|---|
 | Estado y siguiente paso | `ESTADO.md` |
 | Fases y casillas | `PLAN.md` |
+| Historial anterior al 13/12/2026 | `docs/historial.md` |
+| Manual de entrega (fuente; el PDF con claves queda en `entrega/`, fuera de git) | `docs/manual/` |
 | Decisiones | `DECISIONES.md` |
 | Errores resueltos | `ERRORES.md` |
 | Qué está encendido o apagado (carrito, regalos, carta) | `web/src/lib/features.ts` |

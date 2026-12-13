@@ -67,7 +67,7 @@ npm run dev
 
 Importante:
 - **Al reiniciar, estos cambios todavía no se verán en internet.** En ese servidor solo se abre el panel; `cafeycacaojoseantonio.pe` sigue mostrando la página antigua. Falta apuntar el dominio principal a la web nueva.
-- **Para encender el chat en el servidor**, la app necesita `CHAT_WEBHOOK_URL` y `CHAT_WEBHOOK_KEY`. Hoy no están en `deploy/vps-compose.yaml`, y «Entorno» de Hostinger no guarda los valores (`docs/despliegue.md` §5): hay que decidir dónde ponerlos. Las claves no van en el repositorio, porque es público.
+- **Para encender el chat en el servidor**, la app necesita `CHAT_WEBHOOK_URL` y `CHAT_WEBHOOK_KEY`. Van en `/data/claves.env`, dentro del servidor (`docs/despliegue.md` §5). Las claves no van en el repositorio, porque es público.
 
 ## 6. Pendientes
 

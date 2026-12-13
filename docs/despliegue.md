@@ -59,5 +59,16 @@ El cPanel de AQP no ejecuta Node, así que el panel corre en el VPS de Hostinger
 - **Actualizar el panel:** subir a `main` y pulsar *Más acciones → Reiniciar* en `cafe-panel`. Tarda unos 5 min. Si cambia `deploy/arranque.sh`, primero ejecuta `cd /src && git fetch --depth 1 origin main && git reset --hard origin/main` en la Terminal del contenedor app; si no, se aplica en el reinicio siguiente.
 - **Si falla la compilación,** el panel muestra el registro en vez de la web (`/data/arranque.log`).
 - **«Entorno» de Hostinger no se guarda:** `SESSION_SECRET` se genera en `/data/session_secret`. Para crear o recuperar superusuarios, usa la Terminal del contenedor app: `cd /src/web && node scripts/reset-superusuario.mjs <usuario> "<clave>"`.
+- **Claves de la IA:** van en `/data/claves.env`, que `arranque.sh` lee al iniciar. En la Terminal del contenedor app:
+  ```
+  cat > /data/claves.env <<'FIN'
+  CHAT_WEBHOOK_URL='...'
+  CHAT_WEBHOOK_KEY='...'
+  AGENT_API_KEY='...'
+  AGENT_WEBHOOK_URL=''
+  FIN
+  chmod 600 /data/claves.env
+  ```
+  Luego, *Reiniciar* (la primera vez, dos veces). El archivo no entra en el respaldo diario.
 - **Respaldos:** son automáticos cada día después de las 03:00 (hora de Lima) en `/data/respaldos`, y se guardan 14 días (registro en `/data/respaldos.log`). Se descargan desde Ajustes → Respaldos (solo superusuario). Para restaurarlos, sigue la §3.
 - **Borrar datos de prueba:** usa la Terminal del contenedor `db` y `psql -U cafe -d cafe`.
