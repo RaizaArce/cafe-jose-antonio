@@ -16,7 +16,8 @@
 ## Pendiente
 | Qué | Quién |
 |---|---|
-| Entregar el manual y completar los accesos en blanco (Hostinger, cPanel, n8n) | Raiza |
+| Entregar el manual; confirmar con qué cuenta se entra a n8n | Raiza |
+| Al final: pasar el repositorio a una cuenta de GitHub con el correo `administracion@`; luego cambiar la dirección en `deploy/vps-compose.yaml`, en el servidor y en el manual | Raiza |
 | Probar el panel en línea con sesión iniciada | Raiza |
 | Cambiar todas las contraseñas al recibir el proyecto | Ingeniero |
 | Renovar el VPS (vence el 28/12/2026) | Ingeniero |

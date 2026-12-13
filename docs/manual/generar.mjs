@@ -23,6 +23,9 @@ const esc = (s) => s.replace(/&/g, "&amp;").replace(/</g, "&lt;");
 const secrets = {
   PANEL: line("- Superusuarios:").match(/contraseña `([^`]+)`/)[1],
   PANEL_N: last("- Contraseña nueva propuesta para el panel"),
+  HOST_U: last("- Usuario de Hostinger"),
+  HOST_P: last("- Contraseña de Hostinger"),
+  CPANEL_P: last("- Contraseña de cPanel"),
   CORREO: last("- Contraseña del correo (TEMPORAL"),
   CORREO_N: last("- Contraseña nueva para el correo"),
   GOOGLE: last("- Contraseña de Google"),
