@@ -35,6 +35,7 @@ Web del negocio (Chiclayo). App en `web/`: Next.js 16, Tailwind, Drizzle + PGlit
 | Créditos de fotos libres | `docs/creditos-fotos.md` |
 | Marca y catálogo conocido | `PRODUCT.md` (alcance anterior a la spec) |
 | Sistema visual | `DESIGN.md` |
+| Lo que se edita en el panel (datos del negocio, portada, aviso, legales) | `web/src/lib/shop.ts`, `web/src/lib/site-content.ts` |
 | Textos y productos semilla | `web/src/data/site.ts` |
 | Esquema de datos | `web/src/db/schema.ts` |
 | Catálogo semilla (14 productos) | `web/src/data/catalogo.ts` (subir `CATALOG_VERSION` en `web/src/db/seed.ts` al cambiarlo) |

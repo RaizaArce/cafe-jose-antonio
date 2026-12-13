@@ -7,6 +7,7 @@ import { HomeCoffees, HomeCoffeesLoading } from "@/components/v1/home-coffees";
 import { IconCacao, IconDiamond, IconHandshake, IconHeadset, IconLeaf, IconShield, IconTruck } from "@/components/v1/icons";
 import { business } from "@/data/site";
 import { getShop, hoursGroups } from "@/lib/shop";
+import { getHome } from "@/lib/site-content";
 import { siteUrl } from "@/lib/site-url";
 
 const WEEK = ["Monday", "Tuesday", "Wednesday", "Thursday", "Friday", "Saturday", "Sunday"];
@@ -65,30 +66,7 @@ export default function Home() {
         <Suspense fallback={null}><StoreData /></Suspense>
 
         {/* ── Hero: foto a todo el ancho, lema en pincel ── */}
-        <section aria-labelledby="lema" className="relative isolate overflow-hidden bg-marca">
-          <Image
-            src="/img/stock/hero-cerezas-cafe.jpg"
-            alt="Planta de café con cerezas rojas maduras"
-            fill
-            priority
-            sizes="100vw"
-            className="-z-20 object-cover object-[60%_50%]"
-          />
-          <div aria-hidden className="v1-banner-shade absolute inset-0 -z-10" />
-          <div className="v1-wrap flex min-h-[30rem] flex-col justify-center py-16 sm:min-h-[34rem] lg:min-h-[38rem] lg:py-20">
-            <h1 id="lema" className="hero-rise max-w-[13ch] text-balance font-brush text-[clamp(2.75rem,1.6rem+4.6vw,5.5rem)] leading-[1.08] text-white [text-shadow:0_2px_18px_rgb(0_0_0/0.45)]">
-              Tradición que inspira, calidad que se disfruta
-            </h1>
-            <p className="mt-6 max-w-[34ch] text-[1.125rem] font-medium leading-snug text-white/95 [text-shadow:0_1px_10px_rgb(0_0_0/0.5)] sm:text-[1.3125rem]">
-              Café y Cacao José Antonio, el sabor auténtico del Perú en cada taza y en cada bocado.
-            </p>
-            <div className="mt-9">
-              <Link href="/historia" className="v1-btn v1-btn-dorado min-h-[3.25rem] px-7 text-[1rem]">
-                Conoce nuestra historia <span aria-hidden className="arr">→</span>
-              </Link>
-            </div>
-          </div>
-        </section>
+        <Suspense fallback={<div aria-hidden className="min-h-[30rem] bg-marca sm:min-h-[34rem] lg:min-h-[38rem]" />}><Hero /></Suspense>
 
         {/* ── Valores ─────────────────────────────────────────── */}
         <section aria-label="Lo que nos define" className="border-b border-kraft bg-crema-2">
@@ -180,3 +158,33 @@ export default function Home() {
   );
 }
 
+/** Photo, motto and sentence set in the panel (Web → Portada y aviso). */
+async function Hero() {
+  const home = await getHome();
+  return (
+    <section aria-labelledby="lema" className="relative isolate overflow-hidden bg-marca">
+      <Image
+        src={home.photo}
+        alt={home.ownPhoto ? "" : "Planta de café con cerezas rojas maduras"}
+        fill
+        priority
+        sizes="100vw"
+        className="-z-20 object-cover object-[60%_50%]"
+      />
+      <div aria-hidden className="v1-banner-shade absolute inset-0 -z-10" />
+      <div className="v1-wrap flex min-h-[30rem] flex-col justify-center py-16 sm:min-h-[34rem] lg:min-h-[38rem] lg:py-20">
+        <h1 id="lema" className="hero-rise max-w-[min(13ch,100%)] text-balance [overflow-wrap:anywhere] font-brush text-[clamp(2.75rem,1.6rem+4.6vw,5.5rem)] leading-[1.08] text-white [text-shadow:0_2px_18px_rgb(0_0_0/0.45)]">
+          {home.title}
+        </h1>
+        <p className="mt-6 max-w-[34ch] text-[1.125rem] font-medium leading-snug text-white/95 [text-shadow:0_1px_10px_rgb(0_0_0/0.5)] sm:text-[1.3125rem]">
+          {home.text}
+        </p>
+        <div className="mt-9">
+          <Link href="/historia" className="v1-btn v1-btn-dorado min-h-[3.25rem] px-7 text-[1rem]">
+            Conoce nuestra historia <span aria-hidden className="arr">→</span>
+          </Link>
+        </div>
+      </div>
+    </section>
+  );
+}

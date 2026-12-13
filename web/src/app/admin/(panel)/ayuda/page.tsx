@@ -31,6 +31,8 @@ async function Help() {
     { id: "pendiente", title: "Ventas pendientes y anulaciones", show: true },
     { id: "pagos", title: "Verificar pagos de WhatsApp", show: admin || me.canVerifyPayments },
     { id: "negocio", title: "WhatsApp, horario y dirección", show: admin },
+    { id: "articulos", title: "Artículos de Cultura", show: admin },
+    { id: "portada", title: "Portada, aviso y textos legales", show: admin },
     { id: "producto", title: "Crear o editar un producto", show: admin },
     { id: "fotos", title: "Fotos", show: admin },
     { id: "stock", title: "Precios y stock", show: admin },
@@ -138,6 +140,34 @@ async function Help() {
               </li>
             </ol>
             <p>Comprueba bien el WhatsApp: a ese número llegan todos los pedidos de la tienda.</p>
+          </Topic>
+
+          <Topic id="articulos" title="Artículos de Cultura">
+            <ol>
+              <li>
+                Entra a <strong>Web → Artículos</strong> y pulsa «+ Nuevo artículo», o el título de uno existente.
+              </li>
+              <li>Llena título, tema, resumen y texto. Los botones «Subtítulo», «Lista» y «Pasos» dan formato a la línea donde está el cursor.</li>
+              <li>Pulsa «Ver vista previa» para ver cómo quedará.</li>
+              <li>
+                Sube una foto, marca <strong>Publicado</strong> y guarda. Sin esa marca queda como borrador y nadie lo ve.
+              </li>
+            </ol>
+            <p>Si el artículo habla de salud, publícalo solo cuando esté revisado y con sus fuentes.</p>
+          </Topic>
+
+          <Topic id="portada" title="Portada, aviso y textos legales">
+            <ol>
+              <li>
+                <strong>Web → Portada y aviso</strong>: cambia la foto grande, el lema y la frase de Inicio. Puedes volver a la foto original.
+              </li>
+              <li>
+                El <strong>aviso temporal</strong> es una franja arriba de toda la web. Escribe el mensaje, marca «Mostrar el aviso en la web» y, si quieres, pon hasta qué día sale.
+              </li>
+              <li>
+                <strong>Web → Textos legales</strong>: corrige Términos y Privacidad. Al marcar «revisado y aprobado» desaparece la palabra «Borrador» de la web.
+              </li>
+            </ol>
           </Topic>
 
           <Topic id="producto" title="Crear o editar un producto">

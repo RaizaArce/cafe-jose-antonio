@@ -7,7 +7,7 @@ import { features } from "@/lib/features";
 type Role = "super" | "admin" | "vendedor";
 type Item = { href: string; label: string; show: boolean; roles: Role[]; verifier?: boolean };
 
-// Five groups on top; the pages of the current group in a second row.
+// Six groups on top; the pages of the current group in a second row.
 const groups: { label: string; items: Item[] }[] = [
   {
     label: "Inicio",
@@ -30,6 +30,14 @@ const groups: { label: string; items: Item[] }[] = [
       { href: "/admin/productos", label: "Productos", show: true, roles: ["super", "admin"] },
       { href: "/admin/stock", label: "Stock", show: true, roles: ["super", "admin"] },
       { href: "/admin/envios", label: "Envíos", show: features.shop, roles: ["super", "admin"] },
+    ],
+  },
+  {
+    label: "Web",
+    items: [
+      { href: "/admin/portada", label: "Portada y aviso", show: true, roles: ["super", "admin"] },
+      { href: "/admin/articulos", label: "Artículos", show: true, roles: ["super", "admin"] },
+      { href: "/admin/legales", label: "Textos legales", show: true, roles: ["super", "admin"] },
     ],
   },
   {

@@ -4,6 +4,7 @@ import { whatsappLink } from "@/lib/whatsapp";
 import { IconWhatsApp } from "./icons";
 import { CartButton } from "./cart-button";
 import { NavLinks, NavList } from "./nav-links";
+import { Notice } from "./notice";
 import { Suspense } from "react";
 
 export { sections } from "./sections";
@@ -28,6 +29,8 @@ export function Wordmark({ light, size = "md" }: { light?: boolean; size?: "md" 
 
 export function V1Header() {
   return (
+    <>
+    <Suspense fallback={null}><Notice /></Suspense>
     <header className="sticky top-0 z-30 border-b border-kraft/80 bg-crema/95 shadow-[0_2px_12px_-6px_rgb(46_26_13/0.18)] backdrop-blur supports-[backdrop-filter]:bg-crema/90">
       <div className="v1-wrap flex min-h-[5rem] items-center gap-3 py-2 max-[359px]:gap-1.5 sm:min-h-[6rem] lg:min-h-[7.25rem]">
         <Wordmark />
@@ -65,5 +68,6 @@ export function V1Header() {
         </div>
       </div>
     </header>
+    </>
   );
 }

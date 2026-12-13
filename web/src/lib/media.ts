@@ -15,13 +15,13 @@ const FILE_RE = /^[0-9a-f-]{36}\.webp$/;
 
 export const mediaUrl = (file: string) => `/media/${file}`;
 
-/** Resizes to at most 1600 px, converts to WebP and stores it. Returns the file name. */
-export async function saveProductPhoto(upload: File): Promise<string> {
+/** Resizes to at most `maxSide` px, converts to WebP and stores it. Returns the file name. */
+export async function saveProductPhoto(upload: File, maxSide = 1600): Promise<string> {
   if (upload.size > MAX_UPLOAD_BYTES) throw new Error("La foto pesa más de 8 MB.");
   const input = Buffer.from(await upload.arrayBuffer());
   const out = await sharp(input, { failOn: "error" })
     .rotate() // honour the phone's orientation
-    .resize({ width: 1600, height: 1600, fit: "inside", withoutEnlargement: true })
+    .resize({ width: maxSide, height: maxSide, fit: "inside", withoutEnlargement: true })
     .webp({ quality: 85 })
     .toBuffer();
   await mkdir(/* turbopackIgnore: true */ DIR, { recursive: true });
