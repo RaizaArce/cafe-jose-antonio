@@ -42,6 +42,12 @@ services:
       - traefik.http.routers.cafepanel.entrypoints=web,websecure
       - traefik.http.routers.cafepanel.tls=true
       - traefik.http.routers.cafepanel.tls.certresolver=mytlschallenge
+      - traefik.http.routers.cafepanel.service=cafepanel
+      - traefik.http.routers.cafeweb.rule=Host(`cafeycacaojoseantonio.pe`) || Host(`www.cafeycacaojoseantonio.pe`)
+      - traefik.http.routers.cafeweb.entrypoints=web,websecure
+      - traefik.http.routers.cafeweb.tls=true
+      - traefik.http.routers.cafeweb.tls.certresolver=mytlschallenge
+      - traefik.http.routers.cafeweb.service=cafepanel
       - traefik.http.services.cafepanel.loadbalancer.server.port=3000
 volumes:
   cafe_db:

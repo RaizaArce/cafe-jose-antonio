@@ -10,6 +10,10 @@ import { features } from "@/lib/features";
 // on the panel host goes back to the public site.
 const PANEL_HOST = process.env.PANEL_HOST?.toLowerCase();
 const SITE_HOST = process.env.NEXT_PUBLIC_SITE_URL ? new URL(process.env.NEXT_PUBLIC_SITE_URL).hostname : undefined;
+// Other names of the public site: they send people to the real domain.
+const ALIASES = SITE_HOST ? [`www.${SITE_HOST}`, `nueva.${SITE_HOST}`] : [];
+// Pages of the site that was here before (until December 2026).
+const OLD_PAGES: Record<string, string> = { "/nosotros": "/historia", "/productos": "/tienda", "/servicios": "/", "/ubicanos": "/" };
 const PANEL_ASSETS = /^\/(admin|media|panel|img|api|_next)(\/|$)|^\/favicon/;
 
 function hostOf(request: NextRequest) {
@@ -18,6 +22,9 @@ function hostOf(request: NextRequest) {
 
 export function proxy(request: NextRequest) {
   const path = request.nextUrl.pathname;
+  if (ALIASES.includes(hostOf(request))) {
+    return NextResponse.redirect(`https://${SITE_HOST}${OLD_PAGES[path] ?? path}${request.nextUrl.search}`, 308);
+  }
   if (PANEL_HOST) {
     const onPanel = hostOf(request) === PANEL_HOST;
     if (onPanel && path === "/") return NextResponse.redirect(new URL("/admin", request.url));
@@ -29,6 +36,7 @@ export function proxy(request: NextRequest) {
       return NextResponse.redirect(`https://${PANEL_HOST}${path}${request.nextUrl.search}`);
     }
   }
+  if (OLD_PAGES[path]) return NextResponse.redirect(SITE_HOST ? `https://${SITE_HOST}${OLD_PAGES[path]}` : new URL(OLD_PAGES[path], request.url), 308);
   const notFound = () => NextResponse.rewrite(new URL("/_no-disponible", request.url));
 
   if (!features.shop) {
@@ -39,8 +47,7 @@ export function proxy(request: NextRequest) {
   }
   if (!features.gifts && /^\/regalos(\/|$)/.test(path)) return NextResponse.redirect(new URL("/tienda", request.url));
   const response = NextResponse.next();
-  // Only the real domain may appear in search engines: not the panel, nor the
-  // trial address (nueva.<domain>) where the new site is reviewed.
+  // Only the real domain may appear in search engines: not the panel.
   if (SITE_HOST && hostOf(request) !== SITE_HOST) response.headers.set("X-Robots-Tag", "noindex, nofollow");
   return response;
 }
