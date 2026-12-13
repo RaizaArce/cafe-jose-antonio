@@ -7,9 +7,13 @@ import { Suspense } from "react";
 import { NavLinks, PanelNav } from "./panel-nav";
 import { canVerify, currentStaff } from "@/lib/admin-auth";
 import { countToVerify } from "@/lib/payments-review";
+import { siteUrl } from "@/lib/site-url";
 
 export const metadata: Metadata = { ...panelAppMeta, title: "Panel · Café & Cacao José Antonio" };
 export const viewport = panelViewport;
+
+// On the panel subdomain "/" is the panel itself, so the shop needs its full address.
+const webUrl = process.env.PANEL_HOST ? siteUrl : "/";
 
 async function RoleNav() {
   const me = await currentStaff();
@@ -31,9 +35,9 @@ export default function PanelLayout({ children }: LayoutProps<"/admin">) {
             <span className="font-display text-[1.05rem] font-bold uppercase tracking-[0.12em]">Panel</span>
           </Link>
           <div className="ml-auto flex items-center gap-2 sm:gap-4">
-            <Link href="/" className="px-2 py-2 font-display text-[0.9rem] uppercase tracking-[0.12em] text-paper/85 no-underline hover:text-paper">
+            <a href={webUrl} target="_blank" rel="noopener" className="px-2 py-2 font-display text-[0.9rem] uppercase tracking-[0.12em] text-paper/85 no-underline hover:text-paper">
               Ver web
-            </Link>
+            </a>
             <form action={logout}>
               <button className="min-h-11 border-2 border-paper/60 px-3 font-display text-[0.85rem] uppercase tracking-[0.12em] text-paper hover:border-paper">
                 Salir

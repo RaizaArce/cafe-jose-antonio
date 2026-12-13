@@ -1,7 +1,9 @@
 import Link from "next/link";
 import Image from "next/image";
+import { Suspense } from "react";
 import { V1Footer } from "@/components/v1/footer";
 import { V1Header } from "@/components/v1/header";
+import { HomeCoffees, HomeCoffeesLoading } from "@/components/v1/home-coffees";
 import { IconCacao, IconDiamond, IconHandshake, IconHeadset, IconLeaf, IconShield, IconTruck } from "@/components/v1/icons";
 import { business } from "@/data/site";
 import { siteUrl } from "@/lib/site-url";
@@ -44,12 +46,6 @@ const strip = [
   { Icon: IconTruck, t: "Envíos a todo el Perú", d: "Coordinados contigo por WhatsApp" },
   { Icon: IconShield, t: "Compra Segura", d: "Yape o transferencia, verificamos tu pago" },
   { Icon: IconHeadset, t: "Atención Personalizada", d: "Te asesoramos en tu elección" },
-];
-
-const bags = [
-  { src: "/img/recorte/cafe-clasico-v2.webp", alt: "Bolsa de Café José Antonio Clásico", name: "Clásico", note: "Café de especialidad · 250 g", tone: "#2a2420" },
-  { src: "/img/recorte/cafe-gourmet-v2.webp", alt: "Bolsa de Café José Antonio Gourmet", name: "Gourmet", note: "Café de especialidad · 250 g", tone: "#7c2117" },
-  { src: "/img/recorte/cafe-premium-v2.webp", alt: "Bolsa de Café José Antonio Premium", name: "Premium", note: "Café de especialidad · 250 g", tone: "#8a6420" },
 ];
 
 export default function Home() {
@@ -114,29 +110,9 @@ export default function Home() {
                 Ver Tienda <span aria-hidden className="arr">→</span>
               </Link>
             </div>
-            <ul className="mt-10 grid gap-4 sm:grid-cols-3 lg:gap-6">
-              {bags.map((b) => (
-                <li key={b.src} className="min-w-0">
-                  <Link
-                    href="/tienda?categoria=cafe"
-                    style={{ backgroundColor: b.tone }}
-                    className="group relative isolate flex aspect-[4/5] flex-col overflow-hidden rounded-[1.25rem] text-white no-underline shadow-[0_18px_36px_-22px_rgb(46_26_13/0.6)] max-sm:aspect-[5/4]"
-                  >
-                    <span aria-hidden className="absolute inset-0 -z-10 bg-[radial-gradient(60%_50%_at_50%_42%,rgb(255_255_255/0.22)_0%,transparent_70%),linear-gradient(180deg,transparent_55%,rgb(0_0_0/0.35)_100%)]" />
-                    <span className="relative flex-1">
-                      <Image src={b.src} alt={b.alt} fill sizes="(min-width: 1024px) 22rem, (min-width: 640px) 30vw, 60vw" className="object-contain px-[18%] pb-[2%] pt-[10%] drop-shadow-[0_18px_22px_rgb(0_0_0/0.45)] transition-transform duration-500 group-hover:-translate-y-1 group-hover:scale-[1.03]" />
-                    </span>
-                    <span className="flex items-end justify-between gap-3 px-5 pb-5">
-                      <span>
-                        <span className="block font-serif text-[1.375rem] font-bold leading-tight">{b.name}</span>
-                        <span className="block text-[0.875rem] text-white/80">{b.note}</span>
-                      </span>
-                      <span aria-hidden className="grid h-10 w-10 shrink-0 place-items-center rounded-full bg-white/15 transition-colors group-hover:bg-dorado group-hover:text-cafe">→</span>
-                    </span>
-                  </Link>
-                </li>
-              ))}
-            </ul>
+            <Suspense fallback={<HomeCoffeesLoading />}>
+              <HomeCoffees />
+            </Suspense>
           </div>
         </section>
 

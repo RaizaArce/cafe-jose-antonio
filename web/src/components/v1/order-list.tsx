@@ -1,10 +1,10 @@
 "use client";
 
 import Image from "next/image";
-import { useSyncExternalStore } from "react";
+import { useEffect, useState, useSyncExternalStore } from "react";
 import Link from "next/link";
 import { formatCents } from "@/lib/money";
-import { cartMessage, cartTotal, clearCart, removeItem, setQty, useCart } from "@/lib/wa-cart";
+import { cartMessage, cartTotal, clearCart, removeItem, setQty, syncCart, useCart } from "@/lib/wa-cart";
 import { whatsappLink } from "@/lib/whatsapp";
 import { IconCart, IconWhatsApp } from "./icons";
 
@@ -12,6 +12,24 @@ const noop = () => () => {};
 
 export function OrderList() {
   const items = useCart();
+  // Prices and stock may have changed in the panel since the items were added:
+  // check on opening and every time the customer comes back to this tab.
+  const [checked, setChecked] = useState(false);
+  useEffect(() => {
+    const check = async () => {
+      if (document.visibilityState !== "visible") return;
+      try {
+        const res = await fetch("/api/catalogo", { cache: "no-store", signal: AbortSignal.timeout(8000) });
+        if (res.ok) syncCart((await res.json()).catalog);
+      } catch {
+        // Offline: the saved order is still usable; the shop confirms the total.
+      }
+      setChecked(true);
+    };
+    check();
+    document.addEventListener("visibilitychange", check);
+    return () => document.removeEventListener("visibilitychange", check);
+  }, []);
   // False on the server and during hydration: avoids flashing "empty order".
   const ready = useSyncExternalStore(noop, () => true, () => false);
   if (!ready) {
@@ -28,6 +46,7 @@ export function OrderList() {
     );
   }
   const { cents, pending } = cartTotal(items);
+  const sendable = items.some((i) => !i.unavailable);
   return (
     <div className="grid gap-8 lg:grid-cols-[minmax(0,1fr)_minmax(0,24rem)] lg:gap-16 lg:items-start">
       <ul className="divide-y divide-kraft border-y border-kraft">
@@ -39,7 +58,7 @@ export function OrderList() {
             <div className="min-w-0 flex-1 basis-40">
               <Link href={`/tienda/${i.productId}`} className="block font-serif text-[1.125rem] leading-snug font-semibold text-cafe no-underline hover:underline">{i.name}</Link>
               <p className="text-[0.875rem] text-cafe-3">{[i.presentation, i.option].filter(Boolean).join(" · ")}</p>
-              <p className="tnum text-[0.9375rem]">{i.priceCents === null ? "Precio por confirmar" : `${formatCents(i.priceCents)} c/u`}</p>
+              <p className="tnum text-[0.9375rem]">{i.unavailable ? <span className="font-semibold text-agotado">Agotado: no se incluye en el pedido</span> : i.priceCents === null ? "Precio por confirmar" : `${formatCents(i.priceCents)} c/u`}</p>
             </div>
             <div className="flex items-center gap-1" role="group" aria-label={`Cantidad de ${i.name}`}>
               <button type="button" onClick={() => setQty(i.key, i.qty - 1)} className="grid h-11 w-11 place-items-center rounded-[4px] border border-kraft hover:border-cafe-3 disabled:opacity-40" disabled={i.qty <= 1} aria-label={`Quitar uno de ${i.name}`}>−</button>
@@ -63,8 +82,9 @@ export function OrderList() {
         </p>
         <button
           type="button"
+          disabled={!checked || !sendable}
           onClick={() => window.open(whatsappLink(cartMessage(items, window.location.origin)), "_blank", "noopener")}
-          className="v1-btn v1-btn-wa mt-6 w-full"
+          className="v1-btn v1-btn-wa mt-6 w-full disabled:opacity-50"
         >
           <IconWhatsApp className="h-5 w-5" /> Enviar pedido por WhatsApp
         </button>

@@ -13,10 +13,11 @@ const focus: Record<string, string> = {
   premium: "50% 60%",
 };
 
+const optionNames: Record<string, string> = { grano: "En grano", molido: "Molido" };
 const categoryNames: Record<string, string> = { cafe: "Café", cacao: "Cacao", chocolate: "Chocolate", otros: "Otros" };
 
 export function ProductCard({ p }: { p: PublicProduct }) {
-  const { text, from } = priceLine(p);
+  const { text, from, size } = priceLine(p);
   const href = `/tienda/${p.id}`;
   const cut = isCutout(p.image);
   return (
@@ -50,9 +51,11 @@ export function ProductCard({ p }: { p: PublicProduct }) {
           {from && !from.priceValidated && <span className="ml-1.5 text-[0.75rem] font-medium text-cafe-3">referencial</span>}
         </p>
         <div className="mt-auto pt-3">
-          {p.available ? (
+          {p.available && p.options.length > 1 ? (
+            <a href={href} aria-label={`Elegir molienda de ${p.name}`} className="v1-btn v1-btn-wa v1-btn-sm w-full px-2 text-[0.8125rem]">Elegir molienda</a>
+          ) : p.available ? (
             <AddToOrder
-              item={{ productId: p.id, name: p.name, presentation: from?.label ?? p.presentations[0]?.label, priceCents: from?.priceCents ?? null, image: p.image }}
+              item={{ productId: p.id, name: p.name, presentation: size?.label, option: p.options[0] && (optionNames[p.options[0]] ?? p.options[0]), priceCents: size?.priceCents ?? null, image: p.image }}
               label="Agregar al WhatsApp"
               icon={false}
               className="v1-btn v1-btn-wa v1-btn-sm w-full px-2 text-[0.8125rem]"

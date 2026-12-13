@@ -4,13 +4,14 @@ import { and, asc, eq } from "drizzle-orm";
 import { getDb, schema } from "@/db";
 import type { DeliveryMethod, Product, ProductCategory, ShippingZone } from "@/db/schema";
 import { defaultSettings } from "@/db/seed";
+import { mediaUrl } from "@/lib/media";
 import { grindLabel } from "@/lib/order-labels";
 
 // Products, shipping zones and shop settings, as the admin panel left them.
 // The server prices every order from here; a price sent by a browser is
 // never trusted.
 
-const { products, productPresentations, lots, shippingZones, settings } = schema;
+const { products, productPresentations, productImages, lots, shippingZones, settings } = schema;
 
 export async function listProducts(): Promise<Product[]> {
   const db = await getDb();
@@ -42,6 +43,7 @@ export type PublicProduct = {
   name: string;
   category: ProductCategory | null;
   image: string | null;
+  images: string[]; // all photos, main one first
   description: string | null;
   features: string | null;
   origin: string | null;
@@ -53,16 +55,18 @@ export type PublicProduct = {
 
 export async function listPublicCatalog(): Promise<PublicProduct[]> {
   const db = await getDb();
-  const [rows, sizes, validLots] = await Promise.all([
+  const [rows, sizes, validLots, photos] = await Promise.all([
     db.select().from(products).where(eq(products.published, true)).orderBy(asc(products.sortOrder)),
     db.select().from(productPresentations).orderBy(asc(productPresentations.sortOrder)),
     db.select().from(lots).where(and(eq(lots.validated, true), eq(lots.active, true))),
+    db.select().from(productImages).orderBy(asc(productImages.sortOrder)),
   ]);
   return rows.map((p) => {
     const presentations = sizes
       .filter((s) => s.productId === p.id)
       // Stock 0 = agotado; null = stock not tracked for this size.
       .map(({ id, label, priceCents, priceValidated, available, stock }) => ({ id, label, priceCents, priceValidated, available: available && (stock === null || stock > 0) }));
+    const own = photos.filter((f) => f.productId === p.id).map((f) => mediaUrl(f.file));
     const lot = validLots.find((l) => l.productId === p.id);
     return {
       id: p.id,
@@ -70,6 +74,7 @@ export async function listPublicCatalog(): Promise<PublicProduct[]> {
       name: p.name,
       category: p.category,
       image: p.image,
+      images: own.length ? own : p.image ? [p.image] : [],
       description: p.description,
       features: p.features,
       origin: p.origin ?? lot?.origin ?? null,

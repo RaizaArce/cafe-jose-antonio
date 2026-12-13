@@ -16,6 +16,7 @@ export type CartItem = {
   priceCents: number | null;
   image: string | null;
   qty: number;
+  unavailable?: boolean; // sold out or withdrawn since it was added
 };
 
 const KEY = "jose-pedido";
@@ -104,12 +105,29 @@ export function clearCart() {
   write([]);
 }
 
-export function cartTotal(items: CartItem[]) {
+type CatalogEntry = { id: string; name: string; image: string | null; presentations: { label: string; priceCents: number | null; available: boolean }[] };
+
+/** Brings saved items up to date with the panel: name, photo, price and stock. */
+export function syncCart(catalog: CatalogEntry[]) {
+  cache = null;
+  const items = read();
+  const next = items.map((i): CartItem => {
+    const p = catalog.find((c) => c.id === i.productId);
+    const size = p?.presentations.find((s) => s.label === i.presentation);
+    if (!p || !size) return { ...i, unavailable: true };
+    return { ...i, name: p.name, image: p.image, priceCents: size.priceCents, unavailable: !size.available };
+  });
+  if (JSON.stringify(next) !== JSON.stringify(items)) write(next);
+}
+
+export function cartTotal(all: CartItem[]) {
+  const items = all.filter((i) => !i.unavailable);
   const known = items.filter((i) => i.priceCents !== null);
   return { cents: known.reduce((s, i) => s + (i.priceCents ?? 0) * i.qty, 0), pending: known.length < items.length };
 }
 
-export function cartMessage(items: CartItem[], fallbackOrigin: string) {
+export function cartMessage(all: CartItem[], fallbackOrigin: string) {
+  const items = all.filter((i) => !i.unavailable);
   const origin = process.env.NEXT_PUBLIC_SITE_URL ? siteUrl : fallbackOrigin;
   const { cents, pending } = cartTotal(items);
   const lines = items.map((i) => {
