@@ -1,4 +1,3 @@
-import { business } from "@/data/site";
 import { formatCents } from "@/lib/money";
 
 // "Comprar por WhatsApp" (spec 4.3): the message carries product,
@@ -25,6 +24,7 @@ export function buyMessage(m: BuyMessage): string {
   ].join("\n");
 }
 
+/** Link to our own /wa, which forwards to the number set in the panel. */
 export function whatsappLink(text?: string): string {
-  return `https://wa.me/${business.whatsapp}${text ? `?text=${encodeURIComponent(text)}` : ""}`;
+  return `/wa${text ? `?text=${encodeURIComponent(text)}` : ""}`;
 }

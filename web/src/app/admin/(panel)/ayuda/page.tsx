@@ -30,6 +30,7 @@ async function Help() {
     { id: "venta", title: "Registrar una venta", show: true },
     { id: "pendiente", title: "Ventas pendientes y anulaciones", show: true },
     { id: "pagos", title: "Verificar pagos de WhatsApp", show: admin || me.canVerifyPayments },
+    { id: "negocio", title: "WhatsApp, horario y dirección", show: admin },
     { id: "producto", title: "Crear o editar un producto", show: admin },
     { id: "fotos", title: "Fotos", show: admin },
     { id: "stock", title: "Precios y stock", show: admin },
@@ -126,6 +127,19 @@ async function Help() {
 
       {admin && (
         <>
+          <Topic id="negocio" title="WhatsApp, horario y dirección">
+            <ol>
+              <li>
+                Entra a <strong>Ajustes → Configuración</strong>, sección «Datos del negocio».
+              </li>
+              <li>Cambia el WhatsApp de ventas, la dirección, el horario de cada día o los enlaces de redes.</li>
+              <li>
+                Pulsa <strong>Guardar datos del negocio</strong>. El cambio sale al instante en la web.
+              </li>
+            </ol>
+            <p>Comprueba bien el WhatsApp: a ese número llegan todos los pedidos de la tienda.</p>
+          </Topic>
+
           <Topic id="producto" title="Crear o editar un producto">
             <ol>
               <li>

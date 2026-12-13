@@ -1,11 +1,11 @@
 import type { Metadata } from "next";
 import { LegalPage } from "@/components/v1/legal-page";
-import { business } from "@/data/site";
+import { getShop, type Shop } from "@/lib/shop";
 
 export const metadata: Metadata = { title: "Términos y Condiciones · Café & Cacao José Antonio", alternates: { canonical: "/terminos" } };
 
-const body = `## Quiénes somos
-Este sitio pertenece a Agroindustrias José Antonio (Café y Cacao José Antonio), con tienda en ${business.address}, Perú.
+const text = (shop: Shop) => `## Quiénes somos
+Este sitio pertenece a Agroindustrias José Antonio (Café y Cacao José Antonio), con tienda en ${shop.address}, Perú.
 
 ## Precios y productos
 - Los precios publicados son referenciales y pueden cambiar sin aviso. El precio final se confirma por WhatsApp antes de cada compra.
@@ -27,8 +27,8 @@ Si el producto llega dañado o no corresponde a tu pedido, lo cambiamos. Por tra
 Los textos, fotos y marcas del sitio son de Agroindustrias José Antonio. Los artículos de Cultura son informativos y no reemplazan el consejo de un profesional de la salud.
 
 ## Consultas
-Para cualquier consulta, escríbenos por WhatsApp al ${business.phoneDisplay}.`;
+Para cualquier consulta, escríbenos por WhatsApp al ${shop.phoneDisplay}.`;
 
 export default function TerminosPage() {
-  return <LegalPage title="Términos y Condiciones" body={body} />;
+  return <LegalPage title="Términos y Condiciones" body={async () => text(await getShop())} />;
 }

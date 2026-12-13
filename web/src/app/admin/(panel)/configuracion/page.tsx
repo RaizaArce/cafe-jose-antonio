@@ -2,7 +2,9 @@ import { Suspense } from "react";
 import { agentConfigured } from "@/lib/agent";
 import { requireAdmin } from "@/lib/admin-auth";
 import { getSetting } from "@/lib/catalog";
+import { getShop } from "@/lib/shop";
 import { PaymentDetailsForm } from "../pagos/pay-forms";
+import { ShopForm } from "./shop-form";
 
 export default function SettingsPage() {
   return (
@@ -18,9 +20,20 @@ async function Settings() {
   await requireAdmin();
   const values = Object.fromEntries(await Promise.all(KEYS.map(async (k) => [k, await getSetting(k)])));
   const ai = agentConfigured();
+  const shop = await getShop();
   return (
     <>
       <h1 className="font-display text-[2.4rem] font-bold leading-none">Configuración</h1>
+
+      <section aria-labelledby="negocio" className="sheet mt-6 px-4 py-4 sm:px-6">
+        <h2 id="negocio" className="font-display text-[1.4rem] font-bold">
+          Datos del negocio
+        </h2>
+        <p className="mt-1 max-w-[70ch] text-ink-soft">Se muestran en la web. Al guardar, el cambio sale al instante. A este WhatsApp llegan los pedidos de la tienda.</p>
+        <div className="mt-4">
+          <ShopForm v={{ whatsapp: shop.phoneDisplay, address: shop.address, hours: shop.hours, facebook: shop.facebook, instagram: shop.instagram, tiktok: shop.tiktok }} />
+        </div>
+      </section>
 
       <section aria-labelledby="pago" className="sheet mt-6 px-4 py-4 sm:px-6">
         <h2 id="pago" className="font-display text-[1.4rem] font-bold">

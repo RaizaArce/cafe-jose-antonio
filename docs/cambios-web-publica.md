@@ -82,5 +82,5 @@ Importante:
 | Número de WhatsApp para la IA y cuenta de Claude a nombre de la empresa | Ingeniero o dueños |
 | Dos artículos de Mitos siguen en borrador; esa lista sale vacía | La empresa los valida |
 | Revisar los textos de Privacidad | Ingeniero o empresa |
-| En pantallas de 320 px el encabezado se sale 18 px (ya pasaba antes) | Abril |
+| El chat de `/asistente` debe leer horario, dirección y WhatsApp con `getShop()` (`web/src/lib/shop.ts`), no de `data/site.ts` | Abril |
 | Apuntar el dominio principal a la web nueva | Abril y Raiza |

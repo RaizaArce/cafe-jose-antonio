@@ -6,29 +6,37 @@ import { V1Header } from "@/components/v1/header";
 import { HomeCoffees, HomeCoffeesLoading } from "@/components/v1/home-coffees";
 import { IconCacao, IconDiamond, IconHandshake, IconHeadset, IconLeaf, IconShield, IconTruck } from "@/components/v1/icons";
 import { business } from "@/data/site";
+import { getShop, hoursGroups } from "@/lib/shop";
 import { siteUrl } from "@/lib/site-url";
 
-// Structured data (schema.org) for search engines. No prices: they are not validated yet.
-const jsonLd = {
-  "@context": "https://schema.org",
-  "@type": "Store",
-  name: business.name,
-  url: siteUrl,
-  image: `${siteUrl}/img/real/local-interior.jpg`,
-  telephone: `+${business.whatsapp}`,
-  address: {
-    "@type": "PostalAddress",
-    streetAddress: "Calle Torres Paz 792",
-    addressLocality: business.city,
-    addressRegion: business.region,
-    addressCountry: "PE",
-  },
-  openingHoursSpecification: [
-    { "@type": "OpeningHoursSpecification", dayOfWeek: ["Monday", "Tuesday", "Wednesday", "Thursday", "Friday", "Saturday"], opens: "08:00", closes: "13:00" },
-    { "@type": "OpeningHoursSpecification", dayOfWeek: ["Monday", "Tuesday", "Wednesday", "Thursday", "Friday", "Saturday"], opens: "15:00", closes: "20:00" },
-  ],
-  sameAs: [business.instagram, business.facebook],
-};
+const WEEK = ["Monday", "Tuesday", "Wednesday", "Thursday", "Friday", "Saturday", "Sunday"];
+
+// Structured data (schema.org) for search engines, with the data set in the
+// panel. No prices: they are not validated yet.
+async function StoreData() {
+  const shop = await getShop();
+  const jsonLd = {
+    "@context": "https://schema.org",
+    "@type": "Store",
+    name: business.name,
+    url: siteUrl,
+    image: `${siteUrl}/img/real/local-interior.jpg`,
+    telephone: `+${shop.whatsapp}`,
+    address: {
+      "@type": "PostalAddress",
+      streetAddress: shop.address,
+      addressLocality: business.city,
+      addressRegion: business.region,
+      addressCountry: "PE",
+    },
+    openingHoursSpecification: hoursGroups(shop.hours).flatMap(({ from, to, shifts }) =>
+      shifts.map(([opens, closes]) => ({ "@type": "OpeningHoursSpecification", dayOfWeek: WEEK.slice(from - 1, to), opens, closes })),
+    ),
+    sameAs: [shop.facebook, shop.instagram, shop.tiktok].filter(Boolean),
+  };
+  // "<" escaped: the address is typed in the panel.
+  return <script type="application/ld+json" dangerouslySetInnerHTML={{ __html: JSON.stringify(jsonLd).replace(/</g, "\\u003c") }} />;
+}
 
 // Home page (spec 4.1), following the engineer's mock-up: photo hero with the
 // brush motto, values strip, products band, history + culture cards and a
@@ -54,7 +62,7 @@ export default function Home() {
       <V1Header />
 
       <main>
-        <script type="application/ld+json" dangerouslySetInnerHTML={{ __html: JSON.stringify(jsonLd) }} />
+        <Suspense fallback={null}><StoreData /></Suspense>
 
         {/* ── Hero: foto a todo el ancho, lema en pincel ── */}
         <section aria-labelledby="lema" className="relative isolate overflow-hidden bg-marca">

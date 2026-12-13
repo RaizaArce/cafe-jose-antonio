@@ -28,7 +28,7 @@ export function ProductCard({ p }: { p: PublicProduct }) {
             src={p.image}
             alt=""
             fill
-            sizes="(min-width: 1024px) 18rem, 50vw"
+            sizes="(min-width: 1024px) 18rem, (min-width: 768px) 33vw, 50vw"
             className={
               cut
                 ? "object-contain p-[5%] drop-shadow-[0_10px_12px_rgb(46_26_13/0.22)] transition-transform duration-500 group-hover:scale-[1.04]"
@@ -43,9 +43,9 @@ export function ProductCard({ p }: { p: PublicProduct }) {
       <div className="flex flex-1 flex-col p-3 text-center sm:p-4">
         <p className="v1-eyebrow text-[0.6875rem]">{p.category ? categoryNames[p.category] : "Producto"}</p>
         <h3 className="mt-1 text-pretty hyphens-auto font-serif text-[0.9375rem] font-bold leading-snug sm:text-[1.0625rem]">
-          <a href={href} className="text-cafe no-underline hover:underline">{p.name}</a>
+          <a href={href} title={p.name} className="line-clamp-4 text-cafe no-underline [overflow-wrap:anywhere] hover:underline">{p.name}</a>
         </h3>
-        <p className="mt-0.5 text-[0.8125rem] text-cafe-3">{p.presentations.map((s) => s.label).join(" · ")}</p>
+        <p className="mt-0.5 line-clamp-2 text-[0.8125rem] text-cafe-3">{p.presentations.map((s) => s.label).join(" · ")}</p>
         <p className="tnum mt-2 text-[1.0625rem] font-extrabold text-cafe">
           {text}
           {from && !from.priceValidated && <span className="ml-1.5 text-[0.75rem] font-medium text-cafe-3">referencial</span>}

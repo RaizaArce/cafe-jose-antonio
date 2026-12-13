@@ -4,20 +4,24 @@ import { listPublicCatalog } from "@/lib/catalog";
 import { isCutout } from "./product-card";
 
 // Coffee tiles of the home page: the first three published coffees, with the
-// name, photo and order set in the panel.
+// name, photo and order set in the panel (any product when there is no coffee).
 
 const tones = ["#2a2420", "#7c2117", "#8a6420"];
 const toneOf: Record<string, string> = { clasico: tones[0], gourmet: tones[1], premium: tones[2] };
 const grid = "mt-10 grid gap-4 sm:grid-cols-3 lg:gap-6";
+// With one or two products the tiles keep their size, centred.
+const fewer: Record<number, string> = { 1: "mt-10 mx-auto grid max-w-[24rem] gap-4", 2: "mt-10 mx-auto grid max-w-[50rem] gap-4 sm:grid-cols-2 lg:gap-6" };
 
 /** "Café de especialidad Clásico orgánico" → "Clásico"; other names stay whole. */
 const shortName = (name: string) => name.match(/^Café de especialidad (.+?)(?: orgánico)?$/i)?.[1] ?? name;
 
 export async function HomeCoffees() {
-  const coffees = (await listPublicCatalog()).filter((p) => p.category === "cafe").slice(0, 3);
+  const all = await listPublicCatalog();
+  const onlyCoffee = all.filter((p) => p.category === "cafe");
+  const coffees = (onlyCoffee.length ? onlyCoffee : all).slice(0, 3);
   if (!coffees.length) return null;
   return (
-    <ul className={grid}>
+    <ul className={fewer[coffees.length] ?? grid}>
       {coffees.map((p, i) => {
         const short = shortName(p.name);
         const sizes = p.presentations.map((s) => s.label).join(" · ");

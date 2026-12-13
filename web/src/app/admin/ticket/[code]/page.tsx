@@ -4,6 +4,7 @@ import { business } from "@/data/site";
 import { requireStaff } from "@/lib/admin-auth";
 import { paymentMethodLabel } from "@/lib/order-labels";
 import { getSale } from "@/lib/sales";
+import { getShop } from "@/lib/shop";
 import { AutoPrint } from "./auto-print";
 
 // Printable sale note. ?f= one of FORMATS (thermal rolls 58/80 mm, sheets
@@ -40,14 +41,14 @@ async function Ticket({ params, searchParams }: PageProps<"/admin/ticket/[code]"
   const f: Format = typeof sp.f === "string" && sp.f in FORMATS ? (sp.f as Format) : "80";
   const F = FORMATS[f];
   const prep = sp.copia === "preparacion";
-  const s = await getSale(code);
+  const [s, shop] = await Promise.all([getSale(code), getShop()]);
   if (!s) notFound();
 
   const pay = s.payments.find((p) => p.status === "aprobado");
   const paid = ["pagado", "preparando", "enviado", "listo_recojo", "entregado"].includes(s.status);
   const state = s.status === "cancelado" ? "ANULADA" : paid ? "PAGADO" : "PENDIENTE DE PAGO";
   const small = f === "58";
-  const ig = business.instagram.replace(/^https?:\/\/(www\.)?instagram\.com\//, "@").replace(/\/$/, "");
+  const ig = shop.instagram.replace(/^https?:\/\/(www\.)?instagram\.com\//, "@").replace(/\/$/, "");
 
   return (
     <>
@@ -67,8 +68,8 @@ async function Ticket({ params, searchParams }: PageProps<"/admin/ticket/[code]"
           {/* eslint-disable-next-line @next/next/no-img-element */}
           <img src="/img/logo-abuelo.svg" alt="" style={{ width: small ? 34 : 46, height: small ? 34 : 46, margin: "0 auto 4px" }} />
           <div style={{ fontWeight: 700, fontSize: "1.15em", letterSpacing: ".04em" }}>{business.name.toUpperCase()}</div>
-          <div>{business.address}</div>
-          <div>WhatsApp {business.phoneDisplay}</div>
+          <div>{shop.address}</div>
+          <div>WhatsApp {shop.phoneDisplay}</div>
         </div>
 
         <div className="sep" />

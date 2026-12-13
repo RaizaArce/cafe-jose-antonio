@@ -13,3 +13,4 @@
 - 04/12/2026: dirección visual "Etiqueta de origen" (referentes Onyx, Blue Bottle, Counter Culture). Kaushan solo en el lema; se quitaron Oswald, Caveat, Caslon y Alegreya.
 - 04/12/2026: la dueña rechazó el estilo minimalista; se vuelve a la maqueta del ingeniero con fotos libres reales de Unsplash (créditos en docs/creditos-fotos.md). Bolsas y abuelo siempre con fotos propias.
 - 04/12/2026: fondo de las fotos de producto quitado con rembg (aprobado por la dueña); solo se usan los recortes que quedaron completos (5 de 12). El resto sigue con foto original.
+- 13/12/2026: el ingeniero administra desde el panel precios, productos, WhatsApp, horario y dirección (decisión de Raiza); `data/site.ts` queda solo como valor inicial.

@@ -32,7 +32,7 @@ export const metadata: Metadata = {
   metadataBase: new URL(siteUrl),
   title: "Café & Cacao José Antonio · Café de especialidad en Chiclayo",
   description:
-    "Café de especialidad de San Ignacio, Cajamarca, cacao y chocolates peruanos. Tienda en Torres Paz 792, Chiclayo; compra por WhatsApp con envíos a todo el Perú.",
+    "Café de especialidad de San Ignacio, Cajamarca, cacao y chocolates peruanos. Tienda en Chiclayo; compra por WhatsApp con envíos a todo el Perú.",
   alternates: { canonical: "/" },
   openGraph: {
     type: "website",

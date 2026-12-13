@@ -19,6 +19,9 @@ const categories: { id: ProductCategory; label: string; Icon: typeof IconCup }[]
   { id: "otros", label: "Otros", Icon: IconShop },
 ];
 
+/** Products per page: full rows with 2, 3 or 4 columns. */
+const PAGE_SIZE = 24;
+
 export default function TiendaPage({ searchParams }: PageProps<"/tienda">) {
   return (
     <PageShell compactFooter title="Tienda" subtitle="Café, cacao y chocolates de alta calidad" image="/img/stock/taza-cafe-granos.jpg" imagePosition="50% 45%">
@@ -36,16 +39,26 @@ export default function TiendaPage({ searchParams }: PageProps<"/tienda">) {
 }
 
 async function Catalog({ searchParams }: { searchParams: PageProps<"/tienda">["searchParams"] }) {
-  const { categoria, disponibles } = await searchParams;
+  const { categoria, disponibles, pagina } = await searchParams;
   const active = categories.find((c) => c.id === categoria)?.id;
   const onlyAvailable = disponibles === "1";
-  const all = await listPublicCatalog();
+  // Kept together by category, in the panel's order within each one. Without
+  // a category, a product goes to "Otros" so that no filter loses it.
+  const order = categories.map((c) => c.id);
+  const all = (await listPublicCatalog())
+    .map((p) => ({ ...p, category: p.category ?? ("otros" as const) }))
+    .sort((a, b) => order.indexOf(a.category) - order.indexOf(b.category));
   const items = all.filter((p) => (!active || p.category === active) && (!onlyAvailable || p.available));
 
-  const link = (cat?: string, avail = onlyAvailable) => {
+  const pages = Math.max(1, Math.ceil(items.length / PAGE_SIZE));
+  const page = Math.min(pages, Math.max(1, Math.trunc(Number(pagina)) || 1));
+  const shown = items.slice((page - 1) * PAGE_SIZE, page * PAGE_SIZE);
+
+  const link = (cat?: string, avail = onlyAvailable, n = 1) => {
     const q = new URLSearchParams();
     if (cat) q.set("categoria", cat);
     if (avail) q.set("disponibles", "1");
+    if (n > 1) q.set("pagina", String(n));
     const s = q.toString();
     return s ? `/tienda?${s}` : "/tienda";
   };
@@ -64,7 +77,7 @@ async function Catalog({ searchParams }: { searchParams: PageProps<"/tienda">["s
                 <IconShop className="h-5 w-5 shrink-0" /> Todo <span className="ml-auto pl-1 text-[0.8125rem] opacity-70 tnum">{count()}</span>
               </Link>
             </li>
-            {categories.map(({ id, label, Icon }) => (
+            {categories.filter((c) => c.id === active || all.some((p) => p.category === c.id)).map(({ id, label, Icon }) => (
               <li key={id} className="shrink-0">
                 <Link href={link(id)} className={row(active === id)} aria-current={active === id ? "page" : undefined}>
                   <Icon className="h-5 w-5 shrink-0" />
@@ -91,15 +104,33 @@ async function Catalog({ searchParams }: { searchParams: PageProps<"/tienda">["s
       </aside>
 
       <div className="min-w-0">
-        <p className="text-[0.875rem] text-cafe-3" aria-live="polite">{items.length} {items.length === 1 ? "producto" : "productos"}</p>
+        <p className="text-[0.875rem] text-cafe-3" aria-live="polite">{items.length} {items.length === 1 ? "producto" : "productos"}{pages > 1 && ` · página ${page} de ${pages}`}</p>
         {items.length ? (
-          <ul className="mt-4 grid grid-cols-2 gap-4 sm:gap-6 lg:grid-cols-3">
-            {items.map((p) => (
+          <ul className="mt-4 grid grid-cols-2 gap-3 sm:gap-5 md:grid-cols-3 xl:grid-cols-4">
+            {shown.map((p) => (
               <ProductCard key={p.id} p={p} />
             ))}
           </ul>
         ) : (
           <p className="py-10 text-cafe-2">No hay productos con ese filtro.</p>
+        )}
+        {pages > 1 && (
+          <nav aria-label="Páginas de productos" className="mt-10">
+            <ul className="flex flex-wrap justify-center gap-2">
+              {Array.from({ length: pages }, (_, i) => i + 1).map((n) => (
+                <li key={n}>
+                  <Link
+                    href={link(active, onlyAvailable, n)}
+                    aria-label={`Página ${n}`}
+                    aria-current={n === page ? "page" : undefined}
+                    className={`tnum grid h-11 min-w-11 place-items-center rounded-full border px-3 no-underline ${n === page ? "border-dorado bg-dorado font-bold text-cafe" : "border-kraft bg-white text-cafe-2 hover:bg-crema-2"}`}
+                  >
+                    {n}
+                  </Link>
+                </li>
+              ))}
+            </ul>
+          </nav>
         )}
       </div>
     </div>
