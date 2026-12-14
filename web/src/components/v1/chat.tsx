@@ -116,7 +116,6 @@ export function Chat({ whatsapp, maxLength }: { whatsapp: string; maxLength: num
         />
         <button type="submit" disabled={waiting || !draft.trim()} className="v1-btn v1-btn-cafe px-5 disabled:cursor-not-allowed disabled:opacity-50">Enviar</button>
       </form>
-      <p className="px-4 pb-3 text-[0.75rem] leading-snug text-cafe-3">Puede equivocarse: confirma precios y stock por WhatsApp. No escribas datos personales.</p>
     </section>
   );
 }
