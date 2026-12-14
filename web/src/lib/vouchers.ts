@@ -8,7 +8,7 @@ import path from "node:path";
 // web/.data/comprobantes, and are only served to a signed-in admin.
 
 // VOUCHERS_DIR on the server: private, and included in the backups.
-const DIR = process.env.VOUCHERS_DIR ?? path.join(process.cwd(), ".data", "comprobantes");
+const DIR = process.env.VOUCHERS_DIR || path.join(process.cwd(), ".data", "comprobantes");
 export const MAX_VOUCHER_BYTES = 8 * 1024 * 1024;
 
 const types = [
