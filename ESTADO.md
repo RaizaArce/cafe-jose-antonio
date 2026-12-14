@@ -13,6 +13,9 @@
 - `deploy/arranque.sh` lee las claves de la IA de `/data/claves.env`. **Sin probar en el servidor:** la primera vez hay que reiniciar dos veces.
 - Archivos ordenados: `propuestas-portada` pasó a `assets/`; se quitó la copia repetida de la especificación (queda la de `docs/`).
 
+## Hecho el 13/12/2026 (Abril)
+- El chat de `/asistente` lee el WhatsApp, la dirección y el horario del panel (`getShop()`). Probado en local: al guardar en Ajustes → Configuración, el siguiente mensaje ya trae los datos nuevos.
+
 ## Pendiente
 | Qué | Quién |
 |---|---|
@@ -24,7 +27,6 @@
 | Poner 16 precios; revisar los demás, el horario, el WhatsApp y «orgánico» | Ingeniero |
 | Aprobar Términos y Privacidad | Ingeniero |
 | Encender el chat de `/asistente` con Claude real (`docs/asistente-web.md`) | Abril |
-| Que ese chat use `getShop()` y no `data/site.ts` (`api/chat/assistant.ts`) | Abril |
 | IA de WhatsApp (`docs/api-asistente.md`): faltan el número y la cuenta de Claude | Abril |
 | Opcional: textos de Historia editables desde el panel | Raiza |
 
