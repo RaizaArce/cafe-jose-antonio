@@ -1,15 +1,17 @@
 import "server-only";
 
 import { categoryLabels } from "@/data/cultura";
-import { business, dayNames, openingHours } from "@/data/site";
+import { dayNames } from "@/data/site";
 import { listArticles } from "@/lib/articles";
 import { listPublicCatalog } from "@/lib/catalog";
 import { formatCents } from "@/lib/money";
 import { grindLabel } from "@/lib/order-labels";
+import { getShop } from "@/lib/shop";
 
 // Chat of /asistente. The answers come from an n8n workflow (n8n/asistente-web.json);
 // this side sends it each message together with what it may say: the live
-// catalogue, the published articles and the shop's data. So the assistant never
+// catalogue, the published articles and the shop's data as set in the panel
+// (Ajustes → Configuración: WhatsApp, address, hours). So the assistant never
 // needs access to the database, and prices always come from the catalogue.
 // Setup: docs/asistente-web.md.
 
@@ -27,13 +29,13 @@ export const chatConfigured = () => settings() !== null;
 
 /** The only facts the assistant may use, as plain text. */
 async function shopContext() {
-  const [products, articles] = await Promise.all([listPublicCatalog(), listArticles()]);
-  const hours = [1, 2, 3, 4, 5, 6, 7].map((d) => `${dayNames[d]}: ${openingHours[d].map(([a, b]) => `${a}–${b}`).join(" y ") || "cerrado"}`);
+  const [products, articles, shop] = await Promise.all([listPublicCatalog(), listArticles(), getShop()]);
+  const hours = [1, 2, 3, 4, 5, 6, 7].map((d) => `${dayNames[d]}: ${shop.hours[d].map(([a, b]) => `${a}–${b}`).join(" y ") || "cerrado"}`);
   const size = (s: (typeof products)[number]["presentations"][number]) =>
     `${s.label}: ${s.priceCents === null ? "precio por confirmar" : `${formatCents(s.priceCents)}${s.priceValidated ? "" : " (precio referencial)"}${s.available ? "" : ", agotado"}`}`;
   return [
     "## Tienda",
-    `Dirección: ${business.address}, Perú. WhatsApp: ${business.phoneDisplay}.`,
+    `Dirección: ${shop.address}, Perú. WhatsApp: ${shop.phoneDisplay}.`,
     `Horario: ${hours.join("; ")}.`,
     "Compra: se eligen los productos en /tienda y se envía el pedido por WhatsApp; ahí se confirman precio final, stock y envío. Pago con Yape o transferencia. Envíos a todo el Perú; costo y plazo se coordinan por WhatsApp.",
     "## Productos",
