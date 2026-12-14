@@ -15,6 +15,8 @@
 
 ## Hecho el 13/12/2026 (Abril)
 - El chat de `/asistente` lee el WhatsApp, la dirección y el horario del panel (`getShop()`). Probado en local: al guardar en Ajustes → Configuración, el siguiente mensaje ya trae los datos nuevos.
+- Flujo de la IA de WhatsApp (`n8n/whatsapp-agente.json`): atiende, crea pedidos, envía capturas a revisión y avisa al cliente cuando se aprueba o se rechaza el pago. Probado de punta a punta en local con simuladores de Meta y de Claude.
+- `lib/vouchers.ts` y `lib/media.ts`: con `VOUCHERS_DIR=` o `UPLOADS_DIR=` vacías (como dice `.env.example`) la web fallaba al guardar comprobantes y fotos en la PC. Ahora usa la carpeta por defecto. En el servidor no afectaba.
 
 ## Pendiente
 | Qué | Quién |
@@ -27,7 +29,7 @@
 | Poner 16 precios; revisar los demás, el horario, el WhatsApp y «orgánico» | Ingeniero |
 | Aprobar Términos y Privacidad | Ingeniero |
 | Encender el chat de `/asistente` con Claude real (`docs/asistente-web.md`) | Abril |
-| IA de WhatsApp (`docs/api-asistente.md`): faltan el número y la cuenta de Claude | Abril |
+| IA de WhatsApp: flujo hecho y probado con simuladores (`docs/ia-whatsapp.md`). Falta registrar el número en Meta, poner las claves y probar con Claude real | Abril |
 | Opcional: textos de Historia editables desde el panel | Raiza |
 
 Historial anterior: `docs/historial.md`.
