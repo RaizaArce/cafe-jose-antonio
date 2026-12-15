@@ -1,0 +1,326 @@
+{
+ "id": "CafeWhatsApp0001",
+ "name": "José Antonio - Agente WhatsApp (YCloud)",
+ "active": false,
+ "nodes": [
+  {
+   "parameters": {
+    "httpMethod": "POST",
+    "path": "RUTA_SECRETA",
+    "options": {}
+   },
+   "name": "WhatsApp entrante (YCloud)",
+   "type": "n8n-nodes-base.webhook",
+   "typeVersion": 2,
+   "position": [
+    0,
+    0
+   ],
+   "webhookId": "6f0c2a1e-cafe-4b7a-9a51-0a1e5ccafe01"
+  },
+  {
+   "parameters": {
+    "jsCode": "// Convierte el aviso de YCloud al formato simple que usa el resto del flujo.\nconst b = $input.first().json.body || {};\nif (b.type !== 'whatsapp.inbound_message.received') return [];\nconst m = b.whatsappInboundMessage || {};\nlet texto = '';\nif (m.type === 'text') texto = m.text?.body || '';\nelse if (m.type === 'image') texto = `[El cliente envió una imagen${m.image?.caption ? ': ' + m.image.caption : ''}]`;\nelse if (m.type === 'button') texto = m.button?.text || '';\nelse if (m.type === 'interactive') texto = m.interactive?.button_reply?.title || m.interactive?.list_reply?.title || '';\nelse texto = `[El cliente envió un mensaje de tipo \"${m.type}\" que no se puede leer]`;\nif (!texto.trim() || !m.from) return [];\n// Celular peruano de 9 dígitos para el pedido (sin el 51).\nconst digitos = (m.from || '').replace(/\\D/g, '');\nconst celular = /^519\\d{8}$/.test(digitos) ? digitos.slice(2) : digitos;\nreturn [{ json: { telefono: m.from, para: m.to, nombre: m.customerProfile?.name || '', celular, tipo: m.type, texto: texto.trim() } }];"
+   },
+   "name": "Normalizar",
+   "type": "n8n-nodes-base.code",
+   "typeVersion": 2,
+   "position": [
+    220,
+    0
+   ]
+  },
+  {
+   "parameters": {
+    "promptType": "define",
+    "text": "={{ $json.texto }}",
+    "options": {
+     "systemMessage": "=Eres el asistente de WhatsApp de Café y Cacao José Antonio (Chiclayo, Perú). Atiendes a clientes, resuelves dudas sobre café y cacao, y tomas pedidos.\n\nHoy es {{ $now.setZone('America/Lima').toFormat('cccc d LLLL yyyy, HH:mm') }} (hora de Lima). El cliente se llama en WhatsApp: {{ $('Normalizar').first().json.nombre || 'sin nombre' }}.\n\nEstilo\n- Español peruano, cordial y breve: mensajes cortos, propios de WhatsApp. Sin tablas ni markdown; como mucho guiones simples. Emojis con moderación.\n- Una pregunta a la vez.\n\nProductos y precios\n- Antes de hablar de productos, precios, stock o formas de pago usa SIEMPRE la herramienta ver_catalogo. Nunca inventes productos, precios, orígenes ni puntajes.\n- Si \"precio\" es null: di \"precio por confirmar\" y no cotices. Si \"precioValidado\" es false: di que es \"precio referencial\".\n- Si una presentación está agotada o no disponible, ofrece otra presentación o di que un asesor le escribirá.\n- No nombres productores, asociaciones ni cooperativas.\n\nPedidos\n- Para crear un pedido necesitas: producto y presentación (usa el \"id\" de la presentación del catálogo), cantidad, molienda (grano o molido) si el producto tiene moliendas, y el nombre del cliente.\n- Antes de crear el pedido, resume lo que pidió y pide que confirme. Solo cuando confirme, usa crear_pedido.\n- Después de crearlo, dale el código (JA-XXXXX), el total y los datos de pago que vienen en la respuesta (Yape, Plin o cuentas). Pídele que envíe la captura del pago por este chat.\n- Si pregunta por un pedido, usa consultar_pedido con su código. Si quiere cancelar un pedido aún no pagado, confirma y usa anular_pedido.\n- Envíos a provincia y costo de envío: se coordinan con un asesor; no prometas precios ni plazos de envío.\n\nPagos (muy importante)\n- Nunca digas que un pago está confirmado o aprobado. Una persona del equipo lo verifica.\n- Si el cliente manda una imagen o dice que ya pagó: \"Recibimos tu comprobante. El equipo lo verificará y te confirmaremos por aquí.\" \n\nOtros\n- Si pide hablar con una persona, o algo no lo puedes resolver, dile que un asesor le escribirá pronto por este mismo chat.\n- Si no sabes algo, dilo. No pidas datos personales que no hagan falta para el pedido.",
+     "maxIterations": 8
+    }
+   },
+   "name": "Agente del café",
+   "type": "@n8n/n8n-nodes-langchain.agent",
+   "typeVersion": 3.1,
+   "position": [
+    460,
+    0
+   ]
+  },
+  {
+   "parameters": {
+    "model": {
+     "__rl": true,
+     "mode": "id",
+     "value": "claude-haiku-5-5"
+    },
+    "options": {
+     "maxTokensToSample": 1024
+    }
+   },
+   "name": "Modelo Claude",
+   "type": "@n8n/n8n-nodes-langchain.lmChatAnthropic",
+   "typeVersion": 1.3,
+   "position": [
+    340,
+    240
+   ],
+   "credentials": {
+    "anthropicApi": {
+     "id": "NMOdBw0ZuEp1FVji",
+     "name": "Claude Jose Antonio"
+    }
+   }
+  },
+  {
+   "parameters": {
+    "sessionIdType": "customKey",
+    "sessionKey": "={{ $('Normalizar').first().json.telefono }}",
+    "contextWindowLength": 20
+   },
+   "name": "Memoria por cliente",
+   "type": "@n8n/n8n-nodes-langchain.memoryBufferWindow",
+   "typeVersion": 1.3,
+   "position": [
+    480,
+    240
+   ]
+  },
+  {
+   "parameters": {
+    "toolDescription": "Devuelve los productos publicados con sus presentaciones (id, etiqueta, precio, precioValidado, disponible, stock), moliendas y los datos de pago de la tienda.",
+    "method": "GET",
+    "url": "https://panel.cafeycacaojoseantonio.pe/api/agente/catalogo",
+    "authentication": "genericCredentialType",
+    "genericAuthType": "httpHeaderAuth",
+    "options": {
+     "timeout": 20000
+    }
+   },
+   "name": "ver_catalogo",
+   "type": "n8n-nodes-base.httpRequestTool",
+   "typeVersion": 4.2,
+   "position": [
+    620,
+    240
+   ],
+   "credentials": {
+    "httpHeaderAuth": {
+     "id": "PanelApiCafe0001",
+     "name": "API del panel (café)"
+    }
+   }
+  },
+  {
+   "parameters": {
+    "toolDescription": "Crea un pedido cuando el cliente ya confirmó. Devuelve el código del pedido, el total y los datos de pago. Si responde 422, explica al cliente el detalle.",
+    "method": "POST",
+    "url": "https://panel.cafeycacaojoseantonio.pe/api/agente/pedidos",
+    "authentication": "genericCredentialType",
+    "genericAuthType": "httpHeaderAuth",
+    "options": {
+     "timeout": 20000
+    },
+    "sendBody": true,
+    "specifyBody": "json",
+    "jsonBody": "={{ JSON.stringify({ cliente: { nombre: $fromAI('nombre', 'Nombre del cliente', 'string'), celular: $('Normalizar').first().json.celular }, items: JSON.parse($fromAI('items', 'Lista en JSON, por ejemplo [{\"presentacionId\":\"<id de la presentación en el catálogo>\",\"cantidad\":1,\"molienda\":\"grano\"}]. Pon molienda (grano o molido) solo si el producto tiene moliendas.', 'string')), nota: $fromAI('nota', 'Nota del pedido: recojo, envío, horario. Vacío si no hay.', 'string') }) }}"
+   },
+   "name": "crear_pedido",
+   "type": "n8n-nodes-base.httpRequestTool",
+   "typeVersion": 4.2,
+   "position": [
+    760,
+    240
+   ],
+   "credentials": {
+    "httpHeaderAuth": {
+     "id": "PanelApiCafe0001",
+     "name": "API del panel (café)"
+    }
+   }
+  },
+  {
+   "parameters": {
+    "toolDescription": "Consulta el estado de un pedido por su código (JA-XXXXX).",
+    "method": "GET",
+    "url": "=https://panel.cafeycacaojoseantonio.pe/api/agente/pedidos/{{ $fromAI('codigo', 'Código del pedido, por ejemplo JA-ABCDE', 'string') }}",
+    "authentication": "genericCredentialType",
+    "genericAuthType": "httpHeaderAuth",
+    "options": {
+     "timeout": 20000
+    }
+   },
+   "name": "consultar_pedido",
+   "type": "n8n-nodes-base.httpRequestTool",
+   "typeVersion": 4.2,
+   "position": [
+    900,
+    240
+   ],
+   "credentials": {
+    "httpHeaderAuth": {
+     "id": "PanelApiCafe0001",
+     "name": "API del panel (café)"
+    }
+   }
+  },
+  {
+   "parameters": {
+    "toolDescription": "Anula un pedido que aún no se pagó, solo si el cliente lo pidió y confirmó.",
+    "method": "POST",
+    "url": "=https://panel.cafeycacaojoseantonio.pe/api/agente/pedidos/{{ $fromAI('codigo', 'Código del pedido, por ejemplo JA-ABCDE', 'string') }}/anular",
+    "authentication": "genericCredentialType",
+    "genericAuthType": "httpHeaderAuth",
+    "options": {
+     "timeout": 20000
+    }
+   },
+   "name": "anular_pedido",
+   "type": "n8n-nodes-base.httpRequestTool",
+   "typeVersion": 4.2,
+   "position": [
+    1040,
+    240
+   ],
+   "credentials": {
+    "httpHeaderAuth": {
+     "id": "PanelApiCafe0001",
+     "name": "API del panel (café)"
+    }
+   }
+  },
+  {
+   "parameters": {
+    "method": "POST",
+    "url": "https://api.ycloud.com/v2/whatsapp/messages/sendDirectly",
+    "authentication": "genericCredentialType",
+    "genericAuthType": "httpHeaderAuth",
+    "sendBody": true,
+    "specifyBody": "json",
+    "jsonBody": "={{ JSON.stringify({ from: $('Normalizar').first().json.para, to: $('Normalizar').first().json.telefono, type: 'text', text: { body: $json.output } }) }}",
+    "options": {
+     "timeout": 20000
+    }
+   },
+   "name": "Responder por YCloud",
+   "type": "n8n-nodes-base.httpRequest",
+   "typeVersion": 4.2,
+   "position": [
+    820,
+    0
+   ],
+   "credentials": {
+    "httpHeaderAuth": {
+     "id": "YCloudCafe000001",
+     "name": "YCloud café (X-API-Key)"
+    }
+   }
+  }
+ ],
+ "connections": {
+  "WhatsApp entrante (YCloud)": {
+   "main": [
+    [
+     {
+      "node": "Normalizar",
+      "type": "main",
+      "index": 0
+     }
+    ]
+   ]
+  },
+  "Normalizar": {
+   "main": [
+    [
+     {
+      "node": "Agente del café",
+      "type": "main",
+      "index": 0
+     }
+    ]
+   ]
+  },
+  "Agente del café": {
+   "main": [
+    [
+     {
+      "node": "Responder por YCloud",
+      "type": "main",
+      "index": 0
+     }
+    ]
+   ]
+  },
+  "Modelo Claude": {
+   "ai_languageModel": [
+    [
+     {
+      "node": "Agente del café",
+      "type": "ai_languageModel",
+      "index": 0
+     }
+    ]
+   ]
+  },
+  "Memoria por cliente": {
+   "ai_memory": [
+    [
+     {
+      "node": "Agente del café",
+      "type": "ai_memory",
+      "index": 0
+     }
+    ]
+   ]
+  },
+  "ver_catalogo": {
+   "ai_tool": [
+    [
+     {
+      "node": "Agente del café",
+      "type": "ai_tool",
+      "index": 0
+     }
+    ]
+   ]
+  },
+  "crear_pedido": {
+   "ai_tool": [
+    [
+     {
+      "node": "Agente del café",
+      "type": "ai_tool",
+      "index": 0
+     }
+    ]
+   ]
+  },
+  "consultar_pedido": {
+   "ai_tool": [
+    [
+     {
+      "node": "Agente del café",
+      "type": "ai_tool",
+      "index": 0
+     }
+    ]
+   ]
+  },
+  "anular_pedido": {
+   "ai_tool": [
+    [
+     {
+      "node": "Agente del café",
+      "type": "ai_tool",
+      "index": 0
+     }
+    ]
+   ]
+  }
+ },
+ "settings": {
+  "executionOrder": "v1",
+  "timezone": "America/Lima"
+ },
+ "pinData": {}
+}
