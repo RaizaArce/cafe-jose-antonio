@@ -1,26 +1,9 @@
 {
-  "name": "José Antonio - WhatsApp",
+  "name": "José Antonio - WhatsApp (YCloud)",
   "nodes": [
     {
-      "id": "ca5e1000-0000-4000-8000-000000000001",
-      "name": "WhatsApp: verificación",
-      "type": "n8n-nodes-base.webhook",
-      "typeVersion": 2,
-      "position": [
-        -1600,
-        -200
-      ],
-      "parameters": {
-        "httpMethod": "GET",
-        "path": "jose-antonio-whatsapp",
-        "responseMode": "responseNode",
-        "options": {}
-      },
-      "webhookId": "jose-antonio-whatsapp-verificacion"
-    },
-    {
       "id": "ca5e1000-0000-4000-8000-000000000002",
-      "name": "WhatsApp: mensajes",
+      "name": "WhatsApp (YCloud)",
       "type": "n8n-nodes-base.webhook",
       "typeVersion": 2,
       "position": [
@@ -33,7 +16,7 @@
         "responseMode": "responseNode",
         "options": {}
       },
-      "webhookId": "jose-antonio-whatsapp-mensajes"
+      "webhookId": "jose-antonio-whatsapp-ycloud"
     },
     {
       "id": "ca5e1000-0000-4000-8000-000000000003",
@@ -62,7 +45,7 @@
         0
       ],
       "parameters": {
-        "jsCode": "// Settings: change them here. Keys never go here (they live in n8n credentials).\nconst CONFIG = {\n  api: \"https://panel.cafeycacaojoseantonio.pe/api/agente\", // web API (docs/api-asistente.md)\n  graph: \"https://graph.facebook.com/v23.0\",                 // WhatsApp Cloud API (Meta)\n  verify: \"CAMBIAR-token-de-verificacion\",                   // same text as in Meta → Webhook → Verify token\n  atencion: \"949 854 948\",                                   // where a person answers (reclamos, dudas)\n};\nconst s = $getWorkflowStaticData(\"global\");\nconst out = [];\nfor (const item of $input.all()) {\n  const j = item.json;\n  // 1) Meta checks the webhook (GET with hub.challenge).\n  if (j.query && j.query[\"hub.mode\"]) {\n    out.push({ json: { tipo: \"verificacion\", valido: j.query[\"hub.verify_token\"] === CONFIG.verify, challenge: String(j.query[\"hub.challenge\"] ?? \"\") } });\n    continue;\n  }\n  const b = j.body ?? {};\n  // 2) Notice from the web: payment approved / rejected, order cancelled.\n  if (b.evento && b.codigo) {\n    out.push({ json: { tipo: \"aviso\", evento: String(b.evento), codigo: String(b.codigo).toUpperCase(), config: CONFIG } });\n    continue;\n  }\n  // 3) Customer message. Delivery and read receipts (\"statuses\") are ignored.\n  for (const entry of b.entry ?? []) for (const ch of entry.changes ?? []) {\n    const v = ch.value ?? {};\n    if (v.metadata?.phone_number_id) s.phone_id = v.metadata.phone_number_id;\n    for (const m of v.messages ?? []) {\n      const wa = String(m.from ?? \"\");\n      const nombre = v.contacts?.find((c) => c.wa_id === wa)?.profile?.name ?? \"\";\n      let texto = \"\", medio = null;\n      switch (m.type) {\n        case \"text\": texto = m.text?.body ?? \"\"; break;\n        case \"image\": medio = m.image?.id; texto = m.image?.caption ?? \"\"; break;\n        case \"document\": texto = \"[El cliente envió un documento. Pídele una captura en imagen.] \" + (m.document?.caption ?? \"\"); break;\n        case \"audio\": texto = \"[El cliente envió un audio, sin transcribir.]\"; break;\n        case \"location\": texto = \"[El cliente compartió una ubicación.]\"; break;\n        case \"interactive\": texto = m.interactive?.button_reply?.title ?? m.interactive?.list_reply?.title ?? \"\"; break;\n        case \"button\": texto = m.button?.text ?? \"\"; break;\n        default: continue; // reactions, stickers, system messages\n      }\n      out.push({ json: {\n        tipo: \"mensaje\", wa, celular: wa.startsWith(\"51\") && wa.length === 11 ? wa.slice(2) : wa, nombre, texto: texto.trim(), medio,\n        phone_id: v.metadata?.phone_number_id ?? s.phone_id, config: CONFIG,\n      } });\n    }\n  }\n}\nreturn out.length ? out : [{ json: { tipo: \"ignorar\" } }];"
+        "jsCode": "// Settings: change them here. Keys never go here (they live in n8n credentials).\nconst CONFIG = {\n  api: \"https://panel.cafeycacaojoseantonio.pe/api/agente\", // web API (docs/api-asistente.md)\n  ycloud: \"https://api.ycloud.com/v2\",                       // WhatsApp through YCloud\n  atencion: \"949 854 948\",                                   // where a person answers (reclamos, dudas)\n};\nconst s = $getWorkflowStaticData(\"global\");\nconst out = [];\nfor (const item of $input.all()) {\n  const b = item.json.body ?? {};\n  // Notice from the web: payment approved / rejected, order cancelled.\n  if (b.evento && b.codigo) {\n    out.push({ json: { tipo: \"aviso\", evento: String(b.evento), codigo: String(b.codigo).toUpperCase(), config: CONFIG } });\n    continue;\n  }\n  // Customer message from YCloud. Other events (statuses, templates) are ignored.\n  const m = b.whatsappInboundMessage;\n  if (b.type !== \"whatsapp.inbound_message.received\" || !m || [\"reaction\", \"edit\"].includes(m.type)) continue;\n  // YCloud retries an event if we were slow: answer each one only once.\n  s.vistos ??= [];\n  if (b.id && s.vistos.includes(b.id)) continue;\n  if (b.id) s.vistos = [...s.vistos.slice(-299), b.id];\n  if (m.to) s.numero = m.to; // the shop's WhatsApp number in YCloud, used to answer\n  const wa = String(m.from ?? \"\").replace(/\\D/g, \"\");\n  let texto = \"\", medio = null;\n  switch (m.type) {\n    case \"text\": texto = m.text?.body ?? \"\"; break;\n    case \"image\": medio = m.image?.link ?? null; texto = m.image?.caption ?? \"\"; break;\n    case \"document\": texto = \"[El cliente envió un documento. Pídele una captura en imagen.] \" + (m.document?.caption ?? \"\"); break;\n    case \"audio\": texto = \"[El cliente envió un audio, sin transcribir.]\"; break;\n    case \"location\": texto = \"[El cliente compartió una ubicación.]\"; break;\n    case \"contacts\": texto = \"[El cliente compartió un contacto.]\"; break;\n    case \"interactive\": texto = m.interactive?.button_reply?.title ?? m.interactive?.list_reply?.title ?? \"\"; break;\n    case \"button\": texto = m.button?.text ?? \"\"; break;\n    case \"sticker\": continue;\n    default: texto = \"[El cliente envió un mensaje de tipo \" + m.type + \" que no se puede leer.]\";\n  }\n  if (m.context?.forwarded) texto = \"[Mensaje reenviado] \" + texto;\n  out.push({ json: {\n    tipo: \"mensaje\", wa, to: \"+\" + wa, from: s.numero, celular: /^519\\d{8}$/.test(wa) ? wa.slice(2) : wa,\n    nombre: m.customerProfile?.name ?? \"\", texto: texto.trim(), medio, config: CONFIG,\n  } });\n}\nreturn out.length ? out : [{ json: { tipo: \"ignorar\" } }];"
       }
     },
     {
@@ -76,30 +59,13 @@
       ],
       "parameters": {
         "mode": "expression",
-        "numberOutputs": 4,
-        "output": "={{ { verificacion: 0, mensaje: 1, aviso: 2 }[$json.tipo] ?? 3 }}"
-      }
-    },
-    {
-      "id": "ca5e1000-0000-4000-8000-000000000006",
-      "name": "Responder a Meta",
-      "type": "n8n-nodes-base.respondToWebhook",
-      "typeVersion": 1.4,
-      "position": [
-        -880,
-        -220
-      ],
-      "parameters": {
-        "respondWith": "text",
-        "responseBody": "={{ $json.valido ? $json.challenge : 'token incorrecto' }}",
-        "options": {
-          "responseCode": "={{ $json.valido ? 200 : 403 }}"
-        }
+        "numberOutputs": 3,
+        "output": "={{ { mensaje: 0, aviso: 1 }[$json.tipo] ?? 2 }}"
       }
     },
     {
       "id": "ca5e1000-0000-4000-8000-000000000007",
-      "name": "OK a Meta",
+      "name": "OK a YCloud",
       "type": "n8n-nodes-base.respondToWebhook",
       "typeVersion": 1.4,
       "position": [
@@ -180,23 +146,6 @@
       }
     },
     {
-      "id": "ca5e1000-0000-4000-8000-000000000011",
-      "name": "Datos de la imagen",
-      "type": "n8n-nodes-base.httpRequest",
-      "typeVersion": 4.2,
-      "position": [
-        -640,
-        -120
-      ],
-      "parameters": {
-        "url": "={{ $json.config.graph }}/{{ $json.medio }}",
-        "authentication": "genericCredentialType",
-        "genericAuthType": "httpHeaderAuth",
-        "options": {}
-      },
-      "onError": "continueRegularOutput"
-    },
-    {
       "id": "ca5e1000-0000-4000-8000-000000000012",
       "name": "Descargar imagen",
       "type": "n8n-nodes-base.httpRequest",
@@ -206,7 +155,7 @@
         -120
       ],
       "parameters": {
-        "url": "={{ $json.url }}",
+        "url": "={{ $json.medio }}",
         "authentication": "genericCredentialType",
         "genericAuthType": "httpHeaderAuth",
         "options": {
@@ -556,7 +505,7 @@
         0
       ],
       "parameters": {
-        "jsCode": "// Remembers which order belongs to which customer (for vouchers and payment notices).\nconst m = $(\"Leer entrada\").first().json;\nconst s = $getWorkflowStaticData(\"global\");\ns.pedidos ??= {}; s.ultimo ??= {};\nconst r = $input.first().json;\nfor (const step of r.intermediateSteps ?? []) {\n  const tool = step.action?.tool ?? \"\";\n  const obs = typeof step.observation === \"string\" ? step.observation : JSON.stringify(step.observation ?? \"\");\n  const codigo = obs.match(/JA-[A-Z0-9]{5}/)?.[0];\n  if (!codigo) continue;\n  if (tool === \"crear_pedido\" && /pendiente_pago/.test(obs)) { s.pedidos[codigo] = { wa: m.wa, celular: m.celular, fecha: Date.now() }; s.ultimo[m.celular] = codigo; }\n  if (tool === \"anular_pedido\" && /anulado/.test(obs) && s.ultimo[m.celular] === codigo) delete s.ultimo[m.celular];\n}\n// Forget orders older than 45 days.\nfor (const [k, v] of Object.entries(s.pedidos)) if (Date.now() - v.fecha > 45 * 864e5) delete s.pedidos[k];\nconst texto = String(r.output ?? \"\").replace(/\\*\\*/g, \"*\").trim() || \"Disculpa, tuve un inconveniente. ¿Me lo repites, por favor?\";\nreturn [{ json: { to: m.wa, phone_id: m.phone_id, texto } }];"
+        "jsCode": "// Remembers which order belongs to which customer (for vouchers and payment notices).\nconst m = $(\"Leer entrada\").first().json;\nconst s = $getWorkflowStaticData(\"global\");\ns.pedidos ??= {}; s.ultimo ??= {};\nconst r = $input.first().json;\nfor (const step of r.intermediateSteps ?? []) {\n  const tool = step.action?.tool ?? \"\";\n  const obs = typeof step.observation === \"string\" ? step.observation : JSON.stringify(step.observation ?? \"\");\n  const codigo = obs.match(/JA-[A-Z0-9]{5}/)?.[0];\n  if (!codigo) continue;\n  if (tool === \"crear_pedido\" && /pendiente_pago/.test(obs)) { s.pedidos[codigo] = { wa: m.wa, celular: m.celular, fecha: Date.now() }; s.ultimo[m.celular] = codigo; }\n  if (tool === \"anular_pedido\" && /anulado/.test(obs) && s.ultimo[m.celular] === codigo) delete s.ultimo[m.celular];\n}\n// Forget orders older than 45 days.\nfor (const [k, v] of Object.entries(s.pedidos)) if (Date.now() - v.fecha > 45 * 864e5) delete s.pedidos[k];\nconst texto = String(r.output ?? \"\").replace(/\\*\\*/g, \"*\").trim() || \"Disculpa, tuve un inconveniente. ¿Me lo repites, por favor?\";\nreturn [{ json: { to: m.to, from: m.from, texto } }];"
       }
     },
     {
@@ -570,12 +519,12 @@
       ],
       "parameters": {
         "method": "POST",
-        "url": "={{ $('Leer entrada').first().json.config.graph }}/{{ $json.phone_id }}/messages",
+        "url": "={{ $('Leer entrada').first().json.config.ycloud }}/whatsapp/messages/sendDirectly",
         "authentication": "genericCredentialType",
         "genericAuthType": "httpHeaderAuth",
         "sendBody": true,
         "specifyBody": "json",
-        "jsonBody": "={{ JSON.stringify({ messaging_product: 'whatsapp', to: $json.to, type: 'text', text: { preview_url: false, body: $json.texto } }) }}",
+        "jsonBody": "={{ JSON.stringify({ from: $json.from, to: $json.to, type: 'text', text: { body: $json.texto } }) }}",
         "options": {}
       }
     },
@@ -589,7 +538,7 @@
         400
       ],
       "parameters": {
-        "jsCode": "// Notice from the web: find the customer of that order. Unknown orders are ignored.\nconst a = $input.first().json;\nconst s = $getWorkflowStaticData(\"global\");\nconst p = s.pedidos?.[a.codigo];\nif (!p || ![\"pago_aprobado\", \"pago_rechazado\", \"pedido_anulado\"].includes(a.evento)) return [];\nif (s.avisados?.[a.codigo + \":\" + a.evento]) return []; // already told\nreturn [{ json: { ...a, wa: p.wa, phone_id: s.phone_id } }];"
+        "jsCode": "// Notice from the web: find the customer of that order. Unknown orders are ignored.\nconst a = $input.first().json;\nconst s = $getWorkflowStaticData(\"global\");\nconst p = s.pedidos?.[a.codigo];\nif (!p || ![\"pago_aprobado\", \"pago_rechazado\", \"pedido_anulado\"].includes(a.evento)) return [];\nif (s.avisados?.[a.codigo + \":\" + a.evento]) return []; // already told\nreturn [{ json: { ...a, wa: p.wa, numero: s.numero } }];"
       }
     },
     {
@@ -618,7 +567,7 @@
         400
       ],
       "parameters": {
-        "jsCode": "// The notice is only a call: the order's real state comes from the web API,\n// so a fake notice cannot send a false message.\nconst a = $(\"Buscar cliente\").first().json;\nconst r = $input.first().json;\nconst s = $getWorkflowStaticData(\"global\");\nlet texto = null;\nif (a.evento === \"pago_aprobado\" && [\"pagado\", \"entregado\"].includes(r.estado))\n  texto = \"¡Listo! Confirmamos el pago de tu pedido \" + r.codigo + \" por S/ \" + Number(r.total).toFixed(2) + \". Ahora coordinamos la entrega por aquí. ¡Gracias por tu compra! ☕\";\nif (a.evento === \"pago_rechazado\" && r.ultimoPago?.estado === \"rechazado\")\n  texto = \"No pudimos validar el pago de tu pedido \" + r.codigo + \".\" + (r.ultimoPago.motivoRechazo ? \" Motivo: \" + r.ultimoPago.motivoRechazo + \".\" : \"\") + \" ¿Nos envías otra captura del pago, por favor?\";\nif (a.evento === \"pedido_anulado\" && r.estado === \"anulado\")\n  texto = \"Tu pedido \" + r.codigo + \" fue anulado. Si quieres, te ayudo a hacer uno nuevo.\";\nif (!texto || !a.phone_id) return [];\ns.avisados ??= {}; s.avisados[a.codigo + \":\" + a.evento] = Date.now();\n// Paid or cancelled: the next voucher of this customer is not for this order.\nconst cel = s.pedidos[a.codigo]?.celular;\nif (a.evento !== \"pago_rechazado\" && s.ultimo?.[cel] === a.codigo) delete s.ultimo[cel];\nreturn [{ json: { to: a.wa, phone_id: a.phone_id, texto } }];"
+        "jsCode": "// The notice is only a call: the order's real state comes from the web API,\n// so a fake notice cannot send a false message.\nconst a = $(\"Buscar cliente\").first().json;\nconst r = $input.first().json;\nconst s = $getWorkflowStaticData(\"global\");\nlet texto = null;\nif (a.evento === \"pago_aprobado\" && [\"pagado\", \"entregado\"].includes(r.estado))\n  texto = \"¡Listo! Confirmamos el pago de tu pedido \" + r.codigo + \" por S/ \" + Number(r.total).toFixed(2) + \". Ahora coordinamos la entrega por aquí. ¡Gracias por tu compra! ☕\";\nif (a.evento === \"pago_rechazado\" && r.ultimoPago?.estado === \"rechazado\")\n  texto = \"No pudimos validar el pago de tu pedido \" + r.codigo + \".\" + (r.ultimoPago.motivoRechazo ? \" Motivo: \" + r.ultimoPago.motivoRechazo + \".\" : \"\") + \" ¿Nos envías otra captura del pago, por favor?\";\nif (a.evento === \"pedido_anulado\" && r.estado === \"anulado\")\n  texto = \"Tu pedido \" + r.codigo + \" fue anulado. Si quieres, te ayudo a hacer uno nuevo.\";\nif (!texto || !a.numero) return [];\ns.avisados ??= {}; s.avisados[a.codigo + \":\" + a.evento] = Date.now();\n// Paid or cancelled: the next voucher of this customer is not for this order.\nconst cel = s.pedidos[a.codigo]?.celular;\nif (a.evento !== \"pago_rechazado\" && s.ultimo?.[cel] === a.codigo) delete s.ultimo[cel];\nreturn [{ json: { to: \"+\" + a.wa, from: a.numero, texto } }];"
       }
     },
     {
@@ -632,39 +581,17 @@
       ],
       "parameters": {
         "method": "POST",
-        "url": "={{ $('Leer entrada').first().json.config.graph }}/{{ $json.phone_id }}/messages",
+        "url": "={{ $('Leer entrada').first().json.config.ycloud }}/whatsapp/messages/sendDirectly",
         "authentication": "genericCredentialType",
         "genericAuthType": "httpHeaderAuth",
         "sendBody": true,
         "specifyBody": "json",
-        "jsonBody": "={{ JSON.stringify({ messaging_product: 'whatsapp', to: $json.to, type: 'text', text: { preview_url: false, body: $json.texto } }) }}",
+        "jsonBody": "={{ JSON.stringify({ from: $json.from, to: $json.to, type: 'text', text: { body: $json.texto } }) }}",
         "options": {}
       }
     }
   ],
   "connections": {
-    "WhatsApp: verificación": {
-      "main": [
-        [
-          {
-            "node": "Leer entrada",
-            "type": "main",
-            "index": 0
-          }
-        ]
-      ]
-    },
-    "WhatsApp: mensajes": {
-      "main": [
-        [
-          {
-            "node": "Leer entrada",
-            "type": "main",
-            "index": 0
-          }
-        ]
-      ]
-    },
     "Avisos de la web": {
       "main": [
         [
@@ -691,14 +618,7 @@
       "main": [
         [
           {
-            "node": "Responder a Meta",
-            "type": "main",
-            "index": 0
-          }
-        ],
-        [
-          {
-            "node": "OK a Meta",
+            "node": "OK a YCloud",
             "type": "main",
             "index": 0
           }
@@ -713,17 +633,6 @@
         [
           {
             "node": "OK (nada que hacer)",
-            "type": "main",
-            "index": 0
-          }
-        ]
-      ]
-    },
-    "OK a Meta": {
-      "main": [
-        [
-          {
-            "node": "¿Trae imagen?",
             "type": "main",
             "index": 0
           }
@@ -745,7 +654,7 @@
       "main": [
         [
           {
-            "node": "Datos de la imagen",
+            "node": "Descargar imagen",
             "type": "main",
             "index": 0
           }
@@ -753,17 +662,6 @@
         [
           {
             "node": "Catálogo",
-            "type": "main",
-            "index": 0
-          }
-        ]
-      ]
-    },
-    "Datos de la imagen": {
-      "main": [
-        [
-          {
-            "node": "Descargar imagen",
             "type": "main",
             "index": 0
           }
@@ -981,6 +879,28 @@
           {
             "node": "Asistente de WhatsApp",
             "type": "ai_tool",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "WhatsApp (YCloud)": {
+      "main": [
+        [
+          {
+            "node": "Leer entrada",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "OK a YCloud": {
+      "main": [
+        [
+          {
+            "node": "¿Trae imagen?",
+            "type": "main",
             "index": 0
           }
         ]
