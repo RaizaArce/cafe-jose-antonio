@@ -29,6 +29,7 @@ Web del negocio (Chiclayo). App en `web/`: Next.js 16, Tailwind, Drizzle + PGlit
 | API para la IA de WhatsApp | `docs/api-asistente.md` |
 | Cambios de la web pública (12/12/2026): qué cambió, cómo probar, pendientes | `docs/cambios-web-publica.md` |
 | Chat de /asistente (n8n) | `docs/asistente-web.md` |
+| IA de WhatsApp (n8n + YCloud): qué hace y cómo conectarla | `docs/ia-whatsapp.md` |
 | Despliegue, respaldo, acceso de emergencia | `docs/despliegue.md` |
 | Traspaso para la compañera (qué no romper, cómo empezar) | `docs/traspaso-companera.md` |
 | Alcance oficial | `docs/Especificacion_*.docx` |

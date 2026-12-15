@@ -9,7 +9,7 @@ import sharp from "sharp";
 // never wipes them: set UPLOADS_DIR on the server (back it up with the DB).
 // Change only this file to move photos to another storage.
 
-const DIR = process.env.UPLOADS_DIR ?? path.join(process.cwd(), ".data", "uploads");
+const DIR = process.env.UPLOADS_DIR || path.join(process.cwd(), ".data", "uploads");
 export const MAX_UPLOAD_BYTES = 8 * 1024 * 1024;
 const FILE_RE = /^[0-9a-f-]{36}\.webp$/;
 

@@ -13,6 +13,12 @@
 - `deploy/arranque.sh` lee las claves de la IA de `/data/claves.env`. **Sin probar en el servidor:** la primera vez hay que reiniciar dos veces.
 - Archivos ordenados: `propuestas-portada` pasó a `assets/`; se quitó la copia repetida de la especificación (queda la de `docs/`).
 
+## Hecho el 13/12/2026 (Abril)
+- El chat de `/asistente` lee el WhatsApp, la dirección y el horario del panel (`getShop()`). Probado en local: al guardar en Ajustes → Configuración, el siguiente mensaje ya trae los datos nuevos.
+- Flujo de la IA de WhatsApp con YCloud (`n8n/whatsapp-agente.json`): atiende, crea pedidos, sube las capturas a Pagos por verificar y avisa al cliente cuando se aprueba o se rechaza el pago. Probado de punta a punta en local con simuladores de YCloud y de Claude (15/12/2026). Reemplaza a `n8n/agente-whatsapp.json` (fase 1).
+- 14/12/2026 · Chat de `/asistente` encendido con Claude real (flujo en el n8n del VPS, por ahora el de EKAM).
+- `lib/vouchers.ts` y `lib/media.ts`: con `VOUCHERS_DIR=` o `UPLOADS_DIR=` vacías (como dice `.env.example`) la web fallaba al guardar comprobantes y fotos en la PC. Ahora usa la carpeta por defecto. En el servidor no afectaba.
+
 ## Pendiente
 | Qué | Quién |
 |---|---|
@@ -24,8 +30,7 @@
 | Poner 16 precios; revisar los demás, el horario, el WhatsApp y «orgánico» | Ingeniero |
 | Aprobar Términos y Privacidad | Ingeniero |
 | Encender el chat de `/asistente` con Claude real (`docs/asistente-web.md`) | Abril |
-| Que ese chat use `getShop()` y no `data/site.ts` (`api/chat/assistant.ts`) | Abril |
-| IA de WhatsApp (`docs/api-asistente.md`): faltan el número y la cuenta de Claude | Abril |
+| IA de WhatsApp: flujo con YCloud hecho y probado con simuladores (`docs/ia-whatsapp.md`). Falta conectar el número en YCloud, poner las claves y probar con Claude real | Abril |
 | Opcional: textos de Historia editables desde el panel | Raiza |
 
 Historial anterior: `docs/historial.md`.

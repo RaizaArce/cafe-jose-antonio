@@ -3,7 +3,7 @@
 ```
 Visitante → /asistente → /api/chat (web) → n8n «José Antonio - Asistente web» → Claude → respuesta
 ```
-- La web envía a n8n cada mensaje junto con el catálogo, los artículos publicados y los datos de la tienda. La IA solo usa eso: no inventa precios y no entra a la base.
+- La web envía a n8n cada mensaje junto con el catálogo, los artículos publicados y los datos de la tienda (WhatsApp, dirección y horario de Ajustes → Configuración). La IA solo usa eso: no inventa precios y no entra a la base.
 - No toma pedidos ni pagos: deriva a WhatsApp. Los pedidos y comprobantes son de la IA de WhatsApp (`docs/api-asistente.md`), que es otro flujo.
 - Código: `web/src/app/api/chat/` (servidor) y `web/src/components/v1/chat.tsx` (pantalla). Flujo: `n8n/asistente-web.json`.
 - Sin las dos variables de abajo, la página muestra «El chat estará disponible muy pronto» y el botón de WhatsApp.
